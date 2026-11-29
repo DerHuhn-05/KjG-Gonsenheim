@@ -70,7 +70,7 @@ kjg-bild { display: block; }
 .main-nav a { display: inline-grid; }
 .main-nav a::after { content: attr(data-t); font-weight: 700; height: 0; visibility: hidden; overflow: hidden; }
 .main-nav a[aria-current="page"] { font-weight: 700; }
-.main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; } }
 .lang a { position: absolute; top: 52.25px; font: 400 31px/31px var(--o); letter-spacing: .5px; }
 .lang .de { left: 1065px; }
 .lang .en { left: 1130px; }
@@ -521,9 +521,11 @@ h1, h2 { letter-spacing: -0.01em !important; }
 .jump a, .z-jump a, .sub .jumplinks a, .card .more-link, .faq-more { color: #000; }
 .jump .down, .z-jump .down, .sub .jumplinks .down,
 .tile-link .pfeil, .more .pfeil, .more-link .right, .faq-more .right { transition: transform .2s ease; }
-.jump a:hover .down, .z-jump a:hover .down, .sub .jumplinks a:hover .down { transform: translateY(3px); }
-.tile:hover .tile-link .pfeil, .event-tile:hover .more .pfeil, .card:hover .more-link .right,
-.about:hover .more-link .right, .more-link:hover .right, .faq-more:hover .right { transform: translateX(4px); }
+@media (hover: hover) {
+  .jump a:hover .down, .z-jump a:hover .down, .sub .jumplinks a:hover .down { transform: translateY(3px); }
+  .tile:hover .tile-link .pfeil, .event-tile:hover .more .pfeil, .card:hover .more-link .right,
+  .about:hover .more-link .right, .more-link:hover .right, .faq-more:hover .right { transform: translateX(4px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .jump .down, .z-jump .down, .sub .jumplinks .down, .tile-link .pfeil, .more .pfeil, .more-link .right, .faq-more .right { transition: none; }
 }
@@ -547,9 +549,16 @@ h1, h2, h3, h4, h5, h6, .faq-item summary { color: var(--teal); }
 
 /* ---------- Klickbares erkennbar machen: beim Hover (und Tastatur-Fokus) wird der Text hinter dem Pfeil unterstrichen ----------
    Bei ganzen Kacheln und Karten (komplett anklickbar) reicht der Hover auf der Fläche. Im Ruhezustand ist nichts unterstrichen. */
-.jump a:hover span, .z-jump a:hover span, .sub .jumplinks a:hover span, .jump a:focus-visible span, .z-jump a:focus-visible span, .sub .jumplinks a:focus-visible span,
-.faq-more:hover span, .more-link:hover span, .tile:hover .tile-link span, .event-tile:hover .more span, .card:hover .more-link span, .about:hover .more-link span,
-.tile-link:focus-visible span, .more:focus-visible span, .more-link:focus-visible span, .faq-more:focus-visible span {
+/* Hover nur auf Geräten mit Maus – auf dem Handy bliebe der „Hover“ nach dem Antippen sonst dauerhaft stehen */
+@media (hover: hover) {
+  .jump a:hover span, .z-jump a:hover span, .sub .jumplinks a:hover span,
+  .faq-more:hover span, .more-link:hover span, .tile:hover .tile-link span, .event-tile:hover .more span, .card:hover .more-link span, .about:hover .more-link span {
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+/* Tastatur-Fokus und kurz beim Antippen/Klicken */
+.jump a:focus-visible span, .z-jump a:focus-visible span, .sub .jumplinks a:focus-visible span,
+.tile-link:focus-visible span, .more:focus-visible span, .more-link:focus-visible span, .faq-more:focus-visible span,
+.jump a:active span, .z-jump a:active span, .sub .jumplinks a:active span, .more-link:active span, .faq-more:active span {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .faq-item summary:hover { cursor: pointer; }
 

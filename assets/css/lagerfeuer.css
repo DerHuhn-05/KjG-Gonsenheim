@@ -60,7 +60,7 @@
 @media (max-width: 860px) {
   .sub .feuer-ring { left: 50%; top: 40%; }
   .sub .feuer-p { width: 96px; }
-  .sub .feuer-info { left: 16px; right: 16px; width: auto; top: auto; bottom: 158px; transform: none; }
+  .sub .feuer-info { left: 16px; right: 16px; width: auto; top: auto; bottom: 176px; transform: none; }
   .sub .feuer-it { padding: 18px 18px; justify-content: flex-start; }
   .sub .feuer-it h3 { font-size: 28px; line-height: 30px; margin: 6px 0 2px; }
   .sub .feuer-rolle { font-size: 15px; line-height: 20px; margin-bottom: 8px; }

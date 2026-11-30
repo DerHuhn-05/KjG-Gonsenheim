@@ -500,7 +500,7 @@ CHIPS_ANGEBOTE = {
  "gruppenstunde": [("Ab 7 Jahren", "From age 7"), ("Einmal pro Woche", "Once a week"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
  "mowo": [("Ab 8 Jahren", "From age 8"), ("Im Herbst", "In autumn"), ("Jugendhaus", "Youth hostel")],
  "trainee-wochenende": [("Ab 15 Jahren", "From age 15"), ("Einmal im Jahr", "Once a year"), ("Jugendhaus", "Youth hostel")],
- "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.06.–04.08.2027", "24 June – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
+ "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.06.– 04.08.2027", "24 June – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
 }
 for _l in CHIPS_ANGEBOTE.values():
     for _de, _en in _l:

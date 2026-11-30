@@ -1,7 +1,7 @@
 """Englische Texte der redaktionellen Inhalte (Entwurf für Eltern). Wird in i18n_en.py eingemischt."""
 EN_INHALT = {
 "(öffnet in neuem Tab)": "(opens in a new tab)",
-"24.06.–04.08.2027": "24 June – 4 August 2027",
+"24.06.– 04.08.2027": "24 June – 4 August 2027",
 "55124 Mainz-Gonsenheim": "55124 Mainz-Gonsenheim",
 "72 Stunden Aktion": "72-Hour Project",
 "72-Stunden-Aktion": "72-Hour Project",

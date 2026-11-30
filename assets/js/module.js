@@ -69,7 +69,7 @@
       ["mowo.html", "MoWo", "MoWo"], ["trainee-wochenende.html", "Trainee-Wochenende", "Trainee Weekend"]] },
     { titel: ["Soziales", "Social"], alle: ["soziale-aktionen.html", "Alle sozialen Aktionen", "All social projects"], punkte: [
       ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["tansania.html", "Hilfe für Tansania", "Help for Tanzania"],
-      ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"], ["klamottenspende.html", "Klamottenspende", "Clothing Donation"], ["team.html", "Team", "Team"]] },
+      ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"], ["klamottenspende.html", "Klamottenspende", "Clothing Donation"]] },
   ];
   const link = (p) => `<a href="${p[0]}">${T(p[1], p[2])}</a>`;
   const gruppe = (g) => `
@@ -100,6 +100,7 @@
     <a href="index.html">${T("Startseite", "Home")}</a>
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
     ${gruppe(GRUPPEN[1])}
+    <a href="team.html">Team</a>
     <a href="faq.html">FAQ</a>
     <a href="ueber-uns.html">${T("Über uns", "About us")}</a>
   </nav>

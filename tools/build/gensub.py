@@ -18,7 +18,7 @@ SMALL_W = '<img class="pfeil" src="icons/pfeil-rechts-klein.svg" width="14" heig
 CHEV = '<img class="chev" src="icons/chevron-unten.svg" width="22" height="13" alt="">'
 MENU = '<span class="bar1"></span><span class="bar2"></span>'   # wird per CSS zum X animiert
 
-NAV = [("zela-2027.html", "Zela 2027"), ("events.html", "Angebote"), ("team.html", "Team"), ("soziale-aktionen.html", "Soziales"), ("faq.html", "FAQ")]
+NAV = [("zela-2027.html", "Zela 2027"), ("events.html", "Angebote"), ("soziale-aktionen.html", "Soziales"), ("team.html", "Team"), ("faq.html", "FAQ")]
 
 def br(*lines):
     return "<br> ".join(lines)
@@ -157,8 +157,9 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     kommentar = f'<!-- ANMELDE-LINK {plain}: #ANMELDE-LINK-HIER-EINTRAGEN durch die Adresse der Anmeldung ersetzen -->\n<a class="btn" href="#ANMELDE-LINK-HIER-EINTRAGEN">Anmeldung</a>' if anmeldung else ""
     hero_inhalt = f"<h1{cls}>{h1}</h1>\n<p>{sub}</p>" + ("\n" + kommentar if kommentar else "")
     S = STORY_SOZIAL.get(pg)
-    if S:   # soziale Aktionen: Stichpunkte im Kopfbild, Schritte mit eigenem Bild
-        hero_inhalt += "\n<ul class=\"hero-chips\">" + "".join(f"<li>{de}</li>" for de, _en in S["chips"]) + "</ul>"
+    if pg in CHIPS_ANGEBOTE:   # Angebote: Stichpunkte im Kopfbild (Alter, Termin, Ort)
+        hero_inhalt += "\n" + chips_html(pg)
+    if S:   # soziale Aktionen: Schritte mit eigenem Bild
         teil_a = story_schritte(pg, "teaser", ta, S["a"], 2)
         teil_b = story_schritte(pg, "vorbereitungen", tb, S["b"], 2 + len(S["a"]), bild_links=True)
     else:
@@ -181,7 +182,7 @@ detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=F
 detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True)
 detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
 detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
-detail("erdbeerfest-spende.html", "Erdbeerfest-<br>Spende", "Erdbeerfest-Spende", small=True, kontakt=True, links=ERDBEER_LINKS)
+detail("tansania.html", "Hilfe für<br> Tansania", "Hilfe für Tansania", small=True, kontakt=True, links=ERDBEER_LINKS)
 detail("gruppenstunde.html", "Gruppen-<br>stunde", "Gruppenstunde", anmeldung=False)
 detail("trainee-wochenende.html", "Trainee-<br>Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 
@@ -209,9 +210,9 @@ page("events.html", "Unsere Angebote", "events.html", f'''{simple_hero("events",
 </div>''')
 
 SA = [("72h-aktion.html", "72h Aktion", "72h Aktion", "t2", ev("72h"), ' class="narrow h72"'),
+      ("tansania.html", T_ERDBEER, "Hilfe für<br> Tansania", "t3", ev("erdbeer"), ""),
       ("aktion.html", T_HILFE, "Hilfe im<br> Stadtteil", "t3", ev("hilfe"), ""),
-      ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), ""),
-      ("erdbeerfest-spende.html", T_ERDBEER, "Erdbeerfest-<br>Spende", "t3", ev("erdbeer"), "")]
+      ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), "")]
 page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", f'''{simple_hero("soziale-aktionen", "Soziale Aktionen", tight=True)}
 
 {jump(JUMP_SOZ, "jump-events")}
@@ -372,13 +373,13 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
 
 # ===================== bilder/README.md ergänzen =====================
 titles = {"events": "Unsere Angebote (events.html)", "soziale-aktionen": "Soziale Aktionen (soziale-aktionen.html)",
-          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "erdbeerfest-spende": "Erdbeerfest-Spende (erdbeerfest-spende.html)",
+          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "tansania": "Hilfe für Tansania (tansania.html)",
           "gruppenstunde": "Gruppenstunde (gruppenstunde.html)", "trainee-wochenende": "Trainee-Wochenende (trainee-wochenende.html)",
           "faq": "FAQ (faq.html)", "impressum": "Impressum (impressum.html)", "datenschutz": "Datenschutz (datenschutz.html)", "ueber-uns": "Über uns (ueber-uns.html)", "team": "Unser Team (team.html)"}
 p = os.path.join(root, "bilder", "README.md")
 s = open(p).read().split("\n## Unterseiten")[0].rstrip("\n")
 s += "\n\n## Unterseiten\n"
-for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "erdbeerfest-spende", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
+for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
     s += f"\n### {titles[pg]}\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG[pg]) + "\n"
 open(p, "w").write(s)
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

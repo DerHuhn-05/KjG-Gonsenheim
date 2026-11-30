@@ -91,16 +91,16 @@ Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatis
 | `klamottenspende-6.jpg` | Bild Mithelfen |
 | `klamottenspende-1.jpg` | Header-Bild Klamottenspende |
 
-### Erdbeerfest-Spende (erdbeerfest-spende.html)
+### Hilfe für Tansania (tansania.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
-| `erdbeerfest-spende-2.jpg` | Bild Unser Stand |
-| `erdbeerfest-spende-3.jpg` | Bild Die Spenden |
-| `erdbeerfest-spende-4.jpg` | Bild Danke! |
-| `erdbeerfest-spende-5.jpg` | Bild Für die Heilig-Geist-Schwestern |
-| `erdbeerfest-spende-6.jpg` | Bild Nachzulesen |
-| `erdbeerfest-spende-1.jpg` | Header-Bild Erdbeerfest-Spende |
+| `tansania-2.jpg` | Bild Unser Stand |
+| `tansania-3.jpg` | Bild Die Spenden |
+| `tansania-4.jpg` | Bild Danke! |
+| `tansania-5.jpg` | Bild Für die Heilig-Geist-Schwestern |
+| `tansania-6.jpg` | Bild Nachzulesen |
+| `tansania-1.jpg` | Header-Bild Hilfe für Tansania |
 
 ### Gruppenstunde (gruppenstunde.html)
 

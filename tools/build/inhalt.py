@@ -64,7 +64,7 @@ def card_text(titel):
 # Namen der Karten / Aktionen
 T_HILFE = t("Hilfe im Stadtteil", "Help in the Neighbourhood")
 T_KLAMOTTEN = t("Klamottenspende", "Clothing Donation")
-T_ERDBEER = t("Erdbeerfest-Spende", "Strawberry Festival Donation")
+T_ERDBEER = t("Hilfe für Tansania", "Help for Tanzania")
 T_72 = t("72-Stunden-Aktion", "72-Hour Project")
 T_72_CARD = t("72 Stunden Aktion", "72-Hour Project")
 reg("Monster Wochenende", "Monster Weekend")
@@ -134,7 +134,7 @@ def ev(k):
 # Sprungmarken
 JUMP_EVENTS = [("teaser", t("Gruppenstunde", "Group Meetings")), ("vorbereitungen", t("MoWo", "MoWo")), ("finanzen", t("Trainee-Wochenende", "Trainee Weekend"))]
 JUMP_WER = [("teaser", t("Die KjG Gonsenheim", "The KjG Gonsenheim")), ("karte", t("Wo Sie uns finden können", "Where you can find us")), ("finanzen", t("KjG-Dachverband", "KjG Federation")), ("vorbereitungen", t("Zela 2027", "Zela 2027"))]
-JUMP_SOZ = [("aktion-72h", T_72), ("aktion-2", T_HILFE), ("aktion-3", T_KLAMOTTEN), ("aktion-4", T_ERDBEER)]
+JUMP_SOZ = [("aktion-72h", T_72), ("aktion-2", T_ERDBEER), ("aktion-3", T_HILFE), ("aktion-4", T_KLAMOTTEN)]
 JUMP_TEAM = [("lagerleitung", t("Lagerleitung", "Camp management")), ("planungsleitung", t("Planungsleitung", "Planning team")), ("pfarrleitung", t("Pfarrleitung", "Parish liaison"))]
 
 # ============================ Detailseiten ============================
@@ -194,7 +194,7 @@ DETAIL = {
     "We collect clean clothing for children and adults; please no damaged items or shoes with holes. We will announce in good time when and where you can drop off your donations."),
    ("Kinder, die beim Sortieren helfen möchten, melden sich einfach bei uns an. Natürlich sind sie dabei immer in Begleitung.",
     "Children who would like to help with sorting simply register with us. Of course they are always accompanied.")])),
- "erdbeerfest-spende": dict(
+ "tansania": dict(
   hero=("Aus einem Getränkestand auf dem Gonsenheimer Erdbeerfest wurde Hilfe für ein Krankenhaus in Tansania.",
         "A drinks stand at the Gonsenheim Strawberry Festival turned into help for a hospital in Tanzania."),
   a=(H_WORUM, [
@@ -351,7 +351,7 @@ def zitat_tag(seite):
 
 # Alt-Texte, Titel, Fragmente
 reg("Klamotten-", "Clothing"); reg("spende", "Donation")
-reg("Erdbeerfest-", "Strawberry Festival"); reg("Spende", "Donation")
+reg("Hilfe für", "Help for"); reg("Tansania", "Tanzania")
 MEHR_DAZU = t("Mehr dazu", "Find out more")
 # ARTIKEL-LINK: die Startseite der Allgemeinen Zeitung durch die Adresse des Artikels ersetzen
 ERDBEER_LINKS = [("https://www.betterplace.org/de/projects/154623-behandlung-von-beduerftigen-im-charlotte-hospital-in-sanya-juu-tanzania", t("Spendenprojekt auf betterplace.org", "Donation project on betterplace.org")),
@@ -403,7 +403,7 @@ ZAHLEN = {
     "trainee-wochenende": [("uhr", 8, "Stunden Training", "Hours of training"), ("stern", 12, "Trainees", "Trainees"), ("gruppenleiter", 4, "erfahrene Begleiter", "Experienced mentors")],
     "72h-aktion": [("uhr", 72, "Stunden", "Hours"), ("gruppe", 25, "Helferinnen und Helfer", "Volunteers"), ("herz", 1, "Projekt für den Stadtteil", "Project for the neighbourhood")],
     "aktion": [("herz", 6, "Einsätze im Jahr", "Activities per year"), ("gruppe", 30, "Kinder im Einsatz", "Children helping"), ("uhr", 100, "Stunden Hilfe", "Hours of help")],
-    "erdbeerfest-spende": [("herz", 3000, "Euro Spenden", "Euros donated"), ("kalender", 2025, "Erdbeerfest", "Strawberry Festival"), ("haus", 1, "Krankenhaus in Tansania", "Hospital in Tanzania")],
+    "tansania": [("herz", 3000, "Euro Spenden", "Euros donated"), ("kalender", 2025, "Erdbeerfest", "Strawberry Festival"), ("haus", 1, "Krankenhaus in Tansania", "Hospital in Tanzania")],
     "klamottenspende": [("shirt", 500, "Kleidungsstücke", "Items of clothing"), ("kalender", 4, "Sammelaktionen", "Collections"), ("herz", 3, "Einrichtungen", "Organisations")],
     "events": [("kalender", 4, "Angebote", "Activities"), ("zelt", 10, "Tage Zeltlager", "Days of summer camp"), ("uhr", 40, "Wochen Gruppenstunde", "Weeks of group meetings")],
     "soziale-aktionen": [("herz", 4, "Aktionen", "Projects"), ("uhr", 72, "Stunden am Stück", "Hours non-stop"), ("shirt", 500, "gespendete Kleidungsstücke", "Donated clothes")],
@@ -443,11 +443,11 @@ FEUER_LIED = t("Lieblingslied am Feuer", "Favourite campfire song")
 reg("Weiter scrollen", "Keep scrolling")
 reg("Lagerfeuer", "Campfire")
 
-# Erdbeerfest-Spende: Alt-Texte und Seitentitel
+# Hilfe für Tansania: Alt-Texte und Seitentitel
 reg("Bild Wohin geht das Geld?", "Image: Where does the money go?")
-reg("Erdbeerfest-Spende – KjG Mainz-Gonsenheim", "Strawberry Festival Donation – KjG Mainz-Gonsenheim")
-reg("Header-Bild Erdbeerfest-Spende", "Header image: Strawberry Festival Donation")
-reg("Kachel-Bild Erdbeerfest-Spende", "Tile image: Strawberry Festival Donation")
+reg("Hilfe für Tansania – KjG Mainz-Gonsenheim", "Help for Tanzania – KjG Mainz-Gonsenheim")
+reg("Header-Bild Hilfe für Tansania", "Header image: Help for Tanzania")
+reg("Kachel-Bild Hilfe für Tansania", "Tile image: Help for Tanzania")
 
 # ============================ Soziale Aktionen: Scrollytelling (Schritte mit eigenem Bild, Stichpunkte im Kopfbild) ============================
 # je Seite: chips = Stichpunkte im Kopfbild; a/b = Schritte der beiden Abschnitte: ((Titel DE, Titel EN), (Text DE, Text EN))
@@ -456,7 +456,6 @@ def _d(seite, teil, i):
 
 STORY_SOZIAL = {
  "72h-aktion": dict(
-  chips=[("Ab 8 Jahren", "From age 8"), ("72 Stunden am Stück", "72 hours non-stop"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim"), ("Termin folgt", "Date to follow")],
   a=[(("Eine Aktion für ganz Deutschland", "An action across Germany"), _d("72h-aktion", "a", 0)),
      (("Drei Tage, ein Projekt", "Three days, one project"),
       ("Gemeinsam planen wir ein Projekt in Gonsenheim und setzen es in drei Tagen um – zum Beispiel einen Spielplatz verschönern, einen Garten anlegen oder etwas für unsere Nachbarinnen und Nachbarn auf die Beine stellen.",
@@ -468,7 +467,6 @@ STORY_SOZIAL = {
       ("Schreibt uns einfach eine E-Mail oder meldet euch über Instagram – wir erzählen euch gern mehr über die Aktion.",
        "Just send us an email or get in touch on Instagram – we are happy to tell you more about the project."))]),
  "aktion": dict(
-  chips=[("Ab 8 Jahren", "From age 8"), ("Mehrmals im Jahr", "Several times a year"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
   a=[(("Helfen, wo es gebraucht wird", "Helping where help is needed"), _d("aktion", "a", 0)),
      (("Gemeinsam ausgesucht", "Chosen together"),
       ("Welche Aufgabe wir anpacken, entscheiden die Kinder mit: Sie sammeln Ideen, wir schauen gemeinsam, was machbar ist, und planen den Einsatz Schritt für Schritt.",
@@ -477,7 +475,6 @@ STORY_SOZIAL = {
   b=[(("Sicher begleitet", "Safely accompanied"), _d("aktion", "b", 0)),
      (("Termine", "Dates"), _d("aktion", "b", 1))]),
  "klamottenspende": dict(
-  chips=[("Für alle Altersgruppen", "For all ages"), ("Mehrmals im Jahr", "Several times a year"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
   a=[(("Sammeln und weitergeben", "Collecting and passing on"), _d("klamottenspende", "a", 0)),
      (("Sortieren und packen", "Sorting and packing"),
       ("Gemeinsam sortieren wir die Spenden nach Größen und Jahreszeiten, packen sie in Kisten und beschriften sie – so kommt jedes Stück dort an, wo es gebraucht wird.",
@@ -485,18 +482,28 @@ STORY_SOZIAL = {
      (("Teilen lernen", "Learning to share"), _d("klamottenspende", "a", 1))],
   b=[(("Was wir sammeln", "What we collect"), _d("klamottenspende", "b", 0)),
      (("Mithelfen", "Helping out"), _d("klamottenspende", "b", 1))]),
- "erdbeerfest-spende": dict(
-  chips=[("Erdbeerfest 2025", "Strawberry Festival 2025"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim"), ("Rund 3.000 € Spenden", "Around €3,000 donated")],
-  a=[(("Unser Stand", "Our stand"), _d("erdbeerfest-spende", "a", 0)),
-     (("Die Spenden", "The donations"), _d("erdbeerfest-spende", "a", 1)),
+ "tansania": dict(
+  a=[(("Unser Stand", "Our stand"), _d("tansania", "a", 0)),
+     (("Die Spenden", "The donations"), _d("tansania", "a", 1)),
      (("Danke!", "Thank you!"),
       ("Danke an alle, die an unserem Stand vorbeigekommen sind und gespendet haben – ihr habt diese Hilfe möglich gemacht.",
        "Thank you to everyone who came by our stand and donated – you made this help possible."))],
-  b=[(("Für die Heilig-Geist-Schwestern", "For the Sisters of the Holy Spirit"), _d("erdbeerfest-spende", "b", 0)),
-     (("Nachzulesen", "Read more"), _d("erdbeerfest-spende", "b", 1))]),
+  b=[(("Für die Heilig-Geist-Schwestern", "For the Sisters of the Holy Spirit"), _d("tansania", "b", 0)),
+     (("Nachzulesen", "Read more"), _d("tansania", "b", 1))]),
 }
 for _s in STORY_SOZIAL.values():
-    for _de, _en in _s["chips"]:
-        reg(_de, _en)
     for (_tde, _ten), (_de, _en) in _s["a"] + _s["b"]:
         reg(_tde, _ten); reg(_de, _en); reg("Bild " + _tde, "Image: " + _ten)
+
+# Stichpunkte im Kopfbild der Angebote: Alter · Termin · Ort
+CHIPS_ANGEBOTE = {
+ "gruppenstunde": [("Ab 7 Jahren", "From age 7"), ("Einmal pro Woche", "Once a week"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
+ "mowo": [("Ab 8 Jahren", "From age 8"), ("Im Herbst", "In autumn"), ("Jugendhaus", "Youth hostel")],
+ "trainee-wochenende": [("Ab 15 Jahren", "From age 15"), ("Einmal im Jahr", "Once a year"), ("Jugendhaus", "Youth hostel")],
+ "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.06.–04.08.2027", "24 June – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
+}
+for _l in CHIPS_ANGEBOTE.values():
+    for _de, _en in _l:
+        reg(_de, _en)
+def chips_html(seite):
+    return '<ul class="hero-chips">' + "".join(f"<li>{de}</li>" for de, _en in CHIPS_ANGEBOTE[seite]) + "</ul>"

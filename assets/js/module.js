@@ -59,8 +59,8 @@
   const MENUE = [   // [Datei, deutsch, englisch]
     ["zela-2027.html", "Zela 2027", "Zela 2027"],
     ["events.html", "Angebote", "Activities"],
-    ["team.html", "Team", "Team"],
     ["soziale-aktionen.html", "Soziales", "Social"],
+    ["team.html", "Team", "Team"],
     ["faq.html", "FAQ", "FAQ"],
   ];
   const GRUPPEN = [  // aufklappbare Gruppen im mobilen Menü
@@ -68,8 +68,8 @@
       ["zela-2027.html", "Zela 2027", "Zela 2027"], ["gruppenstunde.html", "Gruppenstunde", "Group Meetings"],
       ["mowo.html", "MoWo", "MoWo"], ["trainee-wochenende.html", "Trainee-Wochenende", "Trainee Weekend"]] },
     { titel: ["Soziales", "Social"], alle: ["soziale-aktionen.html", "Alle sozialen Aktionen", "All social projects"], punkte: [
-      ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"],
-      ["klamottenspende.html", "Klamottenspende", "Clothing Donation"], ["erdbeerfest-spende.html", "Erdbeerfest-Spende", "Strawberry Festival Donation"]] },
+      ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["tansania.html", "Hilfe für Tansania", "Help for Tanzania"],
+      ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"], ["klamottenspende.html", "Klamottenspende", "Clothing Donation"]] },
   ];
   const link = (p) => `<a href="${p[0]}">${T(p[1], p[2])}</a>`;
   const gruppe = (g) => `

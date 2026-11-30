@@ -388,9 +388,10 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 @media (max-width: 960px) { .sub .mehr-links { padding: 16px 0 56px; } .sub .mehr-links h2 { font-size: 28px; } .sub .mehr-links .more-link { font-size: 18px; } }
 .sub .mehr-links .more-link span { font: inherit; }
 
-/* Soziale Aktionen: Stichpunkte im Kopfbild (Alter, Termin, Ort) */
+/* Angebote: Stichpunkte im Kopfbild (Alter, Termin, Ort) */
 .sub .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
-.sub .hero-chips li { padding: 7px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; color: var(--white); font: 400 15px/1.2 var(--i); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.hero-chips li, .sub .hero-chips li { padding: 7px 16px; border-radius: 999px; background: var(--accent); color: #000; font: 600 15px/1.2 var(--i); }   /* Koralle mit schwarzer Schrift (gut lesbar) */
 
 /* Soziale Aktionen: Abschnitte mit eigenem Bild je Schritt – das Bild wechselt weich mit dem aktiven Schritt */
 .sub .story.mit-bildern .story-schritte > h2 { margin-bottom: 8px; font: 800 44px/1.1 var(--i); }

@@ -617,3 +617,8 @@ html, a, summary, .btn, .hero-btn, .karte-btn { text-decoration-skip-ink: none; 
 /* Zela ab „Programm“: Wörter der Zitate füllen sich beim Scrollen (seitlich.js) */
 .seitlich .z-quote blockquote p .wort { display: inline; margin: 0; font: inherit; transition: opacity .12s linear; }   /* nicht wie die Rollen-Zeile (span) im Zitat */
 @media (prefers-reduced-motion: reduce) { .seitlich .z-quote blockquote p .wort { transition: none; } }
+
+/* Stichpunkte im Kopfbild (Zela 2027; die Unterseiten haben dieselben Regeln in unterseiten.css) */
+.z-hero .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.z-hero .hero-chips li { padding: 7px 16px; border-radius: 999px; background: var(--accent); color: #000; font: 600 15px/1.2 var(--i); }
+.z-hero .hero-chips + .btn { margin-top: 20px; }

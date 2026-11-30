@@ -111,7 +111,19 @@ def story(pg, anker, titel, absaetze_, bildnr, bild_links=False):
  </div>
 </section>'''
 
-def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False):
+def mehr_links(links):
+    """Block „Mehr dazu“ mit externen Links (öffnen in neuem Tab)"""
+    punkte = "\n".join(f'  <li><a class="more-link" href="{u}" target="_blank" rel="noopener"><img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt=""><span>{n}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a></li>' for u, n in links)
+    return f'''<section class="mehr-links">
+ <div class="container">
+  <h2>{MEHR_DAZU}</h2>
+  <ul>
+{punkte}
+  </ul>
+ </div>
+</section>'''
+
+def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False, links=None):
     pg = fname[:-5]
     D = DETAIL[pg]
     cls = ' class="wide"' if wide else ""
@@ -120,6 +132,8 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     alt = f"Header-Bild {plain}"
     kommentar = f'<!-- ANMELDE-LINK {plain}: #ANMELDE-LINK-HIER-EINTRAGEN durch die Adresse der Anmeldung ersetzen -->\n<a class="btn" href="#ANMELDE-LINK-HIER-EINTRAGEN">Anmeldung</a>' if anmeldung else ""
     hero_inhalt = f"<h1{cls}>{h1}</h1>\n<p>{sub}</p>" + ("\n" + kommentar if kommentar else "")
+    zitat = f'<div class="ablauf-zitat">\n{zitat_tag(pg)}\n</div>\n\n' if pg in QUOTE_SEITE else ""   # Zitat nur, wo es eins gibt
+    mehr = "\n\n" + mehr_links(links) if links else ""
     main = f'''{tag_hero_split(hero_inhalt, "hero-split" + (" small" if small else ""), bildname(pg, 1, alt), alt)}
 
 {jump([("teaser", ta), ("vorbereitungen", tb)], "jump-detail")}
@@ -128,17 +142,14 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 
 {story(pg, "teaser", ta, pa, 2)}
 
-<div class="ablauf-zitat">
-{zitat_tag(pg)}
-</div>
-
-{story(pg, "vorbereitungen", tb, pb, 3, bild_links=True)}''' + (f"\n\n{KONTAKT}" if kontakt else "")
+{zitat}{story(pg, "vorbereitungen", tb, pb, 3, bild_links=True)}{mehr}''' + (f"\n\n{KONTAKT}" if kontakt else "")
     page(fname, plain, "", main, extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True)
 detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
 detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
+detail("erdbeerfest-spende.html", "Erdbeerfest-<br>Spende", "Erdbeerfest-Spende", small=True, kontakt=True, links=ERDBEER_LINKS)
 detail("gruppenstunde.html", "Gruppen-<br>stunde", "Gruppenstunde", anmeldung=False)
 detail("trainee-wochenende.html", "Trainee-<br>Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 
@@ -167,7 +178,8 @@ page("events.html", "Unsere Angebote", "events.html", f'''{simple_hero("events",
 
 SA = [("72h-aktion.html", "72h Aktion", "72h Aktion", "t2", ev("72h"), ' class="narrow h72"'),
       ("aktion.html", T_HILFE, "Hilfe im<br> Stadtteil", "t3", ev("hilfe"), ""),
-      ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), "")]
+      ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), ""),
+      ("erdbeerfest-spende.html", T_ERDBEER, "Erdbeerfest-<br>Spende", "t3", ev("erdbeer"), "")]
 page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", f'''{simple_hero("soziale-aktionen", "Soziale Aktionen", tight=True)}
 
 {jump(JUMP_SOZ, "jump-events")}
@@ -175,7 +187,7 @@ page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", f'''{
 {zahlen_tag("soziale-aktionen")}
 
 <div class="events-list">
-{tiles("soziale-aktionen", SA, ["aktion-72h", "aktion-2", "aktion-3"])}
+{tiles("soziale-aktionen", SA, ["aktion-72h", "aktion-2", "aktion-3", "aktion-4"])}
 </div>''')
 
 # ===================== FAQ =====================
@@ -328,13 +340,13 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
 
 # ===================== bilder/README.md ergänzen =====================
 titles = {"events": "Unsere Angebote (events.html)", "soziale-aktionen": "Soziale Aktionen (soziale-aktionen.html)",
-          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)",
+          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "erdbeerfest-spende": "Erdbeerfest-Spende (erdbeerfest-spende.html)",
           "gruppenstunde": "Gruppenstunde (gruppenstunde.html)", "trainee-wochenende": "Trainee-Wochenende (trainee-wochenende.html)",
           "faq": "FAQ (faq.html)", "impressum": "Impressum (impressum.html)", "datenschutz": "Datenschutz (datenschutz.html)", "ueber-uns": "Über uns (ueber-uns.html)", "team": "Unser Team (team.html)"}
 p = os.path.join(root, "bilder", "README.md")
 s = open(p).read().split("\n## Unterseiten")[0].rstrip("\n")
 s += "\n\n## Unterseiten\n"
-for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
+for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "erdbeerfest-spende", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
     s += f"\n### {titles[pg]}\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG[pg]) + "\n"
 open(p, "w").write(s)
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

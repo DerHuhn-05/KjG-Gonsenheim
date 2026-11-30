@@ -55,6 +55,7 @@ HERO_BILD = {
     "soziale-aktionen.html": "soziale-aktionen-1", "gruppenstunde.html": "gruppenstunde-1", "mowo.html": "mowo-1",
     "trainee-wochenende.html": "trainee-wochenende-1", "72h-aktion.html": "72h-aktion-1", "aktion.html": "aktion-1",
     "klamottenspende.html": "klamottenspende-1",
+    "erdbeerfest-spende.html": "erdbeerfest-spende-1",
 }
 
 # Skripte im <head>: gemeinsame Helfer zuerst, dann die Teile, die jede Seite braucht, dann seitenspezifische

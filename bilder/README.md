@@ -81,6 +81,14 @@ Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatis
 | `klamottenspende-2.jpg` | Bild Worum geht’s? |
 | `klamottenspende-3.jpg` | Bild Gut zu wissen |
 
+### Erdbeerfest-Spende (erdbeerfest-spende.html)
+
+| Datei | Wo auf der Seite |
+|---|---|
+| `erdbeerfest-spende-1.jpg` | Header-Bild Erdbeerfest-Spende |
+| `erdbeerfest-spende-2.jpg` | Bild Worum geht’s? |
+| `erdbeerfest-spende-3.jpg` | Bild Wohin geht das Geld? |
+
 ### Gruppenstunde (gruppenstunde.html)
 
 | Datei | Wo auf der Seite |

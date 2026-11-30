@@ -64,6 +64,7 @@ def card_text(titel):
 # Namen der Karten / Aktionen
 T_HILFE = t("Hilfe im Stadtteil", "Help in the Neighbourhood")
 T_KLAMOTTEN = t("Klamottenspende", "Clothing Donation")
+T_ERDBEER = t("Erdbeerfest-Spende", "Strawberry Festival Donation")
 T_72 = t("72-Stunden-Aktion", "72-Hour Project")
 T_72_CARD = t("72 Stunden Aktion", "72-Hour Project")
 reg("Monster Wochenende", "Monster Weekend")
@@ -121,6 +122,8 @@ EV_TXT = {
          "Three days, one project: together with other youth groups we help in our neighbourhood."),
  "hilfe": ("Nachbarschaftshilfe, Aufräumaktionen und Unterstützung bei Festen – wir packen an.",
            "Helping neighbours, tidying up and supporting festivals: we roll up our sleeves."),
+ "erdbeer": ("Mit unserem Getränkestand auf dem Erdbeerfest kamen rund 3.000 Euro für ein Krankenhaus in Tansania zusammen.",
+             "With our drinks stand at the Strawberry Festival we raised around 3,000 euros for a hospital in Tanzania."),
  "klamotten": ("Wir sammeln gut erhaltene Kleidung und geben sie an Menschen in Not weiter.",
                "We collect clothes in good condition and pass them on to people in need."),
 }
@@ -131,7 +134,7 @@ def ev(k):
 # Sprungmarken
 JUMP_EVENTS = [("teaser", t("Gruppenstunde", "Group Meetings")), ("vorbereitungen", t("MoWo", "MoWo")), ("finanzen", t("Trainee-Wochenende", "Trainee Weekend"))]
 JUMP_WER = [("teaser", t("Die KjG Gonsenheim", "The KjG Gonsenheim")), ("karte", t("Wo Sie uns finden können", "Where you can find us")), ("finanzen", t("KjG-Dachverband", "KjG Federation")), ("vorbereitungen", t("Zela 2027", "Zela 2027"))]
-JUMP_SOZ = [("aktion-72h", T_72), ("aktion-2", T_HILFE), ("aktion-3", T_KLAMOTTEN)]
+JUMP_SOZ = [("aktion-72h", T_72), ("aktion-2", T_HILFE), ("aktion-3", T_KLAMOTTEN), ("aktion-4", T_ERDBEER)]
 JUMP_TEAM = [("lagerleitung", t("Lagerleitung", "Camp management")), ("planungsleitung", t("Planungsleitung", "Planning team")), ("pfarrleitung", t("Pfarrleitung", "Parish liaison"))]
 
 # ============================ Detailseiten ============================
@@ -191,6 +194,19 @@ DETAIL = {
     "We collect clean clothing for children and adults; please no damaged items or shoes with holes. We will announce in good time when and where you can drop off your donations."),
    ("Kinder, die beim Sortieren helfen möchten, melden sich einfach bei uns an. Natürlich sind sie dabei immer in Begleitung.",
     "Children who would like to help with sorting simply register with us. Of course they are always accompanied.")])),
+ "erdbeerfest-spende": dict(
+  hero=("Aus einem Getränkestand auf dem Gonsenheimer Erdbeerfest wurde Hilfe für ein Krankenhaus in Tansania.",
+        "A drinks stand at the Gonsenheim Strawberry Festival turned into help for a hospital in Tanzania."),
+  a=(H_WORUM, [
+   ("Beim Gonsenheimer Erdbeerfest war die KjG Mainz-Gonsenheim mit einem eigenen Cocktail- und Getränkestand dabei. Den Erlös aus dem Verkauf haben wir gespendet.",
+    "At the Gonsenheim Strawberry Festival the KjG Mainz-Gonsenheim ran its own cocktail and drinks stand. We donated the proceeds from the sales."),
+   ("Dazu kamen Spenden über Social Media, über betterplace.org und direkt an die Schwestern. Insgesamt kamen so rund 3.000 Euro zusammen – allein online waren es bis Ende Juli 2025 schon 2.168,27 Euro.",
+    "On top of that came donations via social media, via betterplace.org and directly to the sisters. Altogether around 3,000 euros were raised – by the end of July 2025 the online donations alone came to 2,168.27 euros.")]),
+  b=(t("Wohin geht das Geld?", "Where does the money go?"), [
+   ("Die Spenden gehen an die Heilig-Geist-Schwestern. Sie setzen das Geld für die medizinische Behandlung bedürftiger Patientinnen und Patienten im Charlotte Hospital in Sanya Juu in Tansania ein.",
+    "The donations go to the Sisters of the Holy Spirit. They use the money for the medical treatment of patients in need at Charlotte Hospital in Sanya Juu, Tanzania."),
+   ("Über die Aktion hat die Mainzer Allgemeine Zeitung berichtet. Alle Infos zum Spendenprojekt findet ihr außerdem auf betterplace.org.",
+    "The Mainzer Allgemeine Zeitung reported on the campaign. You can also find all the details of the donation project on betterplace.org.")])),
  "gruppenstunde": dict(
   hero=("Spielen, basteln, lachen und neue Freunde finden: In der Gruppenstunde ist für jedes Kind etwas dabei.",
         "Playing, crafting, laughing and making new friends: there is something for every child at group meetings."),
@@ -335,6 +351,12 @@ def zitat_tag(seite):
 
 # Alt-Texte, Titel, Fragmente
 reg("Klamotten-", "Clothing"); reg("spende", "Donation")
+reg("Erdbeerfest-", "Strawberry Festival"); reg("Spende", "Donation")
+MEHR_DAZU = t("Mehr dazu", "Find out more")
+# ARTIKEL-LINK: die Startseite der Allgemeinen Zeitung durch die Adresse des Artikels ersetzen
+ERDBEER_LINKS = [("https://www.betterplace.org/de/projects/154623-behandlung-von-beduerftigen-im-charlotte-hospital-in-sanya-juu-tanzania", t("Spendenprojekt auf betterplace.org", "Donation project on betterplace.org")),
+                 ("https://www.allgemeine-zeitung.de/", t("Bericht in der Mainzer Allgemeinen Zeitung", "Report in the Mainzer Allgemeine Zeitung"))]
+reg("(öffnet in neuem Tab)", "(opens in a new tab)")
 for de, en in [("Das Wochenende", "The weekend"), ("Gut zu wissen", "Good to know"), ("Die KjG Gonsenheim", "The KjG Gonsenheim"), ("Worum geht’s?", "What is it about?")]:
     reg("Bild " + de, "Image: " + en)
 for de, en in [("Hilfe im Stadtteil", "Help in the Neighbourhood"), ("Klamottenspende", "Clothing Donation")]:
@@ -381,9 +403,10 @@ ZAHLEN = {
     "trainee-wochenende": [("uhr", 8, "Stunden Training", "Hours of training"), ("stern", 12, "Trainees", "Trainees"), ("gruppenleiter", 4, "erfahrene Begleiter", "Experienced mentors")],
     "72h-aktion": [("uhr", 72, "Stunden", "Hours"), ("gruppe", 25, "Helferinnen und Helfer", "Volunteers"), ("herz", 1, "Projekt für den Stadtteil", "Project for the neighbourhood")],
     "aktion": [("herz", 6, "Einsätze im Jahr", "Activities per year"), ("gruppe", 30, "Kinder im Einsatz", "Children helping"), ("uhr", 100, "Stunden Hilfe", "Hours of help")],
+    "erdbeerfest-spende": [("herz", 3000, "Euro Spenden", "Euros donated"), ("kalender", 2025, "Erdbeerfest", "Strawberry Festival"), ("haus", 1, "Krankenhaus in Tansania", "Hospital in Tanzania")],
     "klamottenspende": [("shirt", 500, "Kleidungsstücke", "Items of clothing"), ("kalender", 4, "Sammelaktionen", "Collections"), ("herz", 3, "Einrichtungen", "Organisations")],
     "events": [("kalender", 4, "Angebote", "Activities"), ("zelt", 10, "Tage Zeltlager", "Days of summer camp"), ("uhr", 40, "Wochen Gruppenstunde", "Weeks of group meetings")],
-    "soziale-aktionen": [("herz", 3, "Aktionen", "Projects"), ("uhr", 72, "Stunden am Stück", "Hours non-stop"), ("shirt", 500, "gespendete Kleidungsstücke", "Donated clothes")],
+    "soziale-aktionen": [("herz", 4, "Aktionen", "Projects"), ("uhr", 72, "Stunden am Stück", "Hours non-stop"), ("shirt", 500, "gespendete Kleidungsstücke", "Donated clothes")],
     "ueber-uns": [("gruppenleiter", 35, "Gruppenleiter", "Group leaders"), ("zelt", 21, "Zelte", "Tents"), ("kjg", 1977, "KjG seit", "KjG since")],
 }
 for _seite in ZAHLEN.values():
@@ -419,3 +442,9 @@ FEUER_ERZAEHLT = t("Erzählt am Feuer", "Told around the fire")
 FEUER_LIED = t("Lieblingslied am Feuer", "Favourite campfire song")
 reg("Weiter scrollen", "Keep scrolling")
 reg("Lagerfeuer", "Campfire")
+
+# Erdbeerfest-Spende: Alt-Texte und Seitentitel
+reg("Bild Wohin geht das Geld?", "Image: Where does the money go?")
+reg("Erdbeerfest-Spende – KjG Mainz-Gonsenheim", "Strawberry Festival Donation – KjG Mainz-Gonsenheim")
+reg("Header-Bild Erdbeerfest-Spende", "Header image: Strawberry Festival Donation")
+reg("Kachel-Bild Erdbeerfest-Spende", "Tile image: Strawberry Festival Donation")

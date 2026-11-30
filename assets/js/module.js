@@ -69,7 +69,7 @@
       ["mowo.html", "MoWo", "MoWo"], ["trainee-wochenende.html", "Trainee-Wochenende", "Trainee Weekend"]] },
     { titel: ["Soziales", "Social"], alle: ["soziale-aktionen.html", "Alle sozialen Aktionen", "All social projects"], punkte: [
       ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"],
-      ["klamottenspende.html", "Klamottenspende", "Clothing Donation"]] },
+      ["klamottenspende.html", "Klamottenspende", "Clothing Donation"], ["erdbeerfest-spende.html", "Erdbeerfest-Spende", "Strawberry Festival Donation"]] },
   ];
   const link = (p) => `<a href="${p[0]}">${T(p[1], p[2])}</a>`;
   const gruppe = (g) => `

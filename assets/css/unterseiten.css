@@ -379,3 +379,11 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 
 .sub .story + .kontakt-band, .sub .story + kjg-kontakt + .kontakt-band { margin-top: 0; }
 .sub .stats + .story { padding-top: 0; }   /* Abstand nach dem Zahlenband kommt schon vom Zahlenband */
+
+/* Block „Mehr dazu“ mit externen Links (z. B. Erdbeerfest-Spende) */
+.sub .mehr-links { padding: 24px 0 96px; }
+.sub .mehr-links h2 { font: 800 36px/1.1 var(--i); }
+.sub .mehr-links ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.sub .mehr-links .more-link { display: inline-flex; align-items: center; gap: 12px; color: #000; font: 400 21px/1.4 var(--i); }
+@media (max-width: 960px) { .sub .mehr-links { padding: 16px 0 56px; } .sub .mehr-links h2 { font-size: 28px; } .sub .mehr-links .more-link { font-size: 18px; } }
+.sub .mehr-links .more-link span { font: inherit; }

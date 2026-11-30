@@ -387,3 +387,24 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .sub .mehr-links .more-link { display: inline-flex; align-items: center; gap: 12px; color: #000; font: 400 21px/1.4 var(--i); }
 @media (max-width: 960px) { .sub .mehr-links { padding: 16px 0 56px; } .sub .mehr-links h2 { font-size: 28px; } .sub .mehr-links .more-link { font-size: 18px; } }
 .sub .mehr-links .more-link span { font: inherit; }
+
+/* Soziale Aktionen: Stichpunkte im Kopfbild (Alter, Termin, Ort) */
+.sub .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sub .hero-chips li { padding: 7px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; color: var(--white); font: 400 15px/1.2 var(--i); }
+
+/* Soziale Aktionen: Abschnitte mit eigenem Bild je Schritt – das Bild wechselt weich mit dem aktiven Schritt */
+.sub .story.mit-bildern .story-schritte > h2 { margin-bottom: 8px; font: 800 44px/1.1 var(--i); }
+.sub .story.mit-bildern .story-schritt { min-height: 34vh; justify-content: center; }
+.sub .story.mit-bildern .story-schritt + .story-schritt { margin-top: 0; }
+.sub .story-schritt h3 { color: var(--teal); font: 800 26px/1.2 var(--i); }
+.sub .story-rahmen .story-b { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.sub .story-rahmen .story-b:first-child, .sub .story.aktiv .story-rahmen .story-b.an { opacity: 1; }
+.sub .story.aktiv .story-rahmen .story-b:first-child:not(.an) { opacity: 0; }
+@media (max-width: 960px) {
+  .sub .hero-chips { margin-top: 18px; }
+  .sub .hero-chips li { font-size: 14px; padding: 6px 13px; }
+  .sub .story.mit-bildern .story-schritte > h2 { font-size: 30px; line-height: 36px; margin-top: 8px; }
+  .sub .story.mit-bildern .story-schritt { min-height: 30vh; }
+  .sub .story-schritt h3 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .sub .story-rahmen .story-b { transition: none; } }

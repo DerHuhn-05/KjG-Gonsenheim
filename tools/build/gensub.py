@@ -123,6 +123,30 @@ def mehr_links(links):
  </div>
 </section>'''
 
+def story_schritte(pg, anker, titel, schritte, bild_start, bild_links=False):
+    """Abschnitt als Scrollytelling mit eigenem Bild je Schritt (soziale Aktionen): links die Schritte (Überschrift + Text),
+    rechts das stehende Bild, das mit dem aktiven Schritt wechselt (Steuerung: assets/js/ablauf.js)"""
+    bilder, html = [], []
+    for k, ((tde, _ten), (de, _en)) in enumerate(schritte):
+        alt = f"Bild {tde}"
+        bilder.append(tag_bild(bildname(pg, bild_start + k, alt), alt, "media story-b"))
+        html.append(f'''<div class="story-schritt" data-bild="{k}">
+  <h3>{tde}</h3>
+  <p>{de}</p>
+</div>''')
+    nl = "\n"
+    return f'''<section class="story mit-bildern{" links" if bild_links else ""}" id="{anker}">
+ <div class="story-in">
+  <div class="story-bild"><div class="story-rahmen">
+{nl.join(bilder)}
+  </div></div>
+  <div class="story-schritte">
+  <h2>{titel}</h2>
+{nl.join(html)}
+  </div>
+ </div>
+</section>'''
+
 def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False, links=None):
     pg = fname[:-5]
     D = DETAIL[pg]
@@ -132,6 +156,14 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     alt = f"Header-Bild {plain}"
     kommentar = f'<!-- ANMELDE-LINK {plain}: #ANMELDE-LINK-HIER-EINTRAGEN durch die Adresse der Anmeldung ersetzen -->\n<a class="btn" href="#ANMELDE-LINK-HIER-EINTRAGEN">Anmeldung</a>' if anmeldung else ""
     hero_inhalt = f"<h1{cls}>{h1}</h1>\n<p>{sub}</p>" + ("\n" + kommentar if kommentar else "")
+    S = STORY_SOZIAL.get(pg)
+    if S:   # soziale Aktionen: Stichpunkte im Kopfbild, Schritte mit eigenem Bild
+        hero_inhalt += "\n<ul class=\"hero-chips\">" + "".join(f"<li>{de}</li>" for de, _en in S["chips"]) + "</ul>"
+        teil_a = story_schritte(pg, "teaser", ta, S["a"], 2)
+        teil_b = story_schritte(pg, "vorbereitungen", tb, S["b"], 2 + len(S["a"]), bild_links=True)
+    else:
+        teil_a = story(pg, "teaser", ta, pa, 2)
+        teil_b = story(pg, "vorbereitungen", tb, pb, 3, bild_links=True)
     zitat = f'<div class="ablauf-zitat">\n{zitat_tag(pg)}\n</div>\n\n' if pg in QUOTE_SEITE else ""   # Zitat nur, wo es eins gibt
     mehr = "\n\n" + mehr_links(links) if links else ""
     main = f'''{tag_hero_split(hero_inhalt, "hero-split" + (" small" if small else ""), bildname(pg, 1, alt), alt)}
@@ -140,9 +172,9 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 
 {zahlen_tag(pg)}
 
-{story(pg, "teaser", ta, pa, 2)}
+{teil_a}
 
-{zitat}{story(pg, "vorbereitungen", tb, pb, 3, bild_links=True)}{mehr}''' + (f"\n\n{KONTAKT}" if kontakt else "")
+{zitat}{teil_b}{mehr}''' + (f"\n\n{KONTAKT}" if kontakt else "")
     page(fname, plain, "", main, extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet

@@ -448,3 +448,55 @@ reg("Bild Wohin geht das Geld?", "Image: Where does the money go?")
 reg("Erdbeerfest-Spende – KjG Mainz-Gonsenheim", "Strawberry Festival Donation – KjG Mainz-Gonsenheim")
 reg("Header-Bild Erdbeerfest-Spende", "Header image: Strawberry Festival Donation")
 reg("Kachel-Bild Erdbeerfest-Spende", "Tile image: Strawberry Festival Donation")
+
+# ============================ Soziale Aktionen: Scrollytelling (Schritte mit eigenem Bild, Stichpunkte im Kopfbild) ============================
+# je Seite: chips = Stichpunkte im Kopfbild; a/b = Schritte der beiden Abschnitte: ((Titel DE, Titel EN), (Text DE, Text EN))
+def _d(seite, teil, i):
+    return DETAIL[seite][teil][1][i]
+
+STORY_SOZIAL = {
+ "72h-aktion": dict(
+  chips=[("Ab 8 Jahren", "From age 8"), ("72 Stunden am Stück", "72 hours non-stop"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim"), ("Termin folgt", "Date to follow")],
+  a=[(("Eine Aktion für ganz Deutschland", "An action across Germany"), _d("72h-aktion", "a", 0)),
+     (("Drei Tage, ein Projekt", "Three days, one project"),
+      ("Gemeinsam planen wir ein Projekt in Gonsenheim und setzen es in drei Tagen um – zum Beispiel einen Spielplatz verschönern, einen Garten anlegen oder etwas für unsere Nachbarinnen und Nachbarn auf die Beine stellen.",
+       "Together we plan a project in Gonsenheim and carry it out in three days – for example brightening up a playground, planting a garden or organising something for our neighbours.")),
+     (("Mit anpacken", "Lending a hand"), _d("72h-aktion", "a", 1))],
+  b=[(("In vertrauten Gruppen", "In familiar groups"), _d("72h-aktion", "b", 0)),
+     (("Anmeldung und Ablauf", "Registration and schedule"), _d("72h-aktion", "b", 1)),
+     (("Fragen?", "Questions?"),
+      ("Schreibt uns einfach eine E-Mail oder meldet euch über Instagram – wir erzählen euch gern mehr über die Aktion.",
+       "Just send us an email or get in touch on Instagram – we are happy to tell you more about the project."))]),
+ "aktion": dict(
+  chips=[("Ab 8 Jahren", "From age 8"), ("Mehrmals im Jahr", "Several times a year"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
+  a=[(("Helfen, wo es gebraucht wird", "Helping where help is needed"), _d("aktion", "a", 0)),
+     (("Gemeinsam ausgesucht", "Chosen together"),
+      ("Welche Aufgabe wir anpacken, entscheiden die Kinder mit: Sie sammeln Ideen, wir schauen gemeinsam, was machbar ist, und planen den Einsatz Schritt für Schritt.",
+       "The children help decide which task we take on: they collect ideas, together we look at what is feasible and plan the activity step by step.")),
+     (("Etwas bewirken", "Making a difference"), _d("aktion", "a", 1))],
+  b=[(("Sicher begleitet", "Safely accompanied"), _d("aktion", "b", 0)),
+     (("Termine", "Dates"), _d("aktion", "b", 1))]),
+ "klamottenspende": dict(
+  chips=[("Für alle Altersgruppen", "For all ages"), ("Mehrmals im Jahr", "Several times a year"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
+  a=[(("Sammeln und weitergeben", "Collecting and passing on"), _d("klamottenspende", "a", 0)),
+     (("Sortieren und packen", "Sorting and packing"),
+      ("Gemeinsam sortieren wir die Spenden nach Größen und Jahreszeiten, packen sie in Kisten und beschriften sie – so kommt jedes Stück dort an, wo es gebraucht wird.",
+       "Together we sort the donations by size and season, pack them into boxes and label them – so every item ends up where it is needed.")),
+     (("Teilen lernen", "Learning to share"), _d("klamottenspende", "a", 1))],
+  b=[(("Was wir sammeln", "What we collect"), _d("klamottenspende", "b", 0)),
+     (("Mithelfen", "Helping out"), _d("klamottenspende", "b", 1))]),
+ "erdbeerfest-spende": dict(
+  chips=[("Erdbeerfest 2025", "Strawberry Festival 2025"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim"), ("Rund 3.000 € Spenden", "Around €3,000 donated")],
+  a=[(("Unser Stand", "Our stand"), _d("erdbeerfest-spende", "a", 0)),
+     (("Die Spenden", "The donations"), _d("erdbeerfest-spende", "a", 1)),
+     (("Danke!", "Thank you!"),
+      ("Danke an alle, die an unserem Stand vorbeigekommen sind und gespendet haben – ihr habt diese Hilfe möglich gemacht.",
+       "Thank you to everyone who came by our stand and donated – you made this help possible."))],
+  b=[(("Für die Heilig-Geist-Schwestern", "For the Sisters of the Holy Spirit"), _d("erdbeerfest-spende", "b", 0)),
+     (("Nachzulesen", "Read more"), _d("erdbeerfest-spende", "b", 1))]),
+}
+for _s in STORY_SOZIAL.values():
+    for _de, _en in _s["chips"]:
+        reg(_de, _en)
+    for (_tde, _ten), (_de, _en) in _s["a"] + _s["b"]:
+        reg(_tde, _ten); reg(_de, _en); reg("Bild " + _tde, "Image: " + _ten)

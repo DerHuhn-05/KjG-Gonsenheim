@@ -50,10 +50,12 @@ KJG.beiBereit(() => {
     return knopf;
   };
   const zurueck = pfeil(-1), weiter = pfeil(1);
+  // Fortschrittsbalken: ein Segment je Person – es läuft voll, während die Person nach vorn rückt
   const nummern = personen.map((p, i) => {
     const knopf = document.createElement("button");
     knopf.type = "button";
-    knopf.textContent = i + 1;
+    knopf.className = "feuer-seg";
+    knopf.innerHTML = "<i></i>";
     knopf.setAttribute("aria-label", namen[i].textContent);
     knopf.addEventListener("click", () => zuPerson(i));
     return knopf;
@@ -132,6 +134,10 @@ KJG.beiBereit(() => {
         if (j === vorn) knopf.setAttribute("aria-current", "true"); else knopf.removeAttribute("aria-current");
       });
     }
+    nummern.forEach((knopf, j) => {   // Segment j füllt sich, während Person j von Platz 2 nach vorn rückt
+      const fuellung = (j === 0 ? 1 : KJG.klemmen(f - (j - 1))).toFixed(3);
+      if (knopf.dataset.f !== fuellung) { knopf.dataset.f = fuellung; knopf.firstChild.style.transform = `scaleX(${fuellung})`; }
+    });
     const flamme = lerp(0.85, 1, weich(KJG.klemmen(p * 3))) * feuerSkala;   // das Feuer wächst am Anfang noch ein wenig
     stelle.style.transform = `translate(-50%,${feuerVersatz.toFixed(0)}px) translate(0,-100%) scale(${flamme.toFixed(3)})`;
     if (!hinweis) hinweis = feuer.querySelector(".scroll-hinweis");

@@ -53,57 +53,70 @@ Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatis
 
 | Datei | Wo auf der Seite |
 |---|---|
-| `mowo-1.jpg` | Header-Bild MoWo – Monsterwochenende |
 | `mowo-2.jpg` | Bild Worum geht’s? |
 | `mowo-3.jpg` | Bild Gut zu wissen |
+| `mowo-1.jpg` | Header-Bild MoWo – Monsterwochenende |
 
 ### 72h-Aktion (72h-aktion.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
+| `72h-aktion-2.jpg` | Bild Eine Aktion für ganz Deutschland |
+| `72h-aktion-3.jpg` | Bild Drei Tage, ein Projekt |
+| `72h-aktion-4.jpg` | Bild Mit anpacken |
+| `72h-aktion-5.jpg` | Bild In vertrauten Gruppen |
+| `72h-aktion-6.jpg` | Bild Anmeldung und Ablauf |
+| `72h-aktion-7.jpg` | Bild Fragen? |
 | `72h-aktion-1.jpg` | Header-Bild 72h-Aktion |
-| `72h-aktion-2.jpg` | Bild Worum geht’s? |
-| `72h-aktion-3.jpg` | Bild Gut zu wissen |
 
 ### Hilfe im Stadtteil (aktion.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
+| `aktion-2.jpg` | Bild Helfen, wo es gebraucht wird |
+| `aktion-3.jpg` | Bild Gemeinsam ausgesucht |
+| `aktion-4.jpg` | Bild Etwas bewirken |
+| `aktion-5.jpg` | Bild Sicher begleitet |
+| `aktion-6.jpg` | Bild Termine |
 | `aktion-1.jpg` | Header-Bild Hilfe im Stadtteil |
-| `aktion-2.jpg` | Bild Worum geht’s? |
-| `aktion-3.jpg` | Bild Gut zu wissen |
 
 ### Klamottenspende (klamottenspende.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
+| `klamottenspende-2.jpg` | Bild Sammeln und weitergeben |
+| `klamottenspende-3.jpg` | Bild Sortieren und packen |
+| `klamottenspende-4.jpg` | Bild Teilen lernen |
+| `klamottenspende-5.jpg` | Bild Was wir sammeln |
+| `klamottenspende-6.jpg` | Bild Mithelfen |
 | `klamottenspende-1.jpg` | Header-Bild Klamottenspende |
-| `klamottenspende-2.jpg` | Bild Worum geht’s? |
-| `klamottenspende-3.jpg` | Bild Gut zu wissen |
 
 ### Erdbeerfest-Spende (erdbeerfest-spende.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
+| `erdbeerfest-spende-2.jpg` | Bild Unser Stand |
+| `erdbeerfest-spende-3.jpg` | Bild Die Spenden |
+| `erdbeerfest-spende-4.jpg` | Bild Danke! |
+| `erdbeerfest-spende-5.jpg` | Bild Für die Heilig-Geist-Schwestern |
+| `erdbeerfest-spende-6.jpg` | Bild Nachzulesen |
 | `erdbeerfest-spende-1.jpg` | Header-Bild Erdbeerfest-Spende |
-| `erdbeerfest-spende-2.jpg` | Bild Worum geht’s? |
-| `erdbeerfest-spende-3.jpg` | Bild Wohin geht das Geld? |
 
 ### Gruppenstunde (gruppenstunde.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
-| `gruppenstunde-1.jpg` | Header-Bild Gruppenstunde |
 | `gruppenstunde-2.jpg` | Bild Was wird gemacht |
 | `gruppenstunde-3.jpg` | Bild Gut zu wissen |
+| `gruppenstunde-1.jpg` | Header-Bild Gruppenstunde |
 
 ### Trainee-Wochenende (trainee-wochenende.html)
 
 | Datei | Wo auf der Seite |
 |---|---|
-| `trainee-wochenende-1.jpg` | Header-Bild Trainee-Wochenende |
 | `trainee-wochenende-2.jpg` | Bild Das Wochenende |
 | `trainee-wochenende-3.jpg` | Bild Gut zu wissen |
+| `trainee-wochenende-1.jpg` | Header-Bild Trainee-Wochenende |
 
 ### Über uns (ueber-uns.html)
 

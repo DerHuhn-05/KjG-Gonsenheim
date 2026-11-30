@@ -3,7 +3,7 @@
    - Zitat (zwischen den Abschnitten): die Buchstaben füllen sich beim Scrollen nacheinander von leicht transparent zu voll */
 KJG.beiBereit(() => {
   "use strict";
-  const SCHRITT_LINIE = 0.6, HANDY_SCHRITT_LINIE = 0.8;   // ein Absatz ist aktiv, sobald seine Oberkante über dieser Höhe liegt (Anteil des Fensters)
+  const SCHRITT_LINIE = 0.6, HANDY_SCHRITT_LINIE = 0.72;   // ein Absatz ist aktiv, sobald seine Oberkante über dieser Höhe liegt (Anteil des Fensters)
   const BUCHSTABE_BLASS = 0.2;                            // Deckkraft eines noch nicht „gelesenen“ Buchstabens
   // das erste Wort ist von Anfang an gefüllt; der Rest füllt sich erst, wenn das Zitat kurz vor der Bildschirmmitte ist
   const ZITAT_START = 0.6, ZITAT_ENDE = 0.25;             // Oberkante des Zitats wandert von 60 % auf 25 % der Fensterhöhe
@@ -11,7 +11,7 @@ KJG.beiBereit(() => {
 
   const abschnitte = [...document.querySelectorAll(".story")].map((story) => {
     story.classList.add("aktiv");
-    return { schritte: [...story.querySelectorAll(".story-schritt")], zuletzt: -1 };
+    return { schritte: [...story.querySelectorAll(".story-schritt")], bilder: [...story.querySelectorAll(".story-b")], zuletzt: -1 };
   });
 
   // Zitat in Buchstaben zerlegen. Vorleseprogramme bekommen den Text am Stück, die Buchstaben-Spans sind für sie verborgen.
@@ -57,6 +57,8 @@ KJG.beiBereit(() => {
       if (aktiv === a.zuletzt) return;
       a.zuletzt = aktiv;
       a.schritte.forEach((el, i) => el.classList.toggle("an", i === aktiv));
+      const bild = Number(a.schritte[aktiv].dataset.bild || 0);   // soziale Aktionen: jedes Kapitel hat sein eigenes Bild
+      a.bilder.forEach((el, i) => el.classList.toggle("an", i === bild));
     });
 
     if (buchstaben.length) {

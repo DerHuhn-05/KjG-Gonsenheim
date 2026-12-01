@@ -31,7 +31,6 @@ html = f'''<!DOCTYPE html>
 <body class="wartung">
 <main class="wartung-in">
   <div class="lang"></div>
-  <img class="wartung-logo" src="assets/img/logo-icon.svg" width="192" height="190" alt="">
   <img class="wartung-schrift" src="assets/img/logo-header.svg" width="250" height="49" alt="KjG – Katholische junge Gemeinde">
   <h1>{TITEL}</h1>
   <p>{TEXT}</p>

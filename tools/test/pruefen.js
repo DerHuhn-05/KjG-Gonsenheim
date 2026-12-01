@@ -45,7 +45,7 @@ const detailseite = async (seite, ort) => {
 const FUNKTIONEN = {
   "gruppenstunde.html": detailseite, "mowo.html": detailseite, "trainee-wochenende.html": detailseite,
   "72h-aktion.html": detailseite, "aktion.html": detailseite, "klamottenspende.html": detailseite,
-  "index.html": async (seite, ort, breite) => {
+  "startseite.html": async (seite, ort, breite) => {
     await seite.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
     await warten(seite, 200);
     if (!(await seite.$(".site-header.scrolled"))) melden(ort, "Kopfzeile wird beim Scrollen nicht Petrol");

@@ -82,14 +82,14 @@
     </details>`;
 
   function header(el) {
-    const seite = attr(el, "seite", "index.html"), aktiv = attr(el, "aktiv", "");
+    const seite = attr(el, "seite", "startseite.html"), aktiv = attr(el, "aktiv", "");
     const nav = MENUE.map((m) => `<a href="${m[0]}"${m[0] === aktiv ? ' aria-current="page"' : ""}>${T(m[1], m[2])}</a>`).join("\n      ");
     const sprache = EN
       ? `<a href="../${seite}" class="de" lang="de" hreflang="de">DE</a><span class="sep"></span><a href="${seite}" class="en active" lang="en" hreflang="en" aria-current="true">EN</a>`
       : `<a href="${seite}" class="de active" lang="de" hreflang="de" aria-current="true">DE</a><span class="sep"></span><a href="en/${seite}" class="en" lang="en" hreflang="en">EN</a>`;
     return vorlage(`<header class="site-header">
   <div class="bar">
-    <a class="logo" href="index.html" aria-label="${T("KjG Mainz-Gonsenheim – Startseite", "KjG Mainz-Gonsenheim – Home")}"><img src="${BASIS}assets/img/logo-header.svg" width="250" height="49" alt="${T("KjG – Katholische junge Gemeinde", "KjG – Catholic Young Community")}"></a>
+    <a class="logo" href="startseite.html" aria-label="${T("KjG Mainz-Gonsenheim – Startseite", "KjG Mainz-Gonsenheim – Home")}"><img src="${BASIS}assets/img/logo-header.svg" width="250" height="49" alt="${T("KjG – Katholische junge Gemeinde", "KjG – Catholic Young Community")}"></a>
     <nav class="main-nav" aria-label="${T("Hauptnavigation", "Main navigation")}">
       ${nav}
     </nav>
@@ -97,7 +97,7 @@
     <button class="menu-toggle" aria-label="${T("Menü öffnen", "Open menu")}" aria-expanded="false"><span class="bar1"></span><span class="bar2"></span></button>
   </div>
   <nav class="mobile-nav" aria-label="${T("Mobile Navigation", "Mobile navigation")}">
-    <a href="index.html">${T("Startseite", "Home")}</a>
+    <a href="startseite.html">${T("Startseite", "Home")}</a>
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
     ${gruppe(GRUPPEN[1])}
     <a href="team.html">Team</a>
@@ -113,7 +113,7 @@
     const mail = `<a href="mailto:${MAIL}">kjg.mainzgonsenheim@<br>gmail.com</a>`;
     return vorlage(`<footer class="site-footer">
   <div class="grid">
-    <div class="brand"><a href="index.html"><img class="footer-logo" src="${BASIS}assets/img/logo-icon.svg" width="192" height="190" alt="${T("KjG Logo – zur Startseite", "KjG logo – to the home page")}"></a></div>
+    <div class="brand"><a href="startseite.html"><img class="footer-logo" src="${BASIS}assets/img/logo-icon.svg" width="192" height="190" alt="${T("KjG Logo – zur Startseite", "KjG logo – to the home page")}"></a></div>
     <div class="col">
       <h3>${extern(MAPS, T("Adresse", "Address"))}</h3>
       <ul><li>${extern(MAPS, "Pfarrer-Grimm-Strasse 1")}</li><li>${extern(MAPS, "55124 Mainz")}</li></ul>

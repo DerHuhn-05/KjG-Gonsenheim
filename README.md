@@ -8,7 +8,8 @@ Startseite als statisches HTML/CSS (kein Build-Schritt), 1:1 nach dem Figma-Entw
 ## Seiten
 | Datei | Seite |
 |---|---|
-| `index.html` | Startseite |
+| `index.html` | Wartungsseite „Wir bauen gerade um“ (solange die neue Seite im Umbau ist; erzeugt von `tools/build/genwartung.py`) |
+| `startseite.html` | Startseite |
 | `zela-2027.html` | Zela 2027 |
 | `events.html` | Unsere Events (Übersicht) |
 | `gruppenstunde.html` · `mowo.html` · `trainee-wochenende.html` | Event-Detailseiten |

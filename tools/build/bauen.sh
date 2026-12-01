@@ -6,6 +6,7 @@ cd "$(dirname "$0")/../.."
 B=tools/build
 rm -f "$B/pairs.json"
 python3 "$B/genstart.py" .
+python3 "$B/genwartung.py" .               # Wartungsseite als index.html (Startseite liegt unter startseite.html)
 python3 "$B/genzela.py" .
 python3 "$B/gensub.py" .
 python3 "$B/genen.py" .                     # englische Texte der Inhalte sammeln

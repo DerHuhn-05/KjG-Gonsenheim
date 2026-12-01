@@ -625,3 +625,22 @@ html, a, summary, .btn, .hero-btn, .karte-btn { text-decoration-skip-ink: none; 
 
 /* Zela-Kopf: Anmelde-Button als runde Pille (passt zu den Stichpunkten) */
 .z-hero .btn { border-radius: 999px; padding: 0 44px; }
+
+/* ---------- Wartungsseite (index.html, solange die Website umgebaut wird) ---------- */
+body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; place-items: center; background: var(--teal); color: var(--white); }
+.wartung-in { position: relative; width: min(640px, calc(100vw - 48px)); padding: 72px 0; text-align: center; }
+.wartung .lang { position: fixed; top: 24px; right: 24px; display: flex; align-items: center; gap: 10px; }
+.wartung .lang a { color: var(--white); font: 400 20px/1 var(--i); }
+.wartung .lang a.active { font-weight: 700; }
+.wartung .lang .sep { width: 2px; height: 24px; background: var(--white); }
+.wartung-logo { display: block; width: 120px; height: auto; margin: 0 auto 28px; }
+.wartung-schrift { display: block; width: 220px; height: auto; margin: 0 auto 48px; }
+.wartung h1 { color: var(--white); font: 800 48px/1.1 var(--i); }
+.wartung-in p { margin: 20px auto 0; max-width: 34em; font: 400 20px/1.55 var(--i); }
+.wartung-in .wartung-kontakt { margin-top: 28px; }
+.wartung-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
+.wartung-links .btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; background: var(--white); color: var(--teal); font: 600 18px/1 var(--i); transition: background .15s; }
+.wartung-links .btn:hover { background: #e9f3f3; }
+.wartung-links .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) { .wartung h1 { font-size: 34px; } .wartung-in p { font-size: 17px; } .wartung-logo { width: 96px; } .wartung-schrift { width: 180px; margin-bottom: 36px; } }
+.wartung .lang a, .wartung .lang .sep { position: static; left: auto; top: auto; }   /* nicht die Positionen aus der Kopfzeile übernehmen */

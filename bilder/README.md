@@ -11,7 +11,7 @@ Hier alle Bilder und das Header-Video der Startseite ablegen. Jede Bildfläche l
 
 **Tipp:** Bilder auf ca. 1600–2000 px Breite verkleinern (< 500 KB). Das Video als MP4 (H.264) ohne Ton, möglichst unter 10 MB (Cloudflare Pages erlaubt max. 25 MB pro Datei).
 
-## Startseite (index.html)
+## Startseite (startseite.html)
 
 | Datei | Wo auf der Seite |
 |---|---|

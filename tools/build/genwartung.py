@@ -6,9 +6,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inhalt import t, reg
 root = sys.argv[1]
 
-TITEL = t("Wir bauen gerade um", "We are rebuilding")
-TEXT = t("Unsere Website befindet sich gerade in Wartungsarbeiten. Wir bauen für euch um – schon bald ist die neue Seite der KjG Mainz-Gonsenheim online.",
-         "Our website is currently undergoing maintenance. We are rebuilding it for you – the new KjG Mainz-Gonsenheim website will be online soon.")
+TITEL = t("Wir bauen die Zelte auf", "We are pitching the tents")
+TEXT = t("Wir machen gerade eine Wartungspause und bauen unsere Website komplett neu auf. Schon bald ist die neue Seite der KjG Mainz-Gonsenheim online.",
+         "We are taking a maintenance break and rebuilding our website from scratch. The new KjG Mainz-Gonsenheim website will be online soon.")
+ZELT_ALT = t("Ein Zelt wird aufgebaut", "A tent being pitched")
 KONTAKT = t("Bis dahin erreicht ihr uns per E-Mail oder auf Instagram.", "Until then you can reach us by email or on Instagram.")
 SEITENTITEL = t("Wartungsarbeiten – KjG Mainz-Gonsenheim", "Maintenance – KjG Mainz-Gonsenheim")
 reg("KjG – Katholische junge Gemeinde", "KjG – Catholic Young Community")
@@ -32,6 +33,19 @@ html = f'''<!DOCTYPE html>
 <main class="wartung-in">
   <div class="lang"></div>
   <img class="wartung-schrift" src="assets/img/logo-header.svg" width="250" height="49" alt="KjG – Katholische junge Gemeinde">
+  <!-- Zelt-Animation: Boden → Stange → Plane klappt auf → Eingang → Spannseile → Fähnchen weht (nur CSS, siehe style.css „Wartungsseite“) -->
+  <svg class="zelt" viewBox="0 0 320 200" role="img" aria-label="{ZELT_ALT}">
+    <line class="zelt-boden" x1="20" y1="180" x2="300" y2="180"/>
+    <line class="zelt-stange" x1="160" y1="180" x2="160" y2="28"/>
+    <g class="zelt-plane">
+      <polygon class="zelt-links" points="160,50 70,180 160,180"/>
+      <polygon class="zelt-rechts" points="160,50 250,180 160,180"/>
+    </g>
+    <polygon class="zelt-tuer" points="160,96 136,180 184,180"/>
+    <line class="zelt-seil zelt-seil-l" x1="160" y1="52" x2="36" y2="180"/>
+    <line class="zelt-seil zelt-seil-r" x1="160" y1="52" x2="284" y2="180"/>
+    <path class="zelt-fahne" d="M160 28 L190 35 L160 42 Z"/>
+  </svg>
   <h1>{TITEL}</h1>
   <p>{TEXT}</p>
   <p class="wartung-kontakt">{KONTAKT}</p>

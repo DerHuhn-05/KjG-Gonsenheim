@@ -633,7 +633,7 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .wartung .lang a { color: var(--white); font: 400 20px/1 var(--i); }
 .wartung .lang a.active { font-weight: 700; }
 .wartung .lang .sep { width: 2px; height: 24px; background: var(--white); }
-.wartung-schrift { display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto 48px; }
+.wartung-schrift { display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto 40px; }
 .wartung h1 { color: var(--white); font: 800 48px/1.1 var(--i); }
 .wartung-in p { margin: 20px auto 0; max-width: 34em; font: 400 20px/1.55 var(--i); }
 .wartung-in .wartung-kontakt { margin-top: 28px; }
@@ -643,3 +643,32 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .wartung-links .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) { .wartung h1 { font-size: 34px; } .wartung-in p { font-size: 17px; } .wartung-schrift { width: 260px; margin-bottom: 36px; } }
 .wartung .lang a, .wartung .lang .sep { position: static; left: auto; top: auto; }   /* nicht die Positionen aus der Kopfzeile übernehmen */
+
+/* ---------- Wartungsseite: Zelt-Animation „Wir bauen die Zelte auf“ ----------
+   Ablauf (einmalig): Boden zieht sich (0–0,7 s) → Stange wächst (0,6–1,3 s) → Plane klappt von der Stange nach außen auf (1,2–2,2 s)
+   → Eingang erscheint (2,1–2,6 s) → Spannseile (2,4–3,1 s) → Fähnchen (3,0 s) und weht danach weiter */
+.zelt { display: block; width: min(320px, 80vw); height: auto; margin: 0 auto 24px; overflow: visible; }
+.zelt line { stroke: var(--white); stroke-linecap: round; }
+.zelt-boden { stroke-width: 4; stroke-dasharray: 280; stroke-dashoffset: 280; animation: zelt-zeichnen .7s ease-out forwards; }
+.zelt-stange { stroke-width: 4; stroke-dasharray: 152; stroke-dashoffset: 152; animation: zelt-zeichnen .7s ease-out .6s forwards; }
+.zelt-plane { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleX(0); animation: zelt-aufklappen 1s cubic-bezier(.2,.9,.3,1.15) 1.2s forwards; }
+.zelt-links { fill: var(--white); }
+.zelt-rechts { fill: #d9ecec; }
+.zelt-tuer { fill: var(--teal); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: zelt-tuer .5s ease-out 2.1s forwards; }
+.zelt-seil { stroke-width: 2; opacity: .7; stroke-dasharray: 180; stroke-dashoffset: 180; animation: zelt-zeichnen .7s ease-out 2.4s forwards; }
+.zelt-seil-r { animation-delay: 2.55s; }
+.zelt-fahne { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: 0 50%; animation: zelt-fahne-auf .4s ease-out 3s forwards, zelt-wehen 1.6s ease-in-out 3.4s infinite alternate; }
+.wartung h1, .wartung-in p, .wartung-links { opacity: 0; animation: zelt-text .7s ease-out forwards; }
+.wartung h1 { animation-delay: 2.6s; }
+.wartung-in p { animation-delay: 2.9s; }
+.wartung-links { animation-delay: 3.2s; }
+@keyframes zelt-zeichnen { to { stroke-dashoffset: 0; } }
+@keyframes zelt-aufklappen { to { transform: scaleX(1); } }
+@keyframes zelt-tuer { to { opacity: 1; transform: scaleY(1); } }
+@keyframes zelt-fahne-auf { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes zelt-wehen { from { transform: skewY(-6deg) scaleX(1); } to { transform: skewY(5deg) scaleX(.9); } }
+@keyframes zelt-text { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .zelt *, .wartung h1, .wartung-in p, .wartung-links { animation: none !important; opacity: 1; stroke-dashoffset: 0; transform: none; }
+  .zelt-seil { opacity: .7; }
+}

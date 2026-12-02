@@ -658,10 +658,10 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .zelt-seil { stroke-width: 2; opacity: .7; stroke-dasharray: 180; stroke-dashoffset: 180; animation: zelt-zeichnen .7s ease-out 2.4s forwards; }
 .zelt-seil-r { animation-delay: 2.55s; }
 .zelt-fahne { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: 0 50%; animation: zelt-fahne-auf .4s ease-out 3s forwards, zelt-wehen 1.6s ease-in-out 3.4s infinite alternate; }
-.wartung h1, .wartung-in p, .wartung-links { opacity: 0; animation: zelt-text .7s ease-out forwards; }
-.wartung h1 { animation-delay: 2.6s; }
-.wartung-in p { animation-delay: 2.9s; }
-.wartung-links { animation-delay: 3.2s; }
+.wartung h1, .wartung-in p, .wartung-links { opacity: 0; animation: zelt-text 2.8s ease-out forwards; }   /* Schrift erscheint langsam, gleichzeitig mit dem Zeltaufbau */
+.wartung h1 { animation-delay: .2s; }
+.wartung-in p { animation-delay: .5s; }
+.wartung-links { animation-delay: .8s; }
 @keyframes zelt-zeichnen { to { stroke-dashoffset: 0; } }
 @keyframes zelt-aufklappen { to { transform: scaleX(1); } }
 @keyframes zelt-tuer { to { opacity: 1; transform: scaleY(1); } }

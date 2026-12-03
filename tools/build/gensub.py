@@ -168,14 +168,22 @@ def _auswahl(name, pflicht=False, vorauswahl=None):
     return (f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{_pflicht(pflicht)}</label>'
             f'<select id="f-{name}" name="{name}"{" required" if pflicht else ""}>{leer}{opts}</select></div>')
 
+def _schalter(name, vorauswahl=None, was=None):
+    """Zwei bis drei Optionen als Schalter (Radio-Knöpfe, die wie ein Slider aussehen): bricht auf dem Handy nicht um, Pflicht"""
+    opts = "".join(f'<label><input type="radio" name="{name}" value="{v}" required{" checked" if v == vorauswahl else ""}><span>{l}</span></label>' for v, l in KF_AUSWAHL[name])
+    umgebung = f' data-was="{was}"' if was else ""
+    return (f'<div class="f-feld f-wahl"{umgebung} role="radiogroup" aria-labelledby="l-{name}"><span class="f-etikett" id="l-{name}">{KF_TEXTE[name]}{_pflicht(True)}</span>'
+            f'<div class="f-schalter n{len(KF_AUSWAHL[name])}">{opts}</div></div>')
+
 def _gruppe(thema, titel, *felder, offen=False):
     return f'<fieldset class="f-gruppe" data-thema="{thema}"{"" if offen else " hidden"}><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
 
 def _leihfelder(vorauswahl=None):
-    """Material ausleihen: Material, Anzahl (je nach Material), Zeitraum – alles Pflicht außer Verein/Gruppe. Die Anzahl-Felder blendet kontaktformular.js je nach Material ein."""
-    return [_auswahl("leih_was", True, vorauswahl),
-            _feld("leih_anzahl_bubble", "number", was="bubbleball beides", min=1, max=99, inputmode="numeric"),
-            _feld("leih_anzahl_zelte", "number", was="zelte beides", min=1, max=99, inputmode="numeric"),
+    """Material ausleihen: Material (Bubble Ball oder Zelte, nie beides), bei Zelten die Art, Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe. Die Anzahl-Felder blendet kontaktformular.js je nach Material ein."""
+    return [_schalter("leih_was", vorauswahl),
+            f'<p class="f-hinweis f-getrennt">{KF_TEXTE["leih_getrennt"]}</p>',
+            _schalter("leih_zelt", was="zelte"),
+            _feld("leih_anzahl", "number", True, min=1, max=99, inputmode="numeric"),
             '<div class="f-zeile">' + _feld("leih_von", "date", True) + _feld("leih_bis", "date", True) + '</div>',
             f'<p class="f-hinweis">{KF_TEXTE["datum_hinweis"]}</p>',
             _feld("leih_gruppe", maxlength=120)]

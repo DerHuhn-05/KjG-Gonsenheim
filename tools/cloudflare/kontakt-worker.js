@@ -25,24 +25,25 @@ const ZUSATZ = {
   allgemein: [],
   zela: ["zela_alter", "zela_anliegen"],
   angebote: ["angebot", "angebot_alter"],
-  ausleihen: ["leih_was", "leih_anzahl_bubble", "leih_anzahl_zelte", "leih_von", "leih_bis", "leih_gruppe"],
+  ausleihen: ["leih_was", "leih_zelt", "leih_anzahl", "leih_von", "leih_bis", "leih_gruppe"],
   soziales: ["soz_thema"],
 };
 const LABEL = {
   zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen",
   angebot: "Angebot", angebot_alter: "Alter des Kindes",
-  leih_was: "Material", leih_anzahl_bubble: "Anzahl Bubble Balls", leih_anzahl_zelte: "Anzahl Zelte", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_gruppe: "Verein / Gruppe",
+  leih_was: "Material", leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_gruppe: "Verein / Gruppe",
   soz_thema: "Aktion",
 };
 // Auswahlfelder: erlaubte Werte → Klartext in der Mail
 const AUSWAHL = {
   zela_anliegen: { anmeldung: "Frage zur Anmeldung", kosten: "Kosten und Zuschüsse", ablauf: "Ablauf und Packliste", sonstiges: "Sonstiges" },
   angebot: { gruppenstunde: "Gruppenstunde", mowo: "MoWo (Monsterwochenende)", trainee: "Trainee-Wochenende" },
-  leih_was: { bubbleball: "Bubble Ball", zelte: "Zelte", beides: "Bubble Ball und Zelte" },
+  leih_was: { bubbleball: "Bubble Ball", zelte: "Zelte" },
+  leih_zelt: { schlafzelte: "Schlafzelte", hauszelte: "Hauszelte" },
   soz_thema: { "72h": "72-Stunden-Aktion", tansania: "Hilfe für Tansania / Spenden", stadtteil: "Hilfe im Stadtteil", klamotten: "Klamottenspende", sonstiges: "Sonstiges" },
 };
 const DATUM = ["leih_von", "leih_bis"];
-const ZAHL = { zela_alter: [3, 99], angebot_alter: [3, 99], leih_anzahl_bubble: [1, 99], leih_anzahl_zelte: [1, 99] };
+const ZAHL = { zela_alter: [3, 99], angebot_alter: [3, 99], leih_anzahl: [1, 99] };
 const MAX_LAENGE = { name: 100, email: 200, telefon: 40, nachricht: 2000, leih_gruppe: 120 };
 
 const antwort = (daten, status, ursprung) => new Response(JSON.stringify(daten), {
@@ -78,17 +79,14 @@ function pruefen(roh) {
     } else zusatz[feld] = einzeilig(wert, MAX_LAENGE[feld] || 200);
   }
   if (thema === "ausleihen") {   // Pflichtangaben beim Ausleihen: Material, Zeitraum und die Anzahl zum gewählten Material
-    for (const f of ["leih_was", "leih_von", "leih_bis"]) if (!zusatz[f]) return { fehler: f };
+    for (const f of ["leih_was", "leih_anzahl", "leih_von", "leih_bis"]) if (!zusatz[f]) return { fehler: f };
     const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });   // JJJJ-MM-TT
     const von = String(roh.leih_von).trim(), bis = String(roh.leih_bis).trim();
     if (von < heute) return { fehler: "leih_von" };
     if (bis < von) return { fehler: "leih_bis" };
     const wahl = String(roh.leih_was).trim();
-    const brauchtBubble = wahl === "bubbleball" || wahl === "beides", brauchtZelte = wahl === "zelte" || wahl === "beides";
-    if (brauchtBubble && !zusatz.leih_anzahl_bubble) return { fehler: "leih_anzahl_bubble" };
-    if (brauchtZelte && !zusatz.leih_anzahl_zelte) return { fehler: "leih_anzahl_zelte" };
-    if (!brauchtBubble) delete zusatz.leih_anzahl_bubble;   // Angaben zu nicht gewähltem Material werden verworfen
-    if (!brauchtZelte) delete zusatz.leih_anzahl_zelte;
+    if (wahl === "zelte" && !zusatz.leih_zelt) return { fehler: "leih_zelt" };   // bei Zelten: Schlaf- oder Hauszelte
+    if (wahl !== "zelte") delete zusatz.leih_zelt;   // Zeltart ohne Zelte wird verworfen
   }
   return { daten: { thema, name, email, telefon: einzeilig(roh.telefon, MAX_LAENGE.telefon), nachricht, zusatz, sprache: roh.sprache === "en" ? "Englisch" : "Deutsch" } };
 }

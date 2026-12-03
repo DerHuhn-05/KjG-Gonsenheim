@@ -9,7 +9,7 @@ KJG.beiBereit(() => {
   const THEMEN = { allgemein: "Allgemeine Frage", zela: "Zela 2027", angebote: "Angebote", ausleihen: "Material ausleihen", soziales: "Soziale Aktionen" };
   const ZUSATZ_LABEL = {   // Beschriftung im Mail-Text (immer Deutsch, das lesen wir)
     zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen", angebot: "Angebot", angebot_alter: "Alter des Kindes",
-    leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_anzahl_bubble: "Anzahl Bubble Balls", leih_anzahl_zelte: "Anzahl Zelte", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
+    leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
   };
   const status = document.getElementById("f-status");
   const thema = form.elements.thema;
@@ -18,14 +18,14 @@ KJG.beiBereit(() => {
 
   const nachricht = form.elements.nachricht;
   const labelStd = form.querySelector(".f-l-std"), labelLeihen = form.querySelector(".f-l-leihen");
-  const was = form.elements.leih_was, von = form.elements.leih_von, bis = form.elements.leih_bis;
+  const wasWert = () => { const x = form.querySelector('[name="leih_was"]:checked'); return x ? x.value : ""; };
+  const von = form.elements.leih_von, bis = form.elements.leih_bis;
 
-  // Anzahl-Felder nur für das gewählte Material: Bubble Ball → Anzahl Bubble Balls, Zelte → Anzahl Zelte, beides → beide (dann Pflicht)
+  // Zeltart (Schlaf-/Hauszelte) nur bei „Zelte“ – dann Pflicht
   const zeigeMaterial = () => form.querySelectorAll("[data-was]").forEach((feld) => {
-    const an = !!was && !was.disabled && feld.dataset.was.split(" ").includes(was.value);
+    const an = thema.value === "ausleihen" && feld.dataset.was === wasWert();
     feld.hidden = !an;
-    const eingabe = feld.querySelector("input");
-    eingabe.disabled = !an; eingabe.required = an;
+    feld.querySelectorAll("input").forEach((x) => { x.disabled = !an; x.required = an; });
   });
   // Nachricht ist beim Ausleihen freiwillig (die Angaben oben reichen), sonst Pflicht
   const zeigeNachricht = () => {
@@ -43,7 +43,7 @@ KJG.beiBereit(() => {
     zeigeMaterial(); zeigeNachricht();
   };
   thema.addEventListener("change", zeigeGruppe);
-  if (was) was.addEventListener("change", zeigeMaterial);
+  form.addEventListener("change", (e) => { if (e.target.name === "leih_was") zeigeMaterial(); });
 
   // Zeitraum: frühestens heute, Ende nicht vor dem Start
   const heute = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -62,6 +62,7 @@ KJG.beiBereit(() => {
     const d = { sprache: KJG.en ? "en" : "de" };
     [...form.elements].forEach((f) => {
       if (!f.name || f.disabled || f.name === "website") return;
+      if (f.type === "radio" && !f.checked) return;
       d[f.name] = f.type === "checkbox" ? f.checked : f.value.trim();
     });
     d.website = form.elements.website.value;   // Honeypot: Menschen sehen das Feld nicht
@@ -71,7 +72,8 @@ KJG.beiBereit(() => {
     const zeilen = [`Thema: ${THEMEN[d.thema]}`, "", `Name: ${d.name}`, `E-Mail: ${d.email}`, `Telefon: ${d.telefon || "–"}`, ""];
     Object.keys(ZUSATZ_LABEL).filter((k) => d[k]).forEach((k) => {
       const feld = form.elements[k];
-      const klartext = feld && feld.tagName === "SELECT" ? feld.options[feld.selectedIndex].text : (feld && feld.type === "date" ? d[k].split("-").reverse().join(".") : d[k]);
+      const gewaehlt = feld && feld.type === "radio" ? form.querySelector(`[name="${k}"]:checked + span`) : null;
+      const klartext = gewaehlt ? gewaehlt.textContent : feld && feld.tagName === "SELECT" ? feld.options[feld.selectedIndex].text : (feld && feld.type === "date" ? d[k].split("-").reverse().join(".") : d[k]);
       zeilen.push(`${ZUSATZ_LABEL[k]}: ${klartext}`);
     });
     return zeilen.concat(d.nachricht ? ["", d.nachricht] : []).join("\n");

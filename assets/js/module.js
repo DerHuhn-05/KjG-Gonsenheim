@@ -22,7 +22,7 @@
      kjg-frage                          FAQ-Eintrag; Kinder: span (Frage), p (Antwort)
      kjg-hero (klasse, bild, bild-alt)  Seitenkopf mit Bild; Kind: h1
      kjg-zahlen                         Zahlenband mit drei Kennzahlen; Kinder: <span icon="uhr" zahl="72">Beschriftung</span>
-     kjg-kontakt                        Kontaktband am Seitenende (Mail + Instagram), vor dem Footer
+     kjg-kontakt                        Kontaktband am Seitenende (Mail + Instagram); optional Kinder h2, p für eigenen Titel/Text
      kjg-scrollhinweis                  „Weiter scrollen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
      kjg-hero-split (klasse, bild, bild-alt)   Seitenkopf geteilt (Bild | Petrol); Kinder: h1, p, a.btn
    ===================================================================== */
@@ -70,6 +70,8 @@
     { titel: ["Soziales", "Social"], alle: ["soziale-aktionen.html", "Alle sozialen Aktionen", "All social projects"], punkte: [
       ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["tansania.html", "Hilfe für Tansania", "Help for Tanzania"],
       ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"], ["klamottenspende.html", "Klamottenspende", "Clothing Donation"]] },
+    { titel: ["Material ausleihen", "Borrow equipment"], alle: ["ausleihen.html", "Alles zum Ausleihen", "Everything to borrow"], punkte: [
+      ["bubble-ball.html", "Bubble Ball", "Bubble Ball"], ["zeltverleih.html", "Zelte ausleihen", "Borrow tents"]] },
   ];
   const link = (p) => `<a href="${p[0]}">${T(p[1], p[2])}</a>`;
   const gruppe = (g) => `
@@ -101,6 +103,7 @@
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
     ${gruppe(GRUPPEN[1])}
     <a href="team.html">Team</a>
+    ${gruppe(GRUPPEN[2])}
     <a href="faq.html">FAQ</a>
     <a href="ueber-uns.html">${T("Über uns", "About us")}</a>
   </nav>
@@ -275,11 +278,14 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
   }
 
   // ---- Kontaktband ---------------------------------------------------------------------------------------
-  function kontakt() {
+  function kontakt(el) {       // Titel und Text lassen sich mit Kindern <h2> und <p> ersetzen (z. B. beim Ausleihen)
+    const eigenerTitel = el && el.querySelector(":scope > h2"), eigenerText = el && el.querySelector(":scope > p");
+    const titel = eigenerTitel ? eigenerTitel.innerHTML : T("Habt ihr Fragen oder wollt mitmachen?", "Questions, or want to join in?");
+    const text = eigenerText ? eigenerText.innerHTML : T("Schreibt uns eine Mail oder meldet euch über Instagram – wir antworten gern und helfen euch weiter.", "Send us an email or get in touch on Instagram – we are happy to answer and help.");
     return vorlage(`<section class="kontakt-band" aria-labelledby="kontakt-titel">
   <div class="kontakt-inner">
-    <h2 id="kontakt-titel">${T("Habt ihr Fragen oder wollt mitmachen?", "Questions, or want to join in?")}</h2>
-    <p>${T("Schreibt uns eine Mail oder meldet euch über Instagram – wir antworten gern und helfen euch weiter.", "Send us an email or get in touch on Instagram – we are happy to answer and help.")}</p>
+    <h2 id="kontakt-titel">${titel}</h2>
+    <p>${text}</p>
     <div class="kontakt-btns">
       <a class="btn" href="mailto:${MAIL}">${T("E-Mail", "Email")}</a>
       <a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>

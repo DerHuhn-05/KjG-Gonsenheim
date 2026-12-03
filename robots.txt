@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://derhuhn-05.github.io/KjG-Gonsenheim/sitemap.xml

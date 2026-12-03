@@ -102,6 +102,36 @@ Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatis
 | `tansania-6.jpg` | Bild Nachzulesen |
 | `tansania-1.jpg` | Header-Bild Hilfe für Tansania |
 
+### Material ausleihen (ausleihen.html)
+
+| Datei | Wo auf der Seite |
+|---|---|
+| `ausleihen-1.jpg` | Header-Bild Material ausleihen |
+
+### Bubble Ball (bubble-ball.html)
+
+| Datei | Wo auf der Seite |
+|---|---|
+| `bubble-ball-2.jpg` | Bild Spielspaß in der Kugel |
+| `bubble-ball-3.jpg` | Bild Für jede Gelegenheit |
+| `bubble-ball-4.jpg` | Bild Von der KjG für euch |
+| `bubble-ball-5.jpg` | Bild Anfragen |
+| `bubble-ball-6.jpg` | Bild Absprechen |
+| `bubble-ball-7.jpg` | Bild Spielen und zurückgeben |
+| `bubble-ball-1.jpg` | Header-Bild Bubble Ball |
+
+### Zelte ausleihen (zeltverleih.html)
+
+| Datei | Wo auf der Seite |
+|---|---|
+| `zeltverleih-2.jpg` | Bild Zelte für jede Gruppe |
+| `zeltverleih-3.jpg` | Bild Zeltlager, Freizeit, Fest |
+| `zeltverleih-4.jpg` | Bild Erst bei uns, dann bei euch |
+| `zeltverleih-5.jpg` | Bild Anfragen |
+| `zeltverleih-6.jpg` | Bild Absprechen |
+| `zeltverleih-7.jpg` | Bild Zurückgeben |
+| `zeltverleih-1.jpg` | Header-Bild Zelte ausleihen |
+
 ### Gruppenstunde (gruppenstunde.html)
 
 | Datei | Wo auf der Seite |

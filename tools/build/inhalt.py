@@ -539,3 +539,140 @@ for _de, _en in [
     ("Hinweise von GoatCounter zum Datenschutz", "GoatCounter’s notes on data protection"),
 ]:
     reg(_de, _en)
+
+
+# ============================ Material ausleihen: Bubble Ball und Zelte (ausgedachte Entwurfstexte – bitte prüfen!) ============================
+T_AUSLEIHEN = t("Material ausleihen", "Borrow equipment")
+T_BUBBLE = t("Bubble Ball", "Bubble Ball")
+T_ZELTE = t("Zelte ausleihen", "Borrow tents")
+H_LEIHEN = t("So leiht ihr aus", "How to borrow")
+JUMP_AUSLEIHEN = [("bubble-ball", T_BUBBLE), ("zelte", T_ZELTE)]
+SEITENLINK_AUSLEIHEN = {"bubble-ball.html": T_BUBBLE, "zeltverleih.html": T_ZELTE}
+
+CARD[T_BUBBLE] = [
+  ("Fußball in der Blase: Bubble Balls für Gruppenstunden, Feste und Vereinsfeiern zum Ausleihen bei der KjG.",
+   "Football in a bubble: bubble balls for group meetings, parties and club events, available to borrow from the KjG."),
+  ("Schreibt uns, wann ihr sie braucht, und wir klären den Rest per E-Mail.",
+   "Tell us when you need them and we will sort out the rest by email.")]
+CARD[T_ZELTE] = [
+  ("Unsere Zelte für Zeltlager, Wochenendfreizeiten und Feste im Garten – ausleihbar für Gruppen und Vereine.",
+   "Our tents for summer camps, weekend trips and garden parties, available to borrow for groups and clubs."),
+  ("Anfragen einfach per E-Mail, Preis und Abholung besprechen wir mit euch.",
+   "Just ask by email; we will discuss price and pick-up with you.")]
+EV_TXT["bubble"] = ("Bubble Balls zum Ausleihen: riesiger Spaß für Gruppen, Feste und Vereinsfeiern.",
+                    "Bubble balls to borrow: great fun for groups, parties and club events.")
+EV_TXT["zelte"] = ("Unsere Zelte zum Ausleihen: für Zeltlager, Freizeiten und Feste.",
+                   "Our tents to borrow: for summer camps, trips and parties.")
+reg("Kachel-Bild Bubble Ball", "Tile image: Bubble Ball"); reg("Kachel-Bild Zelte ausleihen", "Tile image: Borrow tents")
+reg("Header-Bild Material ausleihen", "Header image: Borrow equipment")
+reg("Header-Bild Bubble Ball", "Header image: Bubble Ball"); reg("Header-Bild Zelte ausleihen", "Header image: Borrow tents")
+reg("Bild Bubble Ball", "Image: Bubble Ball"); reg("Bild Zelte ausleihen", "Image: Borrow tents")
+reg("Material ausleihen – KjG Mainz-Gonsenheim", "Borrow equipment – KjG Mainz-Gonsenheim")
+reg("Bubble Ball – KjG Mainz-Gonsenheim", "Bubble Ball – KjG Mainz-Gonsenheim")
+reg("Zelte ausleihen – KjG Mainz-Gonsenheim", "Borrow tents – KjG Mainz-Gonsenheim")
+reg("Alles zum Ausleihen", "Everything to borrow")
+
+# Ablauf auf der Übersichtsseite
+AUSLEIHEN_ABLAUF = (t("So funktioniert das Ausleihen", "How borrowing works"), [
+  ("Erstens: Ihr schreibt uns eine E-Mail mit dem Material, das ihr ausleihen möchtet, eurem Wunschtermin und der Zahl der Personen.",
+   "First: you send us an email saying what you would like to borrow, your preferred date and the number of people."),
+  ("Zweitens: Wir prüfen, ob alles frei ist, und besprechen Preis, Kaution und Abholung mit euch.",
+   "Second: we check that everything is available and discuss price, deposit and pick-up with you."),
+  ("Drittens: Ihr holt das Material ab und gebt es nach der Nutzung sauber und vollständig wieder zurück.",
+   "Third: you pick up the equipment and return it clean and complete after use.")])
+KONTAKT_VERLEIH = ("Anfrage zum Ausleihen?", "Want to borrow something?",
+                   "Schreibt uns eine E-Mail mit Wunschtermin und Anzahl – wir melden uns bei euch. Preis und Kaution besprechen wir persönlich.",
+                   "Send us an email with your preferred date and quantity and we will get back to you. We will discuss price and deposit in person.")
+reg(KONTAKT_VERLEIH[0], KONTAKT_VERLEIH[1]); reg(KONTAKT_VERLEIH[2], KONTAKT_VERLEIH[3])
+
+DETAIL["bubble-ball"] = dict(
+  hero=("Fußball in der Blase: Wir verleihen unsere Bubble Balls für Gruppenstunden, Feste und Vereinsfeiern.",
+        "Football in a bubble: we lend out our bubble balls for group meetings, parties and club events."),
+  a=(H_WORUM, [
+   ("Beim Bubble Ball steckt man mit dem Oberkörper in einer großen, aufblasbaren Kugel und spielt Fußball oder rempelt und purzelt einfach durcheinander. Das sorgt für Lachen bei Kindern, Jugendlichen und Erwachsenen.",
+    "With bubble ball you stand inside a large inflatable bubble and play football or simply bump and tumble around. It makes children, teenagers and adults laugh."),
+   ("Wir verleihen unsere Bubble Balls an Gruppen, Vereine und Familien, zum Beispiel für Gruppenstunden, Geburtstage und Sommerfeste.",
+    "We lend our bubble balls to groups, clubs and families, for example for group meetings, birthdays and summer parties.")]),
+  b=(H_LEIHEN, [
+   ("Schreibt uns eine E-Mail mit Wunschtermin und der Zahl der Spielerinnen und Spieler. Wir sagen euch, ob die Bubble Balls frei sind, und besprechen Abholung, Preis und Kaution.",
+    "Send us an email with your preferred date and the number of players. We will tell you whether the bubble balls are available and discuss pick-up, price and deposit."),
+   ("Gespielt wird nur auf ebenem, weichem Untergrund und unter Aufsicht einer erwachsenen Person. Bitte bringt die Bubble Balls sauber und vollständig zurück.",
+    "Play only on level, soft ground and under adult supervision. Please return the bubble balls clean and complete.")]))
+DETAIL["zeltverleih"] = dict(
+  hero=("Für Zeltlager, Freizeit oder Fest: Wir verleihen unsere Zelte an Gruppen und Vereine.",
+        "For summer camp, trip or party: we lend our tents to groups and clubs."),
+  a=(t("Unsere Zelte", "Our tents"), [
+   ("Seit vielen Jahren fahren wir mit unseren Zelten ins Sommerzeltlager. Wenn sie gerade nicht bei uns im Einsatz sind, verleihen wir sie gern an andere Gruppen, Vereine und Jugendfreizeiten.",
+    "For many years we have taken our tents to summer camp. When we are not using them ourselves, we are happy to lend them to other groups, clubs and youth trips."),
+   ("Die Zelte eignen sich für Wochenendfreizeiten, Zeltlager und Feste im Garten. Genaue Größen und die Zahl der freien Zelte erfahrt ihr bei der Anfrage.",
+    "The tents are suitable for weekend trips, summer camps and garden parties. You will find out exact sizes and how many tents are free when you ask.")]),
+  b=(H_LEIHEN, [
+   ("Schreibt uns eine E-Mail mit Wunschtermin sowie der Zahl der Zelte und Personen. Wir prüfen, ob die Zelte frei sind, und besprechen Abholung, Preis und Kaution.",
+    "Send us an email with your preferred date and the number of tents and people. We will check whether the tents are free and discuss pick-up, price and deposit."),
+   ("Beim Abholen schauen wir die Zelte gemeinsam an. Bitte gebt sie trocken, sauber und vollständig zurück, damit sie beim nächsten Mal wieder startklar sind.",
+    "When you pick them up we look at the tents together. Please return them dry, clean and complete so they are ready for next time.")]))
+
+STORY_SOZIAL["bubble-ball"] = dict(
+  a=[(("Spielspaß in der Kugel", "Fun inside the bubble"), _d("bubble-ball", "a", 0)),
+     (("Für jede Gelegenheit", "For every occasion"),
+      ("Ob Gruppenstunde, Geburtstag, Sommerfest oder Vereinsfeier: Mit Bubble Balls kommt im Handumdrehen gute Stimmung auf.",
+       "Whether group meeting, birthday, summer party or club event: bubble balls bring good spirits in no time.")),
+     (("Von der KjG für euch", "From the KjG for you"), _d("bubble-ball", "a", 1))],
+  b=[(("Anfragen", "Ask"),
+      ("Schreibt uns eine E-Mail mit Wunschtermin und der Zahl der Spielerinnen und Spieler.",
+       "Send us an email with your preferred date and the number of players.")),
+     (("Absprechen", "Agree"),
+      ("Wir klären, ob die Bubble Balls frei sind, und besprechen Abholung, Preis und Kaution mit euch.",
+       "We check whether the bubble balls are available and discuss pick-up, price and deposit with you.")),
+     (("Spielen und zurückgeben", "Play and return"), _d("bubble-ball", "b", 1))])
+STORY_SOZIAL["zeltverleih"] = dict(
+  a=[(("Zelte für jede Gruppe", "Tents for every group"), _d("zeltverleih", "a", 0)),
+     (("Zeltlager, Freizeit, Fest", "Camp, trip, party"),
+      ("Ob Zeltlager, Wochenendfreizeit oder Gartenfest: Unsere Zelte haben schon viele Zeltlager erlebt und bieten Platz für ganze Gruppen.",
+       "Whether summer camp, weekend trip or garden party: our tents have seen many summer camps and have room for whole groups.")),
+     (("Erst bei uns, dann bei euch", "First with us, then with you"), _d("zeltverleih", "a", 1))],
+  b=[(("Anfragen", "Ask"),
+      ("Schreibt uns eine E-Mail mit Wunschtermin sowie der Zahl der Zelte und Personen.",
+       "Send us an email with your preferred date and the number of tents and people.")),
+     (("Absprechen", "Agree"),
+      ("Wir prüfen, ob die Zelte frei sind, und besprechen Abholung, Preis und Kaution mit euch.",
+       "We check whether the tents are free and discuss pick-up, price and deposit with you.")),
+     (("Zurückgeben", "Return"), _d("zeltverleih", "b", 1))])
+for _k in ("bubble-ball", "zeltverleih"):
+    for (_tde, _ten), (_de, _en) in STORY_SOZIAL[_k]["a"] + STORY_SOZIAL[_k]["b"]:
+        reg(_tde, _ten); reg(_de, _en); reg("Bild " + _tde, "Image: " + _ten)
+
+CHIPS_ANGEBOTE["bubble-ball"] = [("Für Gruppen und Vereine", "For groups and clubs"), ("Abholung in Gonsenheim", "Pick-up in Gonsenheim"), ("Preis auf Anfrage", "Price on request")]
+CHIPS_ANGEBOTE["zeltverleih"] = [("Für Gruppen und Vereine", "For groups and clubs"), ("Abholung in Gonsenheim", "Pick-up in Gonsenheim"), ("Preis auf Anfrage", "Price on request")]
+for _k in ("bubble-ball", "zeltverleih"):
+    for _de, _en in CHIPS_ANGEBOTE[_k]:
+        reg(_de, _en)
+
+ZAHLEN["ausleihen"] = [("herz", 2, "Dinge zum Ausleihen", "Things to borrow"), ("zelt", 21, "Zelte", "Tents"), ("stern", 6, "Bubble Balls", "Bubble balls")]
+ZAHLEN["bubble-ball"] = [("stern", 6, "Bubble Balls", "Bubble balls"), ("gruppe", 12, "Spielerinnen und Spieler", "Players"), ("uhr", 2, "Stunden Spielspaß", "Hours of fun")]
+ZAHLEN["zeltverleih"] = [("zelt", 21, "Zelte", "Tents"), ("gruppe", 8, "Personen pro Zelt", "People per tent"), ("kalender", 7, "Tage maximale Leihdauer", "Days maximum loan")]
+for _k in ("ausleihen", "bubble-ball", "zeltverleih"):
+    for _icon, _zahl, _de, _en in ZAHLEN[_k]:
+        reg(_de, _en)
+
+# Seitenbeschreibungen für Suchmaschinen (jede Seite eine eigene, statt überall dieselbe)
+BESCHREIBUNG = {
+    "events": t("Alle Angebote der KjG Mainz-Gonsenheim: Zeltlager, Gruppenstunden, Monsterwochenende und Trainee-Wochenende für Kinder und Jugendliche.",
+                "All activities of the KjG Mainz-Gonsenheim: summer camp, group meetings, monster weekend and trainee weekend for children and young people."),
+    "soziale-aktionen": t("Soziale Aktionen der KjG Mainz-Gonsenheim: 72-Stunden-Aktion, Hilfe für Tansania, Hilfe im Stadtteil und Klamottenspende.",
+                          "Social projects of the KjG Mainz-Gonsenheim: 72-hour project, help for Tanzania, help in the neighbourhood and clothing donation."),
+    "ausleihen": t("Material ausleihen bei der KjG Mainz-Gonsenheim: Bubble Balls und Zelte für Gruppen, Vereine und Feste.",
+                   "Borrow equipment from the KjG Mainz-Gonsenheim: bubble balls and tents for groups, clubs and parties."),
+    "ueber-uns": t("Über die KjG Mainz-Gonsenheim: Wer wir sind, wo ihr uns findet und wofür wir uns in Gonsenheim einsetzen.",
+                   "About the KjG Mainz-Gonsenheim: who we are, where to find us and what we do in Gonsenheim."),
+    "team": t("Das Team der KjG Mainz-Gonsenheim: Lagerleitung, Planungsleitung und Pfarrleitung stellen sich vor.",
+              "The team of the KjG Mainz-Gonsenheim: the camp management, planning team and parish liaison introduce themselves."),
+    "faq": t("Häufige Fragen zur KjG Mainz-Gonsenheim: Kosten, Anmeldung, Zeltlager und mehr.",
+             "Frequently asked questions about the KjG Mainz-Gonsenheim: costs, registration, summer camp and more."),
+}
+
+
+# ============================ Suchmaschinen ============================
+# Adresse, unter der die Website erreichbar ist (mit abschließendem /). Für die Sitemap (sitemap.xml) und robots.txt.
+# Bei eigener Domain hier eintragen, z. B. "https://www.kjg-gonsenheim.de/".
+SEITE_URL = "https://derhuhn-05.github.io/KjG-Gonsenheim/"

@@ -10,6 +10,7 @@ Startseite als statisches HTML/CSS (kein Build-Schritt), 1:1 nach dem Figma-Entw
 |---|---|
 | `index.html` | Wartungsseite „Wir bauen gerade um“ (solange die neue Seite im Umbau ist; erzeugt von `tools/build/genwartung.py`) |
 | `startseite.html` | Startseite |
+| `ausleihen.html`, `bubble-ball.html`, `zeltverleih.html` | Material ausleihen (Übersicht, Bubble Ball, Zelte) |
 | `zela-2027.html` | Zela 2027 |
 | `events.html` | Unsere Events (Übersicht) |
 | `gruppenstunde.html` · `mowo.html` · `trainee-wochenende.html` | Event-Detailseiten |
@@ -130,3 +131,11 @@ Der Zähler ist vorbereitet, aber **aus**, bis ein Name eingetragen ist (ohne Co
 2. In `tools/build/inhalt.py` bei `ZAEHLER_NAME` diesen Namen eintragen.
 3. `sh tools/build/bauen.sh`, committen, pushen. Das Zählskript steht dann auf allen Seiten (auch auf der Wartungsseite), und der Datenschutztext (Abschnitt 5) enthält automatisch den passenden Absatz zur Reichweitenmessung – die gelben Platzhalter darin bitte prüfen.
 4. Die Zahlen stehen unter `https://<name>.goatcounter.com`.
+
+## Material ausleihen
+
+Übersicht `ausleihen.html` mit den zwei Angeboten `bubble-ball.html` und `zeltverleih.html` (gleicher Aufbau wie die sozialen Aktionen: Kopfbild mit Stichpunkten, Sprungmarken, Kennzahlen, Abschnitte mit Bild je Schritt, Kontaktband „Anfrage zum Ausleihen?“). Auf der Startseite als Kapitel „Material ausleihen“ (Karten + Sprungmarke), im Aufklapp-Menü als eigene Gruppe nach „Team“. Texte, Stichpunkte und Kennzahlen stehen in `tools/build/inhalt.py` (Abschnitt „Material ausleihen“) und sind Entwürfe. Ein weiteres Verleih-Angebot: `DETAIL`, `STORY_SOZIAL`, `CHIPS_ANGEBOTE`, `ZAHLEN`, `HERO_BILD` ergänzen und in `gensub.py` ein `detail(...)` hinzufügen.
+
+## Suchmaschinen (Google)
+
+`tools/build/genseo.py` erzeugt bei jedem Build `sitemap.xml` (alle Seiten, deutsch und englisch) und `robots.txt`. Die Adresse der Website steht in `tools/build/inhalt.py` bei `SEITE_URL` und muss mit der echten Adresse übereinstimmen. Danach die `sitemap.xml` in der Google Search Console einreichen.

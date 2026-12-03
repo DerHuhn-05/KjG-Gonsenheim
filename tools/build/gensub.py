@@ -89,6 +89,7 @@ def feature(pg, n, title, paras, reverse=False, id_=None, cls="", anchors=()):
 
 # ===================== Detailseiten (MoWo, 72h, Aktion, Gruppenstunde, Trainee) =====================
 KONTAKT = "<kjg-kontakt></kjg-kontakt>"
+KONTAKT_VERLEIH_TAG = f"<kjg-kontakt>\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
 def story(pg, anker, titel, absaetze_, bildnr, bild_links=False):
     """Abschnitt als Scrollytelling: das Bild bleibt beim Scrollen stehen, die Absätze sind einzelne Schritte –
     der aktive ist voll sichtbar, die übrigen blass (Steuerung: assets/js/ablauf.js)"""
@@ -175,13 +176,15 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 
 {teil_a}
 
-{zitat}{teil_b}{mehr}''' + (f"\n\n{KONTAKT}" if kontakt else "")
-    page(fname, plain, "", main, extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
+{zitat}{teil_b}{mehr}''' + (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else "")
+    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True)
 detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
 detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
+detail("bubble-ball.html", "Bubble Ball", "Bubble Ball", small=True, kontakt=KONTAKT_VERLEIH_TAG)
+detail("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", small=True, kontakt=KONTAKT_VERLEIH_TAG)
 detail("tansania.html", "Hilfe für<br> Tansania", "Hilfe für Tansania", small=True, kontakt=True, links=ERDBEER_LINKS)
 detail("gruppenstunde.html", "Gruppen-<br>stunde", "Gruppenstunde", anmeldung=False)
 detail("trainee-wochenende.html", "Trainee-<br>Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
@@ -198,7 +201,7 @@ def tiles(pg, items, ids, start=0):   # start=1, wenn davor schon eine Kachel mi
 EV = [("gruppenstunde.html", "Gruppenstunde", "Gruppen-<br>stunde", "t1", ev("gruppenstunde"), ""),
       ("mowo.html", "MoWo", "MoWo", "t2", ev("mowo"), ""),
       ("trainee-wochenende.html", "Trainee-Wochenende", "Trainee-<br>Wochenende", "t3", ev("trainee"), "")]
-page("events.html", "Unsere Angebote", "events.html", f'''{simple_hero("events", "Unsere Angebote")}
+page("events.html", "Unsere Angebote", "events.html", desc=BESCHREIBUNG["events"], main=f'''{simple_hero("events", "Unsere Angebote")}
 
 {jump(JUMP_EVENTS, "jump-events")}
 
@@ -213,7 +216,7 @@ SA = [("72h-aktion.html", "72h Aktion", "72h Aktion", "t2", ev("72h"), ' class="
       ("tansania.html", T_ERDBEER, "Hilfe für<br> Tansania", "t3", ev("erdbeer"), ""),
       ("aktion.html", T_HILFE, "Hilfe im<br> Stadtteil", "t3", ev("hilfe"), ""),
       ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), "")]
-page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", f'''{simple_hero("soziale-aktionen", "Soziale Aktionen", tight=True)}
+page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", desc=BESCHREIBUNG["soziale-aktionen"], main=f'''{simple_hero("soziale-aktionen", "Soziale Aktionen", tight=True)}
 
 {jump(JUMP_SOZ, "jump-events")}
 
@@ -223,9 +226,28 @@ page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", f'''{
 {tiles("soziale-aktionen", SA, ["aktion-72h", "aktion-2", "aktion-3", "aktion-4"])}
 </div>''')
 
+# ===================== Material ausleihen (Übersicht) =====================
+VERLEIH = [("bubble-ball.html", "Bubble Ball", "Bubble Ball", "t2", ev("bubble"), ""),
+           ("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", "t3", ev("zelte"), "")]
+page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"], main=f'''{simple_hero("ausleihen", "Material ausleihen", tight=True)}
+
+{jump(JUMP_AUSLEIHEN, "jump-events")}
+
+{zahlen_tag("ausleihen")}
+
+<div class="events-list">
+{tiles("ausleihen", VERLEIH, ["bubble-ball", "zelte"])}
+</div>
+
+<div class="container">
+{text_abschnitt(AUSLEIHEN_ABLAUF[0], absaetze(AUSLEIHEN_ABLAUF[1]), id_="ablauf")}
+</div>
+
+{KONTAKT_VERLEIH_TAG}''')
+
 # ===================== FAQ =====================
 qs = faq_html(9)
-page("faq.html", "FAQ", "faq.html", f'''{tag_hero_split("<h1>FAQ</h1>\n<p>" + w("Hier findet ihr Antworten auf die Fragen, die uns am häufigsten gestellt werden.", "Here you will find answers to the questions we are asked most often.", 34) + "</p>", "hero-split reverse", bildname("faq", 1, "Header-Bild FAQ"), "Header-Bild FAQ")}
+page("faq.html", "FAQ", "faq.html", desc=BESCHREIBUNG["faq"], main=f'''{tag_hero_split("<h1>FAQ</h1>\n<p>" + w("Hier findet ihr Antworten auf die Fragen, die uns am häufigsten gestellt werden.", "Here you will find answers to the questions we are asked most often.", 34) + "</p>", "hero-split reverse", bildname("faq", 1, "Header-Bild FAQ"), "Header-Bild FAQ")}
 
 <section class="faq">
   <div class="container">
@@ -254,7 +276,7 @@ KARTE = f'''<section class="karte-sektion" id="karte" aria-labelledby="karte-h">
   </div>
 </section>'''
 
-page("ueber-uns.html", "Über uns", "", f'''{simple_hero("ueber-uns", "Über uns", inter=True)}
+page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f'''{simple_hero("ueber-uns", "Über uns", inter=True)}
 
 {jump(JUMP_WER, "jump-detail")}
 
@@ -344,7 +366,7 @@ def feuer_html():
   </div>
 </section>'''
 
-page("team.html", "Unser Team", "team.html", f'''{simple_hero("team", "Unser Team", short=True)}
+page("team.html", "Unser Team", "team.html", desc=BESCHREIBUNG["team"], main=f'''{simple_hero("team", "Unser Team", short=True)}
 
 <section class="stats" aria-label="Zahlen">
   <ul>
@@ -377,13 +399,13 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
 
 # ===================== bilder/README.md ergänzen =====================
 titles = {"events": "Unsere Angebote (events.html)", "soziale-aktionen": "Soziale Aktionen (soziale-aktionen.html)",
-          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "tansania": "Hilfe für Tansania (tansania.html)",
+          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "ausleihen": "Material ausleihen (ausleihen.html)", "bubble-ball": "Bubble Ball (bubble-ball.html)", "zeltverleih": "Zelte ausleihen (zeltverleih.html)", "tansania": "Hilfe für Tansania (tansania.html)",
           "gruppenstunde": "Gruppenstunde (gruppenstunde.html)", "trainee-wochenende": "Trainee-Wochenende (trainee-wochenende.html)",
           "faq": "FAQ (faq.html)", "impressum": "Impressum (impressum.html)", "datenschutz": "Datenschutz (datenschutz.html)", "ueber-uns": "Über uns (ueber-uns.html)", "team": "Unser Team (team.html)"}
 p = os.path.join(root, "bilder", "README.md")
 s = open(p).read().split("\n## Unterseiten")[0].rstrip("\n")
 s += "\n\n## Unterseiten\n"
-for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
+for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
     s += f"\n### {titles[pg]}\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG[pg]) + "\n"
 open(p, "w").write(s)
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

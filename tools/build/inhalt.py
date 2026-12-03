@@ -507,3 +507,35 @@ for _l in CHIPS_ANGEBOTE.values():
         reg(_de, _en)
 def chips_html(seite):
     return '<ul class="hero-chips">' + "".join(f"<li>{de}</li>" for de, _en in CHIPS_ANGEBOTE[seite]) + "</ul>"
+
+
+# ============================ Besucherzähler (GoatCounter, ohne Cookies) ============================
+# Zählcode von goatcounter.com (Konto anlegen, Namen wählen, z. B. "kjg-gonsenheim"). Leer lassen = kein Zähler, Datenschutztext unverändert.
+ZAEHLER_NAME = ""
+
+# Änderungen am Datenschutztext, die nur bei aktivem Zähler gelten: (Alt, Neu, [(DE-Teil, EN), …] für neue Textstücke)
+DS_ZAEHLER = [
+ (". Wir selbst werten diese Daten nicht aus und führen keine Statistiken oder Nutzungsanalysen durch.",
+  ". Diese Server-Logfiles werten wir selbst nicht aus; eine Reichweitenmessung findet nur wie in Abschnitt 5 beschrieben statt."),
+ ("5. Cookies &amp; Schriftarten", "5. Cookies, Schriftarten &amp; Reichweitenmessung"),
+ ("<p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert; beim Aufruf der Website wird keine Verbindung zu Servern Dritter (z.&nbsp;B. Google Fonts) aufgebaut.</p>",
+  "<p>Diese Website setzt keine Cookies. Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert; beim Aufruf der Website wird keine Verbindung zu Servern Dritter (z.&nbsp;B. Google Fonts) aufgebaut.</p>\n"
+  "  <p>Um zu erfahren, wie viele Menschen unsere Website besuchen, nutzen wir den Statistikdienst <span class=\"ph\">[GoatCounter – Anbieter und Anschrift bitte prüfen]</span>. Dabei werden keine Cookies gesetzt und keine Nutzerprofile gebildet. Erfasst werden nur Angaben wie die aufgerufene Seite, die Herkunft des Besuchs (Referrer), Browser, Bildschirmgröße und Land; vollständige IP-Adressen werden nicht gespeichert <span class=\"ph\">[bitte mit den Angaben des Anbieters abgleichen]</span>. Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung unserer Angebote zu verstehen und die Website zu verbessern. Weitere Informationen: <a href=\"https://www.goatcounter.com/help/gdpr\" target=\"_blank\" rel=\"noopener\">Hinweise von GoatCounter zum Datenschutz</a>.</p>"),
+]
+for _de, _en in [
+    (". Diese Server-Logfiles werten wir selbst nicht aus; eine Reichweitenmessung findet nur wie in Abschnitt 5 beschrieben statt.",
+     ". We do not evaluate these server log files ourselves; reach measurement only takes place as described in section 5."),
+    ("5. Cookies, Schriftarten &amp; Reichweitenmessung", "5. Cookies, fonts &amp; reach measurement"),
+    ("Diese Website setzt keine Cookies. Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert; beim Aufruf der Website wird keine Verbindung zu Servern Dritter (z.&nbsp;B. Google Fonts) aufgebaut.",
+     "This website does not set any cookies. The fonts used are stored locally on our server; no connection to third-party servers (e.g. Google Fonts) is made when the website is called up."),
+    ("Um zu erfahren, wie viele Menschen unsere Website besuchen, nutzen wir den Statistikdienst",
+     "To find out how many people visit our website we use the statistics service"),
+    ("[GoatCounter – Anbieter und Anschrift bitte prüfen]", "[GoatCounter – please check provider and address]"),
+    (". Dabei werden keine Cookies gesetzt und keine Nutzerprofile gebildet. Erfasst werden nur Angaben wie die aufgerufene Seite, die Herkunft des Besuchs (Referrer), Browser, Bildschirmgröße und Land; vollständige IP-Adressen werden nicht gespeichert",
+     ". No cookies are set and no user profiles are created. Only details such as the page visited, where the visit came from (referrer), browser, screen size and country are recorded; full IP addresses are not stored"),
+    ("[bitte mit den Angaben des Anbieters abgleichen]", "[please compare with the provider’s information]"),
+    (". Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung unserer Angebote zu verstehen und die Website zu verbessern. Weitere Informationen:",
+     ". The legal basis is our legitimate interest in understanding how our services are used and improving the website. Further information:"),
+    ("Hinweise von GoatCounter zum Datenschutz", "GoatCounter’s notes on data protection"),
+]:
+    reg(_de, _en)

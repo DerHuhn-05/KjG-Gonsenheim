@@ -122,3 +122,11 @@ Einstellbare Werte (Abstände, Dauern, Anteile) stehen jeweils als benannte Kons
 Auf GitHub läuft das bei jedem Push automatisch (`.github/workflows/pruefen.yml`). Vorher wird die Seite neu gebaut: Ändert das Bauen etwas, wurde eine HTML-Datei von Hand bearbeitet oder das Neubauen vergessen – dann schlägt die Prüfung fehl. Ergebnis: auf GitHub unter „Actions“ (grüner Haken bzw. rotes Kreuz am Commit).
 
 Einmalig lokal einrichten (nur für die Prüfung nötig): `npm ci` und `npx playwright install chromium`.
+
+## Besucherzähler (GoatCounter)
+
+Der Zähler ist vorbereitet, aber **aus**, bis ein Name eingetragen ist (ohne Cookies, kein Cookie-Banner nötig):
+1. Auf goatcounter.com ein Konto anlegen und einen Namen wählen (z. B. `kjg-gonsenheim`).
+2. In `tools/build/inhalt.py` bei `ZAEHLER_NAME` diesen Namen eintragen.
+3. `sh tools/build/bauen.sh`, committen, pushen. Das Zählskript steht dann auf allen Seiten (auch auf der Wartungsseite), und der Datenschutztext (Abschnitt 5) enthält automatisch den passenden Absatz zur Reichweitenmessung – die gelben Platzhalter darin bitte prüfen.
+4. Die Zahlen stehen unter `https://<name>.goatcounter.com`.

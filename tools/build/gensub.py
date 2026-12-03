@@ -39,7 +39,7 @@ def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische 
   <link rel="stylesheet" href="assets/css/unterseiten.css">
 {extra_css}  <script src="assets/js/bilder.js"></script>
   <script src="assets/js/module.js"></script>
-{skripte(*extra_js)}
+{skripte(*extra_js)}{zaehler_tag()}
 </head>
 <body class="sub nav-alt">
 {tag_header(fname, active)}
@@ -369,6 +369,10 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f[:-5] + ".main")).read().strip()
     body = body.removeprefix("<main>").removesuffix("</main>").strip()
     body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))
+    if f == "datenschutz.html" and ZAEHLER_NAME:   # Datenschutztext an den Besucherzähler anpassen
+        for alt, neu in DS_ZAEHLER:
+            assert alt in body, alt
+            body = body.replace(alt, neu)
     page(f, t, "", body)
 
 # ===================== bilder/README.md ergänzen =====================

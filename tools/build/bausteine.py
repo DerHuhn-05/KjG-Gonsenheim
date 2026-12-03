@@ -1,5 +1,6 @@
 """Erzeugt die kurzen Modul-Tags (siehe assets/js/module.js) für die Seiten."""
 from html import escape as _e
+from inhalt import ZAEHLER_NAME
 
 def esc(s):
     return _e(str(s), quote=True)
@@ -57,6 +58,12 @@ HERO_BILD = {
     "klamottenspende.html": "klamottenspende-1",
     "tansania.html": "tansania-1",
 }
+
+def zaehler_tag():
+    """Besucherzähler (GoatCounter): nur, wenn ZAEHLER_NAME in inhalt.py gesetzt ist; ohne Cookies"""
+    if not ZAEHLER_NAME:
+        return ""
+    return f'\n  <script data-goatcounter="https://{ZAEHLER_NAME}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 
 # Skripte im <head>: gemeinsame Helfer zuerst, dann die Teile, die jede Seite braucht, dann seitenspezifische
 SKRIPTE_IMMER = ["gemeinsam", "kopfzeile", "einflug", "kennzahlen"]

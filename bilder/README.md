@@ -132,6 +132,12 @@ Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatis
 | `zeltverleih-7.jpg` | Bild Zurückgeben |
 | `zeltverleih-1.jpg` | Header-Bild Zelte ausleihen |
 
+### Kontakt (kontakt.html)
+
+| Datei | Wo auf der Seite |
+|---|---|
+| `kontakt-1.jpg` | Header-Bild Kontakt |
+
 ### Gruppenstunde (gruppenstunde.html)
 
 | Datei | Wo auf der Seite |

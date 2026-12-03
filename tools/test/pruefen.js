@@ -42,7 +42,22 @@ const detailseite = async (seite, ort) => {
   if (!(await seite.$(".ablauf-zitat .zitat-b"))) melden(ort, "Zitat: Buchstaben werden nicht einzeln gefüllt");
 };
 
+const kontaktseite = async (seite, ort) => {
+  const sichtbar = async () => seite.$$eval("[data-thema]", (g) => g.filter((x) => !x.hidden).map((x) => x.dataset.thema));
+  if ((await sichtbar()).length) melden(ort, "Formular: ohne Thema dürfen keine Zusatzfelder sichtbar sein");
+  await seite.selectOption("#f-thema", "ausleihen");
+  if ((await sichtbar()).join() !== "ausleihen") melden(ort, "Formular: Thema „Material ausleihen“ zeigt nicht genau seine Zusatzfelder");
+  await seite.selectOption("#f-thema", "zela");
+  if ((await sichtbar()).join() !== "zela") melden(ort, "Formular: Thema „Zela“ zeigt nicht genau seine Zusatzfelder");
+  const offeneFelder = await seite.$$eval("[data-thema][hidden] input, [data-thema][hidden] select", (f) => f.filter((x) => !x.disabled).length);
+  if (offeneFelder) melden(ort, "Formular: ausgeblendete Felder dürfen nicht mitgeschickt werden");
+  await seite.click(".f-senden");   // leer abschicken → Hinweis, es passiert nichts
+  await warten(seite, 200);
+  if (!(await seite.$eval("#f-status", (s) => s.textContent.trim()))) melden(ort, "Formular: leeres Absenden zeigt keinen Hinweis");
+};
+
 const FUNKTIONEN = {
+  "kontakt.html": kontaktseite,
   "gruppenstunde.html": detailseite, "mowo.html": detailseite, "trainee-wochenende.html": detailseite,
   "72h-aktion.html": detailseite, "aktion.html": detailseite, "klamottenspende.html": detailseite,
   "startseite.html": async (seite, ort, breite) => {

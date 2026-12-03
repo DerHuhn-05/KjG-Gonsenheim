@@ -8,6 +8,7 @@ from i18n_tok import key, normalize
 PAIRS = {}
 
 def reg(de, en):
+    if "{{" in de: return   # Text mit Links im Satz wird stückweise über vl() registriert
     PAIRS[key(normalize(de))] = en
 
 def t(de, en):
@@ -691,11 +692,140 @@ LINKS_72H = [(URL_72H, t("Die 72-Stunden-Aktion bundesweit", "The 72-Hour Projec
              (URL_KJG_DE, t("KjG Deutschland, unser Bundesverband", "KjG Germany, our national association"))]
 ERDBEER_LINKS.append((URL_ERDBEERFEST, t("Gewerbeverein Gonsenheim, Veranstalter des Erdbeerfests", "Gewerbeverein Gonsenheim, organiser of the Strawberry Festival")))
 
-TEIL_VON = (t("Wir sind Teil von", "We are part of"), [
-    (URL_KJG_DE, t("KjG Deutschland", "KjG Germany"),
-     t("Der katholische Kinder- und Jugendverband, zu dem wir gehören.", "The Catholic children’s and youth association we belong to.")),
-    (URL_BISTUM, t("Bistum Mainz", "Diocese of Mainz"),
-     t("Unser Bistum: Informationen zur Kirche vor Ort und zur Jugendarbeit.", "Our diocese: information on the church locally and on youth work.")),
-    (URL_INSTAGRAM, t("KjG Gonsenheim auf Instagram", "KjG Gonsenheim on Instagram"),
-     t("Aktuelles, Fotos und Einblicke in unsere Aktionen.", "News, photos and insights into our activities."))])
 reg("Quicklinks", "Quick links")
+
+
+# ============================ Kontaktformular (Cloudflare Worker, siehe tools/cloudflare/README.md) ============================
+# Adresse des Workers, z. B. "https://kjg-kontakt.DEIN-NAME.workers.dev". Leer = das Formular öffnet beim Absenden das E-Mail-Programm
+# (gleicher Text, geht auch ohne Cloudflare).
+FORMULAR_URL = ""
+TURNSTILE_SITEKEY = ""   # optional: Website-Schlüssel von Cloudflare Turnstile (Spam-Schutz); leer = kein Turnstile
+
+def _opt(wert, de, en):
+    reg(de, en)
+    return (wert, de)
+
+KF_SEITE_TITEL = t("Kontakt", "Contact")
+KF_EINLEITUNG = t("Schreibt uns: Wählt zuerst, worum es geht. Dann fragen wir nur das, was wir für eine schnelle Antwort wirklich brauchen.",
+                  "Write to us: first choose what it is about. Then we only ask for what we really need to give you a quick answer.")
+KF_THEMEN = [_opt("allgemein", "Allgemeine Frage", "General question"), _opt("zela", "Zela 2027", "Zela 2027"),
+             _opt("angebote", "Angebote (Gruppenstunde, MoWo, Trainee-Wochenende)", "Activities (group meetings, MoWo, trainee weekend)"),
+             _opt("ausleihen", "Material ausleihen", "Borrow equipment"), _opt("soziales", "Soziale Aktionen", "Social projects")]
+KF_TEXTE = {
+    "thema": t("Worum geht es?", "What is it about?"), "bitte": t("Bitte wählen", "Please choose"),
+    "name": t("Name", "Name"), "email": t("E-Mail-Adresse", "Email address"), "telefon": t("Telefon (für Rückfragen, freiwillig)", "Phone (for questions, optional)"),
+    "nachricht": t("Eure Nachricht", "Your message"),
+    "hinweis": t("Bitte schreibt hier keine Gesundheitsdaten und keine Namen von Kindern. Das besprechen wir persönlich oder am Telefon.",
+                 "Please do not write any health data or children’s names here. We will discuss that in person or by phone."),
+    "ein1": t("Ich habe die", "I have read the"), "ein2": t("Datenschutzerklärung", "privacy policy"),
+    "ein3": t("gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden.",
+              "and agree that my details are processed to answer my request."),
+    "senden": t("Nachricht senden", "Send message"),
+    "zela": t("Zela 2027", "Zela 2027"), "zela_alter": t("Alter des Kindes", "Child’s age"), "zela_anliegen": t("Worum geht es bei Zela?", "What is your question about Zela?"),
+    "angebote": t("Angebot", "Activity"), "angebot": t("Welches Angebot?", "Which activity?"), "angebot_alter": t("Alter des Kindes", "Child’s age"),
+    "ausleihen": t("Material ausleihen", "Borrow equipment"), "leih_was": t("Was möchtet ihr ausleihen?", "What would you like to borrow?"),
+    "leih_von": t("Gewünscht ab", "From"), "leih_bis": t("Gewünscht bis", "Until"),
+    "leih_anzahl": t("Anzahl (Zelte bzw. Spielerinnen und Spieler)", "Number (tents or players)"), "leih_gruppe": t("Verein oder Gruppe (freiwillig)", "Club or group (optional)"),
+    "soziales": t("Soziale Aktionen", "Social projects"), "soz_thema": t("Um welche Aktion geht es?", "Which project is it about?"),
+}
+KF_AUSWAHL = {
+    "zela_anliegen": [_opt("anmeldung", "Frage zur Anmeldung", "Question about registration"), _opt("kosten", "Kosten und Zuschüsse", "Costs and subsidies"),
+                      _opt("ablauf", "Ablauf und Packliste", "Schedule and packing list"), _opt("sonstiges", "Sonstiges", "Other")],
+    "angebot": [_opt("gruppenstunde", "Gruppenstunde", "Group meeting"), _opt("mowo", "MoWo (Monsterwochenende)", "MoWo (monster weekend)"),
+                _opt("trainee", "Trainee-Wochenende", "Trainee weekend")],
+    "leih_was": [_opt("bubbleball", "Bubble Ball", "Bubble Ball"), _opt("zelte", "Zelte", "Tents"), _opt("beides", "Bubble Ball und Zelte", "Bubble Ball and tents")],
+    "soz_thema": [_opt("72h", "72-Stunden-Aktion", "72-hour project"), _opt("tansania", "Hilfe für Tansania / Spenden", "Help for Tanzania / donations"),
+                  _opt("stadtteil", "Hilfe im Stadtteil", "Help in the neighbourhood"), _opt("klamotten", "Klamottenspende", "Clothing donation"), _opt("sonstiges", "Sonstiges", "Other")],
+}
+reg("Kontakt – KjG Mainz-Gonsenheim", "Contact – KjG Mainz-Gonsenheim"); reg("Header-Bild Kontakt", "Header image: Contact")
+reg("Kontaktformular", "Contact form"); reg("Zum Kontaktformular", "To the contact form")
+BESCHREIBUNG["kontakt"] = t("Kontakt zur KjG Mainz-Gonsenheim: Fragen zu Zela, den Angeboten, dem Ausleihen von Material oder zu den sozialen Aktionen.",
+                            "Contact the KjG Mainz-Gonsenheim: questions about Zela, our activities, borrowing equipment or our social projects.")
+
+# Datenschutz: Absatz zum Kontaktformular (nur, wenn FORMULAR_URL gesetzt ist)
+_DS_F = [("Wenn du unser Kontaktformular nutzt, verarbeiten wir die Angaben aus dem Formular (Name, E-Mail-Adresse, ggf. Telefonnummer, Thema, die dazu abgefragten Angaben und deine Nachricht), um deine Anfrage zu beantworten. Das Formular wird über einen Dienst von ",
+          "If you use our contact form we process the details from the form (name, email address, phone number if given, topic, the details requested for it and your message) to answer your request. The form is handled by a service of "),
+         ("[Cloudflare, Inc. (Cloudflare Workers) – Anschrift bitte prüfen]", "[Cloudflare, Inc. (Cloudflare Workers) – please check address]"),
+         (" verarbeitet, der deine Angaben per E-Mail an uns weiterleitet; dabei kann eine Übermittlung in die USA stattfinden. Die Angaben werden dort nicht gespeichert ",
+          " which forwards your details to us by email; a transfer to the USA may take place. The details are not stored there "),
+         (". Rechtsgrundlage ist deine Einwilligung, die du mit dem Häkchen im Formular erteilst. Bitte gib im Formular keine Gesundheitsdaten an.",
+          ". The legal basis is your consent, which you give by ticking the box in the form. Please do not enter any health data in the form.")]
+for _de, _en in _DS_F:
+    reg(_de, _en)
+DS_FORMULAR_ALT = '<h2 id="anmeldung">7. Anmeldung zu Veranstaltungen</h2>'
+DS_FORMULAR_NEU = ('  <p>' + _DS_F[0][0] + '<span class="ph">' + _DS_F[1][0] + '</span>' + _DS_F[2][0] + '<span class="ph">[bitte prüfen]</span>' + _DS_F[3][0] + '</p>\n\n  ' + DS_FORMULAR_ALT)
+reg("*", "*"); reg("Website", "Website")   # Pflichtfeld-Stern und beschriftung des versteckten Spam-Feldes
+
+
+# ============================ Externe Links in den Modulen (im Satz + als Pfeil-Link darunter) ============================
+_LINK = re.compile(r"\{\{([^|{}]+)\|([^{}]+)\}\}")
+
+def mit_link(text, phrase, url):
+    """macht die erste Stelle `phrase` im Text zum Link: {{phrase|url}} (Schreibweise für vl())"""
+    assert phrase in text, (phrase, text[:70])
+    return text.replace(phrase, "{{" + phrase + "|" + url + "}}", 1)
+
+def vl(de, en, breite=None):
+    """Fließtext mit Links im Satz. Links schreibt man {{Linktext|Adresse}} – in Deutsch und Englisch gleich oft und in gleicher Reihenfolge.
+    Gibt den deutschen HTML-Text zurück (mit Design-Zeilenumbrüchen, wenn breite gesetzt ist) und merkt sich die englischen Textstücke."""
+    ld, le = list(_LINK.finditer(de)), list(_LINK.finditer(en))
+    if not ld and not le:   # Absatz ohne Link
+        return w(de, en, breite) if breite else t(de, en)
+    assert ld and len(ld) == len(le), ("Links in Deutsch und Englisch stimmen nicht überein", de[:60])
+    def teile(s, m):
+        pos, aus = 0, []
+        for x in m:
+            aus.append(s[pos:x.start()]); pos = x.end()
+        aus.append(s[pos:]); return aus
+    sd, se = teile(de, ld), teile(en, le)
+    for a, b in zip(sd, se):
+        if a.strip():
+            assert b.strip(), ("englisches Textstück fehlt", a)
+            PAIRS[key(normalize(a.strip()))] = b.strip()
+    for x, y in zip(ld, le):
+        PAIRS[key(normalize(x.group(1)))] = y.group(1)
+    plain = ""
+    for i, a in enumerate(sd):
+        plain += a + (ld[i].group(1).replace(" ", "\u00a0") if i < len(ld) else "")   # Linktext bricht nie um
+    text = "<br> ".join(textwrap.wrap(plain, breite, break_on_hyphens=False)) if breite else plain
+    pos = 0
+    for x in ld:
+        nb = x.group(1).replace(" ", "\u00a0")
+        i = text.index(nb, pos)
+        anker = f'<a class="ext" href="{x.group(2)}" target="_blank" rel="noopener">{nb}<span class="sr-only"> (öffnet in neuem Tab)</span></a>'
+        text = text[:i] + anker + text[i + len(nb):]; pos = i + len(anker)
+    return text
+
+URL_BP_PROJEKT, URL_AZ = ERDBEER_LINKS[0][0], ERDBEER_LINKS[1][0]
+URL_BP_ORG = "https://www.betterplace.org/de/organisations/65013-heilig-geist-schwestern-intern-leitung-e-v"
+
+# Dachverband (Über uns): KjG Deutschland und Bistum im Satz, darunter je ein Pfeil-Link
+WER_B_LINKS = [
+    (mit_link(WER_B[1][0][0], "KjG Deutschland", URL_KJG_DE), mit_link(WER_B[1][0][1], "KjG Germany", URL_KJG_DE)),
+    WER_B[1][1],
+    ("Vor Ort gehören wir zur katholischen Kirche im {{Bistum Mainz|" + URL_BISTUM + "}}.", "Locally we belong to the Catholic Church in the {{Diocese of Mainz|" + URL_BISTUM + "}}."),
+]
+WER_B_PFEILE = [(URL_KJG_DE, t("KjG Deutschland, unser Bundesverband", "KjG Germany, our national association")),
+                (URL_BISTUM, t("Bistum Mainz, unsere Kirche vor Ort", "Diocese of Mainz, our church locally"))]
+
+def _schritt(seite, teil, i, *phrasen):
+    """Text eines Schritts der sozialen Aktionen: genannte Stellen werden zu Links (Deutsch, Englisch, Adresse)"""
+    (tde, ten), (de, en) = STORY_SOZIAL[seite][teil][i]
+    for pd, pe, url in phrasen:
+        de, en = mit_link(de, pd, url), mit_link(en, pe, url)
+    STORY_SOZIAL[seite][teil][i] = ((tde, ten), (de, en))
+
+_schritt("72h-aktion", "a", 0, ("72-Stunden-Aktion", "72-Hour Project", URL_72H))
+_schritt("tansania", "a", 0, ("Gonsenheimer Erdbeerfest", "Gonsenheim Strawberry Festival", URL_ERDBEERFEST))
+_schritt("tansania", "a", 1, ("betterplace.org", "betterplace.org", URL_BP_PROJEKT))
+_schritt("tansania", "b", 0, ("Heilig-Geist-Schwestern", "Sisters of the Holy Spirit", URL_BP_ORG))
+_schritt("tansania", "b", 1, ("Mainzer Allgemeine Zeitung", "Mainzer Allgemeine Zeitung", URL_AZ), ("betterplace.org", "betterplace.org", URL_BP_PROJEKT))
+
+# Pfeil-Links unter dem Text eines Schritts: (Seite, Abschnitt, Nummer des Schritts) → [(Adresse, Text)]
+EXT_LINKS = {
+    ("72h-aktion", "teaser", 0): [(URL_72H, t("Die 72-Stunden-Aktion bundesweit", "The 72-hour project nationwide"))],
+    ("tansania", "teaser", 0): [(URL_ERDBEERFEST, t("Das Gonsenheimer Erdbeerfest", "The Gonsenheim Strawberry Festival"))],
+    ("tansania", "teaser", 1): [(URL_BP_PROJEKT, t("Das Spendenprojekt auf betterplace.org", "The donation project on betterplace.org"))],
+    ("tansania", "vorbereitungen", 0): [(URL_BP_ORG, t("Die Heilig-Geist-Schwestern auf betterplace.org", "The Sisters of the Holy Spirit on betterplace.org"))],
+    ("tansania", "vorbereitungen", 1): [(URL_AZ, t("Bericht in der Mainzer Allgemeinen Zeitung", "Report in the Mainzer Allgemeine Zeitung"))],
+}

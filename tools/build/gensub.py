@@ -75,21 +75,25 @@ PROGRAMM = [["Außerdem wird es im Vorfeld des Zeltlagers ein", "Vortreffen gebe
             ["Wir freuen uns auf viele bekannte und neue Gesichter", "und auf ein unvergessliches Zeltlager 2027 mit jeder",
              "Menge guter Laune, tollen Aktionen und schönen", "gemeinsamen Erinnerungen!"]]
 
+def ext_zeile(url, label):
+    """Externer Link unter einem Text: Pfeil + Text (nur diese beiden sind klickbar), öffnet in neuem Tab"""
+    return f'<p class="ext-link"><a class="more-link" href="{url}" target="_blank" rel="noopener"><img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt=""><span>{label}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a></p>'
+
 def text_abschnitt(title, paras, id_=None):
     """reiner Textabschnitt ohne Bild"""
-    inhalt = f"<h2>{title}</h2>\n" + "\n".join(f"<p>{br(*p)}</p>" for p in paras)
+    inhalt = f"<h2>{title}</h2>\n" + "\n".join(p if isinstance(p, str) else f"<p>{br(*p)}</p>" for p in paras)
     return tag_abschnitt(inhalt, "feature text-only", id=id_)
 
 def feature(pg, n, title, paras, reverse=False, id_=None, cls="", anchors=()):
     assert not anchors
     alt = f"Bild {re.sub('<[^>]+>', '', title)}"
-    inhalt = f"<h2>{title}</h2>\n" + "\n".join(f"<p>{br(*p)}</p>" for p in paras)
+    inhalt = f"<h2>{title}</h2>\n" + "\n".join(p if isinstance(p, str) else f"<p>{br(*p)}</p>" for p in paras)
     klasse = "feature" + (" reverse" if reverse else "") + (f" {cls}" if cls else "")
     return tag_abschnitt(inhalt, klasse, bildname(pg, n, alt), alt, id=id_)
 
 # ===================== Detailseiten (MoWo, 72h, Aktion, Gruppenstunde, Trainee) =====================
 KONTAKT = "<kjg-kontakt></kjg-kontakt>"
-KONTAKT_VERLEIH_TAG = f"<kjg-kontakt>\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
+KONTAKT_VERLEIH_TAG = f"<kjg-kontakt formular=\"kontakt.html?thema=ausleihen\">\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
 def story(pg, anker, titel, absaetze_, bildnr, bild_links=False):
     """Abschnitt als Scrollytelling: das Bild bleibt beim Scrollen stehen, die Absätze sind einzelne Schritte –
     der aktive ist voll sichtbar, die übrigen blass (Steuerung: assets/js/ablauf.js)"""
@@ -131,9 +135,11 @@ def story_schritte(pg, anker, titel, schritte, bild_start, bild_links=False):
     for k, ((tde, _ten), (de, _en)) in enumerate(schritte):
         alt = f"Bild {tde}"
         bilder.append(tag_bild(bildname(pg, bild_start + k, alt), alt, "media story-b"))
+        text = vl(de, _en) if "{{" in de else de
+        pfeile = "".join("\n  " + ext_zeile(u, l) for u, l in EXT_LINKS.get((pg, anker, k), []))
         html.append(f'''<div class="story-schritt" data-bild="{k}">
   <h3>{tde}</h3>
-  <p>{de}</p>
+  <p>{text}</p>{pfeile}
 </div>''')
     nl = "\n"
     return f'''<section class="story mit-bildern{" links" if bild_links else ""}" id="{anker}">
@@ -245,6 +251,53 @@ page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"],
 
 {KONTAKT_VERLEIH_TAG}''')
 
+# ===================== Kontakt (Formular) =====================
+def _feld(name, typ="text", pflicht=False, **attr):
+    extra = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in attr.items())
+    return f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{" <span class=\"f-pflicht\" aria-hidden=\"true\">*</span>" if pflicht else ""}</label><input id="f-{name}" name="{name}" type="{typ}"{" required" if pflicht else ""}{extra}></div>'
+
+def _auswahl(name, pflicht=False):
+    opts = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_AUSWAHL[name])
+    return (f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{" <span class=\"f-pflicht\" aria-hidden=\"true\">*</span>" if pflicht else ""}</label>'
+            f'<select id="f-{name}" name="{name}"{" required" if pflicht else ""}><option value="">{KF_TEXTE["bitte"]}</option>{opts}</select></div>')
+
+def _gruppe(thema, titel, *felder):
+    return f'<fieldset class="f-gruppe" data-thema="{thema}" hidden><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
+
+def kontaktformular():
+    themen = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_THEMEN)
+    gruppen = "\n".join([
+        _gruppe("zela", KF_TEXTE["zela"], _feld("zela_alter", "number", min=3, max=99, inputmode="numeric"), _auswahl("zela_anliegen")),
+        _gruppe("angebote", KF_TEXTE["angebote"], _auswahl("angebot"), _feld("angebot_alter", "number", min=3, max=99, inputmode="numeric")),
+        _gruppe("ausleihen", KF_TEXTE["ausleihen"], _auswahl("leih_was", True), _feld("leih_von", "date"), _feld("leih_bis", "date"),
+                _feld("leih_anzahl", "number", min=1, max=999, inputmode="numeric"), _feld("leih_gruppe", maxlength=120)),
+        _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
+    ])
+    turnstile = (f'\n  <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}"></div>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITEKEY else "")
+    return f'''<form class="formular container" id="kontaktformular" novalidate data-endpoint="{FORMULAR_URL}" data-mail="kjg.mainzgonsenheim@gmail.com" data-sprache="de">
+  <p class="f-einleitung">{KF_EINLEITUNG}</p>
+  <div class="f-feld"><label for="f-thema">{KF_TEXTE["thema"]} <span class="f-pflicht" aria-hidden="true">*</span></label>
+    <select id="f-thema" name="thema" required><option value="">{KF_TEXTE["bitte"]}</option>{themen}</select></div>
+  <div class="f-zeile">
+    {_feld("name", pflicht=True, maxlength=100, autocomplete="name")}
+    {_feld("email", "email", pflicht=True, maxlength=200, autocomplete="email")}
+  </div>
+  {_feld("telefon", "tel", maxlength=40, autocomplete="tel")}
+{gruppen}
+  <div class="f-feld"><label for="f-nachricht">{KF_TEXTE["nachricht"]} <span class="f-pflicht" aria-hidden="true">*</span></label>
+    <textarea id="f-nachricht" name="nachricht" rows="7" required minlength="5" maxlength="2000"></textarea>
+    <p class="f-hinweis">{KF_TEXTE["hinweis"]}</p></div>
+  <div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
+    <label for="f-einwilligung">{KF_TEXTE["ein1"]} <a href="datenschutz.html">{KF_TEXTE["ein2"]}</a> {KF_TEXTE["ein3"]} <span class="f-pflicht" aria-hidden="true">*</span></label></div>
+  <div class="f-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>{turnstile}
+  <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+  <button class="f-senden" type="submit">{KF_TEXTE["senden"]}</button>
+</form>'''
+
+page("kontakt.html", "Kontakt", "", desc=BESCHREIBUNG["kontakt"], main=f'''{simple_hero("kontakt", "Kontakt", short=False)}
+
+{kontaktformular()}''', extra_js=("kontaktformular",))
+
 # ===================== FAQ =====================
 qs = faq_html(9)
 page("faq.html", "FAQ", "faq.html", desc=BESCHREIBUNG["faq"], main=f'''{tag_hero_split("<h1>FAQ</h1>\n<p>" + w("Hier findet ihr Antworten auf die Fragen, die uns am häufigsten gestellt werden.", "Here you will find answers to the questions we are asked most often.", 34) + "</p>", "hero-split reverse", bildname("faq", 1, "Header-Bild FAQ"), "Header-Bild FAQ")}
@@ -258,18 +311,6 @@ page("faq.html", "FAQ", "faq.html", desc=BESCHREIBUNG["faq"], main=f'''{tag_hero
   </div>
 </section>''')
 
-
-def teil_von():
-    """Abschnitt „Wir sind Teil von“: externe Links als Pfeil + Text (nur diese beiden sind anklickbar), darunter eine kurze Erklärung"""
-    punkte = "\n".join(f'''    <li><a class="more-link" href="{u}" target="_blank" rel="noopener"><img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt=""><span>{n}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a><p>{x}</p></li>''' for u, n, x in TEIL_VON[1])
-    return f'''<section class="mehr-links teil-von" id="teil-von">
-  <div class="container">
-    <h2>{TEIL_VON[0]}</h2>
-    <ul>
-{punkte}
-    </ul>
-  </div>
-</section>'''
 
 # ===================== Über uns =====================
 KARTE = f'''<section class="karte-sektion" id="karte" aria-labelledby="karte-h">
@@ -309,10 +350,9 @@ page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f''
 {KARTE}
 
 <div class="container">
-{feature("ueber-uns", 4, WER_B[0], absaetze(WER_B[1]), reverse=True, id_="finanzen", cls="h143 tight")}
+{feature("ueber-uns", 4, WER_B[0], [vl(d, e, 48).split("<br> ") for d, e in WER_B_LINKS] + [ext_zeile(u, l) for u, l in WER_B_PFEILE], reverse=True, id_="finanzen", cls="h143 tight")}
 </div>
 
-{teil_von()}
 
 {tag_kachel("<h2>Zela 2027</h2>\n<p>Auch in diesem Jahr veranstalten wir ein Zeltlager<br> bei dem jeder mitfahren kann!</p>", "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="vorbereitungen")}
 
@@ -406,6 +446,9 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f[:-5] + ".main")).read().strip()
     body = body.removeprefix("<main>").removesuffix("</main>").strip()
     body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))
+    if f == "datenschutz.html" and FORMULAR_URL:
+        assert DS_FORMULAR_ALT in body
+        body = body.replace(DS_FORMULAR_ALT, DS_FORMULAR_NEU)
     if f == "datenschutz.html" and ZAEHLER_NAME:   # Datenschutztext an den Besucherzähler anpassen
         for alt, neu in DS_ZAEHLER:
             assert alt in body, alt
@@ -414,13 +457,13 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
 
 # ===================== bilder/README.md ergänzen =====================
 titles = {"events": "Unsere Angebote (events.html)", "soziale-aktionen": "Soziale Aktionen (soziale-aktionen.html)",
-          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "ausleihen": "Material ausleihen (ausleihen.html)", "bubble-ball": "Bubble Ball (bubble-ball.html)", "zeltverleih": "Zelte ausleihen (zeltverleih.html)", "tansania": "Hilfe für Tansania (tansania.html)",
+          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "ausleihen": "Material ausleihen (ausleihen.html)", "kontakt": "Kontakt (kontakt.html)", "bubble-ball": "Bubble Ball (bubble-ball.html)", "zeltverleih": "Zelte ausleihen (zeltverleih.html)", "tansania": "Hilfe für Tansania (tansania.html)",
           "gruppenstunde": "Gruppenstunde (gruppenstunde.html)", "trainee-wochenende": "Trainee-Wochenende (trainee-wochenende.html)",
           "faq": "FAQ (faq.html)", "impressum": "Impressum (impressum.html)", "datenschutz": "Datenschutz (datenschutz.html)", "ueber-uns": "Über uns (ueber-uns.html)", "team": "Unser Team (team.html)"}
 p = os.path.join(root, "bilder", "README.md")
 s = open(p).read().split("\n## Unterseiten")[0].rstrip("\n")
 s += "\n\n## Unterseiten\n"
-for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
+for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "kontakt", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
     s += f"\n### {titles[pg]}\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG[pg]) + "\n"
 open(p, "w").write(s)
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

@@ -111,6 +111,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://derhuhn-05.github.io/KjG-Gonsenheim/en/klamottenspende.html"/>
   </url>
   <url>
+    <loc>https://derhuhn-05.github.io/KjG-Gonsenheim/kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://derhuhn-05.github.io/KjG-Gonsenheim/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://derhuhn-05.github.io/KjG-Gonsenheim/en/kontakt.html"/>
+  </url>
+  <url>
+    <loc>https://derhuhn-05.github.io/KjG-Gonsenheim/en/kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://derhuhn-05.github.io/KjG-Gonsenheim/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://derhuhn-05.github.io/KjG-Gonsenheim/en/kontakt.html"/>
+  </url>
+  <url>
     <loc>https://derhuhn-05.github.io/KjG-Gonsenheim/mowo.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://derhuhn-05.github.io/KjG-Gonsenheim/mowo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://derhuhn-05.github.io/KjG-Gonsenheim/en/mowo.html"/>

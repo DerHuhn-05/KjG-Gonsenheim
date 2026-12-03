@@ -57,7 +57,7 @@ HERO_BILD = {
     "trainee-wochenende.html": "trainee-wochenende-1", "72h-aktion.html": "72h-aktion-1", "aktion.html": "aktion-1",
     "klamottenspende.html": "klamottenspende-1",
     "tansania.html": "tansania-1",
-    "ausleihen.html": "ausleihen-1", "bubble-ball.html": "bubble-ball-1", "zeltverleih.html": "zeltverleih-1",
+    "ausleihen.html": "ausleihen-1", "kontakt.html": "kontakt-1", "bubble-ball.html": "bubble-ball-1", "zeltverleih.html": "zeltverleih-1",
 }
 
 def jsonld_tag(zela=False):

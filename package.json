@@ -4,7 +4,7 @@
   "description": "Website der KjG Mainz-Gonsenheim – nur für die automatische Prüfung (Playwright), die Seite selbst braucht kein npm",
   "scripts": {
     "bauen": "sh tools/build/bauen.sh",
-    "pruefen": "node tools/test/pruefen.js"
+    "pruefen": "node tools/test/pruefen.js && node tools/test/worker-test.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

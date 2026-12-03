@@ -22,7 +22,7 @@
      kjg-frage                          FAQ-Eintrag; Kinder: span (Frage), p (Antwort)
      kjg-hero (klasse, bild, bild-alt)  Seitenkopf mit Bild; Kind: h1
      kjg-zahlen                         Zahlenband mit drei Kennzahlen; Kinder: <span icon="uhr" zahl="72">Beschriftung</span>
-     kjg-kontakt                        Kontaktband am Seitenende (Mail + Instagram); optional Kinder h2, p für eigenen Titel/Text
+     kjg-kontakt                        Kontaktband am Seitenende (Formular, Mail, Instagram); optional Attribut formular="kontakt.html?thema=…", Kinder h2, p für eigenen Titel/Text
      kjg-scrollhinweis                  „Weiter scrollen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
      kjg-hero-split (klasse, bild, bild-alt)   Seitenkopf geteilt (Bild | Petrol); Kinder: h1, p, a.btn
    ===================================================================== */
@@ -125,6 +125,7 @@
       <h3>${T("Kontakt", "Contact")}</h3>
       <ul>
         <li>${mail}</li>
+        <li><a href="kontakt.html">${T("Kontaktformular", "Contact form")}</a></li>
         <li>${extern(INSTAGRAM, "Instagram")}</li>
         <li>${extern(FACEBOOK, "Facebook")}</li>
       </ul>
@@ -287,6 +288,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
     <h2 id="kontakt-titel">${titel}</h2>
     <p>${text}</p>
     <div class="kontakt-btns">
+      <a class="btn" href="${esc(attr(el, "formular", "kontakt.html"))}">${T("Kontaktformular", "Contact form")}</a>
       <a class="btn" href="mailto:${MAIL}">${T("E-Mail", "Email")}</a>
       <a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
     </div>

@@ -1,0 +1,17 @@
+# Nur nötig, wenn ihr den Worker per Kommandozeile (npx wrangler deploy) statt im Cloudflare-Dashboard einrichtet.
+name = "kjg-kontakt"
+main = "kontakt-worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+MAIL_TO = "kjg.mainzgonsenheim@gmail.com"
+ALLOWED_ORIGIN = "https://derhuhn-05.github.io"   # nur die Adresse der Website, ohne Pfad und ohne / am Ende
+# MAIL_FROM = "formular@eure-domain.de"            # Weg A: Adresse auf eurer Cloudflare-Domain
+
+# Weg A (Domain bei Cloudflare, E-Mail-Weiterleitung aktiv): Versand über Cloudflare
+# [[send_email]]
+# name = "EMAIL"
+# destination_address = "kjg.mainzgonsenheim@gmail.com"
+
+# Weg B (ohne eigene Domain): Resend – Schlüssel als Geheimnis anlegen:  npx wrangler secret put RESEND_API_KEY
+# Optional Spam-Schutz:                                                   npx wrangler secret put TURNSTILE_SECRET

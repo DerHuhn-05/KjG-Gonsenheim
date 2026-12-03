@@ -43,3 +43,6 @@ jobs:
 
       - name: Alle Seiten im Browser prüfen
         run: npm run pruefen
+
+      - name: Kontaktformular-Worker prüfen
+        run: node tools/test/worker-test.mjs

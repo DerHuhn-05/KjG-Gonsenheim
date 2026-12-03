@@ -477,6 +477,7 @@ EN_INHALT = {
 "Zeltlager, Freizeit, Fest": "Camp, trip, party",
 "Zuhören": "Listening",
 "Zum Kontaktformular": "To the contact form",
+"Zum Zeltplatz Breitenbrunn": "Visit Zeltplatz Breitenbrunn",
 "Zurückgeben": "Return",
 "Zusammen lohnt’s sich": "Better together",
 "Zweitens: Wir prüfen, ob alles frei ist, und besprechen Preis, Kaution und Abholung mit euch.": "Second: we check that everything is available and discuss price, deposit and pick-up with you.",

@@ -14,6 +14,7 @@ def bildname(n, where):
 def img(n, where, cls="media", eager=False):
     return tag_bild(bildname(n, where), where, cls, eager)
 
+ZELTPLATZ_LABEL = t("Zum Zeltplatz Breitenbrunn", "Visit Zeltplatz Breitenbrunn")
 DOWN = '<img class="down" src="icons/pfeil-unten.svg" width="14" height="16" alt="">'
 RIGHT = '<img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt="">'
 RIGHT_W = '<img class="right" src="icons/pfeil-rechts-weiss.svg" width="22" height="12" alt="">'
@@ -104,7 +105,7 @@ html = f'''<!DOCTYPE html>
     <div class="zl-achse" aria-hidden="true"><i></i></div>
     <ol class="zl-liste">
       <li class="zl-eintrag" data-stichwort="2027"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeitraum.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeitraum: </span>24. Juni bis<br>04. August 2027</p></div><div class="zl-bild">{ZB[0]}</div></li>
-      <li class="zl-eintrag" data-stichwort="Faulbach"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeltplatz.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeltplatz: </span>Faulbach-<br>Breitenbrunn</p></div><div class="zl-bild">{ZB[1]}</div></li>
+      <li class="zl-eintrag" data-stichwort="Faulbach"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeltplatz.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeltplatz: </span>Faulbach-<br>Breitenbrunn</p><p class="zl-ext"><a class="more-link" href="{URL_ZELTPLATZ}" target="_blank" rel="noopener"><span>{ZELTPLATZ_LABEL}</span><span class="sr-only"> (öffnet in neuem Tab)</span>{RIGHT}</a></p></div><div class="zl-bild">{ZB[1]}</div></li>
       <li class="zl-eintrag" data-stichwort="9–14"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-alter.svg" width="56" height="56" alt=""><p><span class="sr-only">Alter: </span>Kinder<br>von 9 bis 14 Jahre</p></div><div class="zl-bild">{ZB[2]}</div></li>
       <li class="zl-eintrag" data-stichwort="ab 8"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-geschwister.svg" width="56" height="56" alt=""><p><span class="sr-only">Besonderheit: </span>ab 8 Jahren<br>mit älteren Geschwistern</p></div><div class="zl-bild">{ZB[3]}</div></li>
       <li class="zl-eintrag" data-stichwort="01.05."><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-anmeldeschluss.svg" width="56" height="56" alt=""><p>Anmeldeschluss<br>01.05.2027</p></div><div class="zl-bild">{ZB[4]}</div></li>

@@ -685,6 +685,7 @@ URL_KJG_DE = "https://www.kjg.de/"
 URL_BISTUM = "https://bistummainz.de/"
 URL_72H = "https://www.72stunden.de/"
 URL_ERDBEERFEST = "https://www.gewerbeverein-gonsenheim.de/"
+URL_ZELTPLATZ = "https://www.zeltplatz-breitenbrunn.de/"
 URL_OSM = "https://www.openstreetmap.org/copyright"
 URL_INSTAGRAM = "https://www.instagram.com/kjg_gonsenheim"
 

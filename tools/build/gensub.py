@@ -260,9 +260,9 @@ page("faq.html", "FAQ", "faq.html", desc=BESCHREIBUNG["faq"], main=f'''{tag_hero
 
 
 def teil_von():
-    """Streifen „Wir sind Teil von“ (externe Links mit kurzer Einordnung)"""
-    punkte = "\n".join(f'''    <li><a class="teil-link" href="{u}" target="_blank" rel="noopener"><span class="teil-name">{n}</span><span class="teil-text">{x}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a></li>''' for u, n, x in TEIL_VON[1])
-    return f'''<section class="teil-von" id="teil-von">
+    """Abschnitt „Wir sind Teil von“: externe Links als Pfeil + Text (nur diese beiden sind anklickbar), darunter eine kurze Erklärung"""
+    punkte = "\n".join(f'''    <li><a class="more-link" href="{u}" target="_blank" rel="noopener"><img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt=""><span>{n}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a><p>{x}</p></li>''' for u, n, x in TEIL_VON[1])
+    return f'''<section class="mehr-links teil-von" id="teil-von">
   <div class="container">
     <h2>{TEIL_VON[0]}</h2>
     <ul>

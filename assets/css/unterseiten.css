@@ -410,15 +410,8 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 }
 @media (prefers-reduced-motion: reduce) { .sub .story-rahmen .story-b { transition: none; } }
 
-/* Über uns: Streifen „Wir sind Teil von“ (externe Links) */
-.sub .teil-von { padding: 24px 0 96px; }
-.sub .teil-von h2 { font: 800 36px/1.1 var(--i); }
-.sub .teil-von ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.sub .teil-link { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 24px 24px; border: 2px solid var(--teal); color: #000; transition: background .15s; }
-.sub .teil-link::after { content: ""; position: absolute; right: 18px; top: 20px; width: 22px; height: 12px; background: url("../../icons/pfeil-rechts.svg") no-repeat center / contain; transition: transform .2s; }
-.sub .teil-name { padding-right: 36px; color: var(--teal); font: 800 22px/1.2 var(--i); }
-.sub .teil-text { font: 400 16px/24px var(--i); }
-@media (hover: hover) { .sub .teil-link:hover { background: #e9f3f3; } .sub .teil-link:hover::after { transform: translateX(4px); } }
-.sub .teil-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 960px) { .sub .teil-von { padding: 8px 0 56px; } .sub .teil-von h2 { font-size: 28px; } .sub .teil-von ul { grid-template-columns: 1fr; gap: 14px; } }
+/* Über uns: „Wir sind Teil von“ – Pfeil + Text-Link mit kurzer Erklärung darunter (nur Pfeil und Text sind klickbar) */
+.sub .teil-von { padding-top: 24px; }
+.sub .teil-von ul { gap: 22px; }
+.sub .teil-von li p { margin: 6px 0 0 43px; max-width: 34em; font: 400 17px/26px var(--i); }
 .karte-quelle a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

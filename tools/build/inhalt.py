@@ -676,3 +676,26 @@ BESCHREIBUNG = {
 # Adresse, unter der die Website erreichbar ist (mit abschließendem /). Für die Sitemap (sitemap.xml) und robots.txt.
 # Bei eigener Domain hier eintragen, z. B. "https://www.kjg-gonsenheim.de/".
 SEITE_URL = "https://derhuhn-05.github.io/KjG-Gonsenheim/"
+
+
+# ============================ Verlinkungen nach außen (Kontext für Leser*innen und Suchmaschinen/KI) ============================
+# Nur Hauptadressen der Organisationen; bei Bedarf auf genauere Unterseiten ändern. (Gleiche Adressen stehen für die Fußzeile in assets/js/module.js.)
+URL_KJG_DE = "https://www.kjg.de/"
+URL_BISTUM = "https://bistummainz.de/"
+URL_72H = "https://www.72stunden.de/"
+URL_ERDBEERFEST = "https://www.gewerbeverein-gonsenheim.de/"
+URL_OSM = "https://www.openstreetmap.org/copyright"
+URL_INSTAGRAM = "https://www.instagram.com/kjg_gonsenheim"
+
+LINKS_72H = [(URL_72H, t("Die 72-Stunden-Aktion bundesweit", "The 72-Hour Project nationwide")),
+             (URL_KJG_DE, t("KjG Deutschland, unser Bundesverband", "KjG Germany, our national association"))]
+ERDBEER_LINKS.append((URL_ERDBEERFEST, t("Gewerbeverein Gonsenheim, Veranstalter des Erdbeerfests", "Gewerbeverein Gonsenheim, organiser of the Strawberry Festival")))
+
+TEIL_VON = (t("Wir sind Teil von", "We are part of"), [
+    (URL_KJG_DE, t("KjG Deutschland", "KjG Germany"),
+     t("Der katholische Kinder- und Jugendverband, zu dem wir gehören.", "The Catholic children’s and youth association we belong to.")),
+    (URL_BISTUM, t("Bistum Mainz", "Diocese of Mainz"),
+     t("Unser Bistum: Informationen zur Kirche vor Ort und zur Jugendarbeit.", "Our diocese: information on the church locally and on youth work.")),
+    (URL_INSTAGRAM, t("KjG Gonsenheim auf Instagram", "KjG Gonsenheim on Instagram"),
+     t("Aktuelles, Fotos und Einblicke in unsere Aktionen.", "News, photos and insights into our activities."))])
+reg("Quicklinks", "Quick links")

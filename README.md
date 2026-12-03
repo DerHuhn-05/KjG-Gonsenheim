@@ -139,3 +139,9 @@ Der Zähler ist vorbereitet, aber **aus**, bis ein Name eingetragen ist (ohne Co
 ## Suchmaschinen (Google)
 
 `tools/build/genseo.py` erzeugt bei jedem Build `sitemap.xml` (alle Seiten, deutsch und englisch) und `robots.txt`. Die Adresse der Website steht in `tools/build/inhalt.py` bei `SEITE_URL` und muss mit der echten Adresse übereinstimmen. Danach die `sitemap.xml` in der Google Search Console einreichen.
+
+## Verlinkungen nach außen und strukturierte Angaben
+
+- Alle externen Adressen stehen gesammelt in `tools/build/inhalt.py` im Abschnitt „Verlinkungen nach außen“ (`URL_KJG_DE`, `URL_BISTUM`, `URL_72H` …); für die Fußzeile zusätzlich oben in `assets/js/module.js` (`KJG_DE`, `BISTUM`). Es sind nur Hauptadressen der Organisationen – bei Bedarf auf genauere Unterseiten ändern.
+- Wo verlinkt wird: Über uns (Streifen „Wir sind Teil von“), 72h-Aktion und Hilfe für Tansania (Block „Mehr dazu“), Karte (Quellenangabe OpenStreetMap), Fußzeile (Quicklinks).
+- In jeder Seite steht unsichtbar ein Datenblock (schema.org, `jsonld_tag()` in `tools/build/bausteine.py`): Organisation mit Adresse, Zugehörigkeit zu KjG Deutschland und Instagram; auf der Zela-Seite zusätzlich das Zeltlager als Veranstaltung. `SEITE_URL` in `inhalt.py` muss die echte Adresse sein.

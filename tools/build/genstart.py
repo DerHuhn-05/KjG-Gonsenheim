@@ -52,7 +52,7 @@ html = f'''<!DOCTYPE html>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/bilder.js"></script>
   <script src="assets/js/module.js"></script>
-{skripte("video", "slider")}{zaehler_tag()}
+{skripte("video", "slider")}{zaehler_tag()}{jsonld_tag()}
 </head>
 <body>
 {HEADER}

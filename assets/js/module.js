@@ -37,6 +37,7 @@
 
   // Adressen, die auf mehreren Seiten vorkommen – nur hier ändern
   const MAIL = "kjg.mainzgonsenheim@gmail.com";
+  const KJG_DE = "https://www.kjg.de/", BISTUM = "https://bistummainz.de/";   // Verbände, zu denen wir gehören (Fußzeile)
   const INSTAGRAM = "https://www.instagram.com/kjg_gonsenheim";
   const FACEBOOK = "https://www.facebook.com/";                  // TODO: echten Facebook-Link eintragen
   const MAPS = "https://www.google.com/maps/search/?api=1&query=Pfarrer-Grimm-Strasse+1%2C+55124+Mainz";
@@ -132,8 +133,8 @@
     <div class="col">
       <h3>${T("Quicklinks", "Quick links")}</h3>
       <ul>
-        <li>${extern(INSTAGRAM, "Instagram")}</li>
-        <li>${mail}</li>
+        <li>${extern(KJG_DE, T("KjG Deutschland", "KjG Germany"))}</li>
+        <li>${extern(BISTUM, T("Bistum Mainz", "Diocese of Mainz"))}</li>
       </ul>
     </div>
     <div class="col col-faq">

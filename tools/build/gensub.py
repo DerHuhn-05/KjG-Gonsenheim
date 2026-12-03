@@ -39,7 +39,7 @@ def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische 
   <link rel="stylesheet" href="assets/css/unterseiten.css">
 {extra_css}  <script src="assets/js/bilder.js"></script>
   <script src="assets/js/module.js"></script>
-{skripte(*extra_js)}{zaehler_tag()}
+{skripte(*extra_js)}{zaehler_tag()}{jsonld_tag()}
 </head>
 <body class="sub nav-alt">
 {tag_header(fname, active)}
@@ -180,7 +180,7 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
-detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True)
+detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True, links=LINKS_72H)
 detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
 detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
 detail("bubble-ball.html", "Bubble Ball", "Bubble Ball", small=True, kontakt=KONTAKT_VERLEIH_TAG)
@@ -258,6 +258,19 @@ page("faq.html", "FAQ", "faq.html", desc=BESCHREIBUNG["faq"], main=f'''{tag_hero
   </div>
 </section>''')
 
+
+def teil_von():
+    """Streifen „Wir sind Teil von“ (externe Links mit kurzer Einordnung)"""
+    punkte = "\n".join(f'''    <li><a class="teil-link" href="{u}" target="_blank" rel="noopener"><span class="teil-name">{n}</span><span class="teil-text">{x}</span><span class="sr-only"> (öffnet in neuem Tab)</span></a></li>''' for u, n, x in TEIL_VON[1])
+    return f'''<section class="teil-von" id="teil-von">
+  <div class="container">
+    <h2>{TEIL_VON[0]}</h2>
+    <ul>
+{punkte}
+    </ul>
+  </div>
+</section>'''
+
 # ===================== Über uns =====================
 KARTE = f'''<section class="karte-sektion" id="karte" aria-labelledby="karte-h">
   <div class="karte-buehne">
@@ -271,7 +284,7 @@ KARTE = f'''<section class="karte-sektion" id="karte" aria-labelledby="karte-h">
       <p>{KARTE_ADRESSE[0]}<br>{KARTE_ADRESSE[1]}</p>
       <a class="karte-btn" href="{MAPS_URL}" target="_blank" rel="noopener">{MAPS_BTN}<span class="sr-only"> {MAPS_NEU}</span></a>
     </div>
-    <p class="karte-quelle">{KARTE_QUELLE}</p>
+    <p class="karte-quelle"><a href="{URL_OSM}" target="_blank" rel="noopener">{KARTE_QUELLE}</a></p>
     <kjg-scrollhinweis></kjg-scrollhinweis>
   </div>
 </section>'''
@@ -298,6 +311,8 @@ page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f''
 <div class="container">
 {feature("ueber-uns", 4, WER_B[0], absaetze(WER_B[1]), reverse=True, id_="finanzen", cls="h143 tight")}
 </div>
+
+{teil_von()}
 
 {tag_kachel("<h2>Zela 2027</h2>\n<p>Auch in diesem Jahr veranstalten wir ein Zeltlager<br> bei dem jeder mitfahren kann!</p>", "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="vorbereitungen")}
 

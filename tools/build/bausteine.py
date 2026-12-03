@@ -60,6 +60,23 @@ HERO_BILD = {
     "ausleihen.html": "ausleihen-1", "bubble-ball.html": "bubble-ball-1", "zeltverleih.html": "zeltverleih-1",
 }
 
+def jsonld_tag(zela=False):
+    """Strukturierte Angaben (schema.org) für Suchmaschinen und KI: wer wir sind, wo, zu wem wir gehören; auf der Zela-Seite zusätzlich das Zeltlager"""
+    import json
+    from inhalt import SEITE_URL, URL_KJG_DE, URL_INSTAGRAM
+    org = {"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "alternateName": "Katholische junge Gemeinde Mainz-Gonsenheim",
+           "url": SEITE_URL, "email": "kjg.mainzgonsenheim@gmail.com",
+           "address": {"@type": "PostalAddress", "streetAddress": "Pfarrer-Grimm-Strasse 1", "postalCode": "55124", "addressLocality": "Mainz", "addressCountry": "DE"},
+           "parentOrganization": {"@type": "Organization", "name": "KjG Deutschland", "url": URL_KJG_DE},
+           "sameAs": [URL_INSTAGRAM]}
+    graph = [org]
+    if zela:
+        graph.append({"@type": "Event", "name": "Zela 2027 – Zeltlager der KjG Mainz-Gonsenheim", "startDate": "2027-06-24", "endDate": "2027-08-04",
+                      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "typicalAgeRange": "9-14",
+                      "location": {"@type": "Place", "name": "Faulbach-Breitenbrunn", "address": "Faulbach-Breitenbrunn"},
+                      "organizer": {"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "url": SEITE_URL}})
+    return '\n  <script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+
 def zaehler_tag():
     """Besucherzähler (GoatCounter): nur, wenn ZAEHLER_NAME in inhalt.py gesetzt ist; ohne Cookies"""
     if not ZAEHLER_NAME:

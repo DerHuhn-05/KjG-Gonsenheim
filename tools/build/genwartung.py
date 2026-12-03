@@ -4,7 +4,7 @@ Wieder freischalten: in bauen.sh die Zeile mit genwartung.py entfernen und in ge
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inhalt import t, reg
-from bausteine import zaehler_tag
+from bausteine import zaehler_tag, jsonld_tag
 root = sys.argv[1]
 
 TITEL = t("Wir bauen die Zelte auf", "We are pitching the tents")
@@ -27,7 +27,7 @@ html = f'''<!DOCTYPE html>
   <meta name="description" content="KjG Mainz-Gonsenheim – Website im Umbau">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">{zaehler_tag()}
+  <link rel="stylesheet" href="assets/css/style.css">{zaehler_tag()}{jsonld_tag()}
 </head>
 <body class="wartung">
 <main class="wartung-in">

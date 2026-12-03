@@ -511,7 +511,7 @@ def chips_html(seite):
 
 # ============================ Besucherzähler (GoatCounter, ohne Cookies) ============================
 # Zählcode von goatcounter.com (Konto anlegen, Namen wählen, z. B. "kjg-gonsenheim"). Leer lassen = kein Zähler, Datenschutztext unverändert.
-ZAEHLER_NAME = ""
+ZAEHLER_NAME = "matte"
 
 # Änderungen am Datenschutztext, die nur bei aktivem Zähler gelten: (Alt, Neu, [(DE-Teil, EN), …] für neue Textstücke)
 DS_ZAEHLER = [

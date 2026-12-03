@@ -9,23 +9,52 @@ KJG.beiBereit(() => {
   const THEMEN = { allgemein: "Allgemeine Frage", zela: "Zela 2027", angebote: "Angebote", ausleihen: "Material ausleihen", soziales: "Soziale Aktionen" };
   const ZUSATZ_LABEL = {   // Beschriftung im Mail-Text (immer Deutsch, das lesen wir)
     zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen", angebot: "Angebot", angebot_alter: "Alter des Kindes",
-    leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_anzahl: "Anzahl", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
+    leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_anzahl_bubble: "Anzahl Bubble Balls", leih_anzahl_zelte: "Anzahl Zelte", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
   };
   const status = document.getElementById("f-status");
   const thema = form.elements.thema;
   const gruppen = [...form.querySelectorAll("[data-thema]")];
   const knopf = form.querySelector(".f-senden");
 
-  const zeigeGruppe = () => gruppen.forEach((g) => {
-    const an = g.dataset.thema === thema.value;
-    g.hidden = !an;
-    g.querySelectorAll("input, select, textarea").forEach((f) => { f.disabled = !an; });   // ausgeblendete Felder werden nicht mitgeschickt
+  const nachricht = form.elements.nachricht;
+  const labelStd = form.querySelector(".f-l-std"), labelLeihen = form.querySelector(".f-l-leihen");
+  const was = form.elements.leih_was, von = form.elements.leih_von, bis = form.elements.leih_bis;
+
+  // Anzahl-Felder nur für das gewählte Material: Bubble Ball → Anzahl Bubble Balls, Zelte → Anzahl Zelte, beides → beide (dann Pflicht)
+  const zeigeMaterial = () => form.querySelectorAll("[data-was]").forEach((feld) => {
+    const an = !!was && !was.disabled && feld.dataset.was.split(" ").includes(was.value);
+    feld.hidden = !an;
+    const eingabe = feld.querySelector("input");
+    eingabe.disabled = !an; eingabe.required = an;
   });
+  // Nachricht ist beim Ausleihen freiwillig (die Angaben oben reichen), sonst Pflicht
+  const zeigeNachricht = () => {
+    const leihen = thema.value === "ausleihen";
+    nachricht.required = !leihen;
+    if (labelStd) labelStd.hidden = leihen;
+    if (labelLeihen) labelLeihen.hidden = !leihen;
+  };
+  const zeigeGruppe = () => {
+    gruppen.forEach((g) => {
+      const an = g.dataset.thema === thema.value;
+      g.hidden = !an;
+      g.querySelectorAll("input, select, textarea").forEach((f) => { f.disabled = !an; });   // ausgeblendete Felder werden nicht mitgeschickt
+    });
+    zeigeMaterial(); zeigeNachricht();
+  };
   thema.addEventListener("change", zeigeGruppe);
+  if (was) was.addEventListener("change", zeigeMaterial);
+
+  // Zeitraum: frühestens heute, Ende nicht vor dem Start
+  const heute = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  if (von && bis) {
+    von.min = heute; bis.min = heute;
+    von.addEventListener("change", () => { bis.min = von.value || heute; if (bis.value && bis.value < bis.min) bis.value = ""; });
+  }
 
   // Vorauswahl über die Adresse, z. B. kontakt.html?thema=ausleihen
   const vorgabe = new URLSearchParams(location.search).get("thema");
-  if (vorgabe && [...thema.options].some((o) => o.value === vorgabe)) thema.value = vorgabe;
+  if (vorgabe && thema.options && [...thema.options].some((o) => o.value === vorgabe)) thema.value = vorgabe;
   zeigeGruppe();
 
   const meldung = (text, fehler) => { status.textContent = text; status.classList.toggle("f-fehler", !!fehler); };
@@ -42,10 +71,10 @@ KJG.beiBereit(() => {
     const zeilen = [`Thema: ${THEMEN[d.thema]}`, "", `Name: ${d.name}`, `E-Mail: ${d.email}`, `Telefon: ${d.telefon || "–"}`, ""];
     Object.keys(ZUSATZ_LABEL).filter((k) => d[k]).forEach((k) => {
       const feld = form.elements[k];
-      const klartext = feld && feld.tagName === "SELECT" ? feld.options[feld.selectedIndex].text : d[k];
+      const klartext = feld && feld.tagName === "SELECT" ? feld.options[feld.selectedIndex].text : (feld && feld.type === "date" ? d[k].split("-").reverse().join(".") : d[k]);
       zeilen.push(`${ZUSATZ_LABEL[k]}: ${klartext}`);
     });
-    return zeilen.concat(["", d.nachricht]).join("\n");
+    return zeilen.concat(d.nachricht ? ["", d.nachricht] : []).join("\n");
   };
 
   const dank = () => {
@@ -77,7 +106,7 @@ KJG.beiBereit(() => {
       const r = await fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, turnstile: token ? token.value : undefined }) });
       const antwort = await r.json().catch(() => ({}));
       if (r.ok && antwort.ok) dank();
-      else if (r.status === 422) meldung(KJG.T("Bitte prüft eure Angaben (Name, E-Mail-Adresse und Nachricht).", "Please check your details (name, email address and message)."), true);
+      else if (r.status === 422) meldung(KJG.T("Bitte prüft eure Angaben (zum Beispiel Zeitraum, Anzahl, E-Mail-Adresse).", "Please check your details (for example period, number, email address)."), true);
       else ausweichen(d, KJG.T("Das Senden hat leider nicht geklappt. Wir öffnen stattdessen euer E-Mail-Programm.", "Sending did not work. We will open your email program instead."));
     } catch {
       ausweichen(d, KJG.T("Das Senden hat leider nicht geklappt. Wir öffnen stattdessen euer E-Mail-Programm.", "Sending did not work. We will open your email program instead."));

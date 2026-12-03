@@ -56,7 +56,26 @@ const kontaktseite = async (seite, ort) => {
   if (!(await seite.$eval("#f-status", (s) => s.textContent.trim()))) melden(ort, "Formular: leeres Absenden zeigt keinen Hinweis");
 };
 
+const verleihseite = (material) => async (seite, ort) => {
+  const wert = await seite.$eval("#f-leih_was", (s) => s.value);
+  if (wert !== material) melden(ort, `Verleih-Formular: Material sollte „${material}“ vorausgewählt sein, ist „${wert}“`);
+  if ((await seite.$("select[name=thema]"))) melden(ort, "Verleih-Formular: das Thema ist fest und braucht keine Auswahl");
+  const sichtbar = async () => seite.$$eval("[data-was]", (f) => f.filter((x) => !x.hidden).map((x) => x.querySelector("input").name).join());
+  const erwartet = material === "bubbleball" ? "leih_anzahl_bubble" : "leih_anzahl_zelte";
+  if ((await sichtbar()) !== erwartet) melden(ort, `Verleih-Formular: bei „${material}“ sollte nur ${erwartet} sichtbar sein`);
+  await seite.selectOption("#f-leih_was", "beides");
+  if ((await sichtbar()) !== "leih_anzahl_bubble,leih_anzahl_zelte") melden(ort, "Verleih-Formular: bei „beides“ müssen beide Anzahl-Felder sichtbar sein");
+  await seite.selectOption("#f-leih_was", material);   // Auswahl lässt sich wechseln und zurückstellen
+  await seite.click(".f-senden");   // leer abschicken → Hinweis, es wird nichts verschickt
+  await warten(seite, 200);
+  const fehlende = await seite.$$eval("#kontaktformular input:invalid, #kontaktformular select:invalid, #kontaktformular textarea:invalid", (f) => f.map((x) => x.name).sort().join());
+  const soll = ["einwilligung", "email", "leih_anzahl_" + (material === "bubbleball" ? "bubble" : "zelte"), "leih_bis", "leih_von", "name"].sort().join();
+  if (fehlende !== soll) melden(ort, `Verleih-Formular: Pflichtfelder stimmen nicht (gefunden: ${fehlende}; erwartet: ${soll})`);
+  if (await seite.$eval("#f-nachricht", (n) => n.required)) melden(ort, "Verleih-Formular: Nachricht muss freiwillig sein");
+};
+
 const FUNKTIONEN = {
+  "bubble-ball.html": verleihseite("bubbleball"), "zeltverleih.html": verleihseite("zelte"),
   "kontakt.html": kontaktseite,
   "gruppenstunde.html": detailseite, "mowo.html": detailseite, "trainee-wochenende.html": detailseite,
   "72h-aktion.html": detailseite, "aktion.html": detailseite, "klamottenspende.html": detailseite,

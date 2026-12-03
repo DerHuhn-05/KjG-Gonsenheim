@@ -19,8 +19,10 @@ const env = { MAIL_TO: "kjg@example.org", ALLOWED_ORIGIN: "https://seite.example
 const anfrage = (daten, ursprung = "https://seite.example", methode = "POST") => new Request("https://worker.example/", {
   method: methode, headers: { "Content-Type": "application/json", Origin: ursprung }, body: methode === "POST" ? JSON.stringify(daten) : undefined,
 });
+const tag = (plus) => { const d = new Date(Date.now() + plus * 864e5); return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
+const deutsch = (iso) => iso.split("-").reverse().join(".");
 const gut = { thema: "ausleihen", name: "Max Muster", email: "max@example.org", telefon: "0170 123", nachricht: "Wir möchten zwei Bubble Balls leihen.",
-  einwilligung: true, leih_was: "bubbleball", leih_von: "2027-05-12", leih_bis: "2027-05-14", leih_anzahl: "8", leih_gruppe: "Pfadis", zela_alter: "11", sprache: "de" };
+  einwilligung: true, leih_was: "bubbleball", leih_von: tag(30), leih_bis: tag(32), leih_anzahl_bubble: "8", leih_anzahl_zelte: "5", leih_gruppe: "Pfadis", zela_alter: "11", sprache: "de" };
 
 // 1. gültige Anfrage → eine Mail mit festem Aufbau
 let r = await worker.fetch(anfrage(gut), env);
@@ -29,15 +31,26 @@ pruefe(gesendet.length === 1, "es wurde nicht genau eine Mail verschickt");
 const mail = JSON.parse(gesendet[0]?.optionen.body || "{}");
 pruefe(mail.subject === "[Website] Material ausleihen – Max Muster", "Betreff stimmt nicht: " + mail.subject);
 pruefe(mail.reply_to === "max@example.org" && mail.to[0] === "kjg@example.org", "Antwortadresse oder Empfänger stimmen nicht");
-for (const teil of ["THEMA: Material ausleihen", "Name:     Max Muster", "Material:         Bubble Ball", "Gewünscht ab:     12.05.2027", "Gewünscht bis:    14.05.2027", "Anzahl:           8", "Verein / Gruppe:  Pfadis", "NACHRICHT"])
+for (const teil of ["THEMA: Material ausleihen", "Name:     Max Muster", "Material:         Bubble Ball", `Gewünscht ab:     ${deutsch(tag(30))}`, `Gewünscht bis:    ${deutsch(tag(32))}`, "Anzahl Bubble Balls:", "Verein / Gruppe:  Pfadis", "NACHRICHT"])
   pruefe(mail.text.includes(teil), "Mail enthält nicht: " + teil);
 pruefe(!mail.text.includes("Alter des Kindes"), "Zela-Feld bei anderem Thema aufgenommen (Felder müssen zum Thema passen)");
+pruefe(!mail.text.includes("Anzahl Zelte"), "Anzahl Zelte darf bei Bubble Ball nicht in der Mail stehen (nicht gewähltes Material)");
 
 // 2. ungültige Eingaben
 for (const [text, daten] of [
-  ["ohne Einwilligung", { ...gut, einwilligung: false }], ["falsche E-Mail", { ...gut, email: "kein-mail" }], ["zu kurze Nachricht", { ...gut, nachricht: "hi" }],
-  ["unbekanntes Thema", { ...gut, thema: "geheim" }], ["unbekannte Auswahl", { ...gut, leih_was: "auto" }], ["falsches Datum", { ...gut, leih_von: "morgen" }], ["Anzahl 0", { ...gut, leih_anzahl: "0" }],
+  ["ohne Einwilligung", { ...gut, einwilligung: false }], ["falsche E-Mail", { ...gut, email: "kein-mail" }], ["zu kurze Nachricht", { ...gut, thema: "allgemein", nachricht: "hi" }],
+  ["unbekanntes Thema", { ...gut, thema: "geheim" }], ["unbekannte Auswahl", { ...gut, leih_was: "auto" }], ["falsches Datum", { ...gut, leih_von: "morgen" }], ["Anzahl 0", { ...gut, leih_anzahl_bubble: "0" }],
+  ["ohne Anzahl", { ...gut, leih_anzahl_bubble: "" }], ["ohne Material", { ...gut, leih_was: "" }], ["ohne Startdatum", { ...gut, leih_von: "" }], ["ohne Enddatum", { ...gut, leih_bis: "" }],
+  ["Ende vor Start", { ...gut, leih_bis: tag(29) }], ["Start in der Vergangenheit", { ...gut, leih_von: tag(-5), leih_bis: tag(-3) }],
+  ["beides ohne Anzahl Zelte", { ...gut, leih_was: "beides", leih_anzahl_zelte: "" }], ["Zelte ohne Anzahl Zelte", { ...gut, leih_was: "zelte", leih_anzahl_zelte: "" }],
 ]) { gesendet = []; r = await worker.fetch(anfrage(daten), env); pruefe(r.status === 422 && gesendet.length === 0, `„${text}“ wurde nicht abgewiesen`); }
+
+// 2b. Ausleihen: Nachricht freiwillig; bei anderen Themen Pflicht; Zelte mit Anzahl Zelte
+gesendet = []; r = await worker.fetch(anfrage({ ...gut, nachricht: "", leih_was: "zelte", leih_anzahl_zelte: "4" }), env);
+pruefe(r.status === 200 && gesendet.length === 1, "Ausleihen ohne Nachricht muss möglich sein");
+pruefe(/Anzahl Zelte:\s+4/.test(JSON.parse(gesendet[0]?.optionen.body || "{}").text || "") && !JSON.parse(gesendet[0]?.optionen.body || "{}").text.includes("Bubble Balls:"), "Mail für Zelte: nur Anzahl Zelte erwartet");
+r = await worker.fetch(anfrage({ thema: "allgemein", name: "Max Muster", email: "max@example.org", nachricht: "", einwilligung: true }), env);
+pruefe(r.status === 422, "Allgemeine Frage ohne Nachricht muss abgewiesen werden");
 
 // 3. Spam-Schutz und Herkunft
 gesendet = []; r = await worker.fetch(anfrage({ ...gut, website: "http://spam" }), env);
@@ -62,7 +75,7 @@ for (const [, wert] of seite.matchAll(/<option value="([^"]+)"/g)) {
   if (["allgemein", "zela", "angebote", "ausleihen", "soziales"].includes(wert)) continue;
   pruefe(new RegExp(`\\b${wert}\\b|"${wert}"`).test(quelle), `Auswahlwert „${wert}“ aus dem Formular fehlt im Worker`);
 }
-for (const [, name] of seite.matchAll(/name="(zela_[a-z]+|angebot[a-z_]*|leih_[a-z]+|soz_[a-z]+)"/g))
+for (const [, name] of seite.matchAll(/name="(zela_[a-z]+|angebot[a-z_]*|leih_[a-z_]+|soz_[a-z]+)"/g))
   pruefe(quelle.includes(`"${name}"`), `Feld „${name}“ aus dem Formular fehlt im Worker`);
 
 if (probleme.length) { console.error("✗ Worker-Test:\n  " + probleme.join("\n  ")); process.exit(1); }

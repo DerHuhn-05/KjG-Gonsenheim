@@ -725,7 +725,15 @@ KF_TEXTE = {
     "angebote": t("Angebot", "Activity"), "angebot": t("Welches Angebot?", "Which activity?"), "angebot_alter": t("Alter des Kindes", "Child’s age"),
     "ausleihen": t("Material ausleihen", "Borrow equipment"), "leih_was": t("Was möchtet ihr ausleihen?", "What would you like to borrow?"),
     "leih_von": t("Gewünscht ab", "From"), "leih_bis": t("Gewünscht bis", "Until"),
-    "leih_anzahl": t("Anzahl (Zelte bzw. Spielerinnen und Spieler)", "Number (tents or players)"), "leih_gruppe": t("Verein oder Gruppe (freiwillig)", "Club or group (optional)"),
+    "leih_anzahl_bubble": t("Anzahl Bubble Balls", "Number of bubble balls"), "leih_anzahl_zelte": t("Anzahl Zelte", "Number of tents"),
+    "nachricht_leihen": t("Weitere Wünsche oder Fragen (freiwillig)", "Further requests or questions (optional)"),
+    "ausleihen_titel": t("Eure Anfrage", "Your request"),
+    "anfrage_titel": t("Jetzt anfragen", "Make a request"),
+    "anfrage_text": t("Sagt uns, was ihr braucht und wann. Wir melden uns mit Preis, Kaution und Abholung.", "Tell us what you need and when. We will get back to you with price, deposit and pick-up."),
+    "datum_hinweis": t("Der Zeitraum ist ein Wunsch. Wir bestätigen ihn euch per E-Mail.", "The period is a request. We will confirm it by email."),
+    "mail1": t("Lieber per E-Mail? Schreibt uns direkt an", "Prefer email? Write to us directly at"),
+    "anfrage_sprung": t("Anfrage stellen", "Make a request"),
+    "leih_gruppe": t("Verein oder Gruppe (freiwillig)", "Club or group (optional)"),
     "soziales": t("Soziale Aktionen", "Social projects"), "soz_thema": t("Um welche Aktion geht es?", "Which project is it about?"),
 }
 KF_AUSWAHL = {

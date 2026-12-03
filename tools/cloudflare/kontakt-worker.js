@@ -25,13 +25,13 @@ const ZUSATZ = {
   allgemein: [],
   zela: ["zela_alter", "zela_anliegen"],
   angebote: ["angebot", "angebot_alter"],
-  ausleihen: ["leih_was", "leih_von", "leih_bis", "leih_anzahl", "leih_gruppe"],
+  ausleihen: ["leih_was", "leih_anzahl_bubble", "leih_anzahl_zelte", "leih_von", "leih_bis", "leih_gruppe"],
   soziales: ["soz_thema"],
 };
 const LABEL = {
   zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen",
   angebot: "Angebot", angebot_alter: "Alter des Kindes",
-  leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_anzahl: "Anzahl", leih_gruppe: "Verein / Gruppe",
+  leih_was: "Material", leih_anzahl_bubble: "Anzahl Bubble Balls", leih_anzahl_zelte: "Anzahl Zelte", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_gruppe: "Verein / Gruppe",
   soz_thema: "Aktion",
 };
 // Auswahlfelder: erlaubte Werte → Klartext in der Mail
@@ -42,7 +42,7 @@ const AUSWAHL = {
   soz_thema: { "72h": "72-Stunden-Aktion", tansania: "Hilfe für Tansania / Spenden", stadtteil: "Hilfe im Stadtteil", klamotten: "Klamottenspende", sonstiges: "Sonstiges" },
 };
 const DATUM = ["leih_von", "leih_bis"];
-const ZAHL = { zela_alter: [3, 99], angebot_alter: [3, 99], leih_anzahl: [1, 999] };
+const ZAHL = { zela_alter: [3, 99], angebot_alter: [3, 99], leih_anzahl_bubble: [1, 99], leih_anzahl_zelte: [1, 99] };
 const MAX_LAENGE = { name: 100, email: 200, telefon: 40, nachricht: 2000, leih_gruppe: 120 };
 
 const antwort = (daten, status, ursprung) => new Response(JSON.stringify(daten), {
@@ -62,7 +62,7 @@ function pruefen(roh) {
   const nachricht = sauber(roh.nachricht, MAX_LAENGE.nachricht);
   if (name.length < 2) return { fehler: "name" };
   if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(email)) return { fehler: "email" };
-  if (nachricht.length < 5) return { fehler: "nachricht" };
+  if (thema !== "ausleihen" && nachricht.length < 5) return { fehler: "nachricht" };   // beim Ausleihen ist die Nachricht freiwillig
   if (roh.einwilligung !== true) return { fehler: "einwilligung" };
 
   const zusatz = {};
@@ -76,6 +76,19 @@ function pruefen(roh) {
       if (!Number.isInteger(n) || n < ZAHL[feld][0] || n > ZAHL[feld][1]) return { fehler: feld };
       zusatz[feld] = String(n);
     } else zusatz[feld] = einzeilig(wert, MAX_LAENGE[feld] || 200);
+  }
+  if (thema === "ausleihen") {   // Pflichtangaben beim Ausleihen: Material, Zeitraum und die Anzahl zum gewählten Material
+    for (const f of ["leih_was", "leih_von", "leih_bis"]) if (!zusatz[f]) return { fehler: f };
+    const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });   // JJJJ-MM-TT
+    const von = String(roh.leih_von).trim(), bis = String(roh.leih_bis).trim();
+    if (von < heute) return { fehler: "leih_von" };
+    if (bis < von) return { fehler: "leih_bis" };
+    const wahl = String(roh.leih_was).trim();
+    const brauchtBubble = wahl === "bubbleball" || wahl === "beides", brauchtZelte = wahl === "zelte" || wahl === "beides";
+    if (brauchtBubble && !zusatz.leih_anzahl_bubble) return { fehler: "leih_anzahl_bubble" };
+    if (brauchtZelte && !zusatz.leih_anzahl_zelte) return { fehler: "leih_anzahl_zelte" };
+    if (!brauchtBubble) delete zusatz.leih_anzahl_bubble;   // Angaben zu nicht gewähltem Material werden verworfen
+    if (!brauchtZelte) delete zusatz.leih_anzahl_zelte;
   }
   return { daten: { thema, name, email, telefon: einzeilig(roh.telefon, MAX_LAENGE.telefon), nachricht, zusatz, sprache: roh.sprache === "en" ? "Englisch" : "Deutsch" } };
 }
@@ -91,7 +104,7 @@ function mailBauen(d, jetzt = new Date()) {
     for (const f of felder) zeilen.push(`${(LABEL[f] + ":").padEnd(18)}${d.zusatz[f]}`);
     zeilen.push("");
   }
-  zeilen.push("NACHRICHT", d.nachricht, "", "---", `Gesendet am ${zeit} über das Kontaktformular der Website (Sprache: ${d.sprache}).`, "Auf diese Mail antworten schickt die Antwort direkt an die Absenderin bzw. den Absender.");
+  zeilen.push("NACHRICHT", d.nachricht || "–", "", "---", `Gesendet am ${zeit} über das Kontaktformular der Website (Sprache: ${d.sprache}).`, "Auf diese Mail antworten schickt die Antwort direkt an die Absenderin bzw. den Absender.");
   return { betreff, text: zeilen.join("\n") };
 }
 

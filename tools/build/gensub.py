@@ -154,7 +154,78 @@ def story_schritte(pg, anker, titel, schritte, bild_start, bild_links=False):
  </div>
 </section>'''
 
-def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False, links=None):
+def _pflicht(p):
+    return ' <span class="f-pflicht" aria-hidden="true">*</span>' if p else ""
+
+def _feld(name, typ="text", pflicht=False, was=None, **attr):
+    extra = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in attr.items())
+    umgebung = f' data-was="{was}"' if was else ""
+    return f'<div class="f-feld"{umgebung}><label for="f-{name}">{KF_TEXTE[name]}{_pflicht(pflicht)}</label><input id="f-{name}" name="{name}" type="{typ}"{" required" if pflicht else ""}{extra}></div>'
+
+def _auswahl(name, pflicht=False, vorauswahl=None):
+    opts = "".join(f'<option value="{v}"{" selected" if v == vorauswahl else ""}>{l}</option>' for v, l in KF_AUSWAHL[name])
+    leer = "" if vorauswahl else f'<option value="">{KF_TEXTE["bitte"]}</option>'
+    return (f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{_pflicht(pflicht)}</label>'
+            f'<select id="f-{name}" name="{name}"{" required" if pflicht else ""}>{leer}{opts}</select></div>')
+
+def _gruppe(thema, titel, *felder, offen=False):
+    return f'<fieldset class="f-gruppe" data-thema="{thema}"{"" if offen else " hidden"}><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
+
+def _leihfelder(vorauswahl=None):
+    """Material ausleihen: Material, Anzahl (je nach Material), Zeitraum – alles Pflicht außer Verein/Gruppe. Die Anzahl-Felder blendet kontaktformular.js je nach Material ein."""
+    return [_auswahl("leih_was", True, vorauswahl),
+            _feld("leih_anzahl_bubble", "number", was="bubbleball beides", min=1, max=99, inputmode="numeric"),
+            _feld("leih_anzahl_zelte", "number", was="zelte beides", min=1, max=99, inputmode="numeric"),
+            '<div class="f-zeile">' + _feld("leih_von", "date", True) + _feld("leih_bis", "date", True) + '</div>',
+            f'<p class="f-hinweis">{KF_TEXTE["datum_hinweis"]}</p>',
+            _feld("leih_gruppe", maxlength=120)]
+
+def kontaktformular(fest=None, vorauswahl=None):
+    """fest="ausleihen": Formular nur für das Ausleihen (Thema fest, kein Themenfeld), vorauswahl = Material (bubbleball/zelte), änderbar"""
+    themen = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_THEMEN)
+    leihen = fest == "ausleihen"
+    if leihen:
+        gruppen = _gruppe("ausleihen", KF_TEXTE["ausleihen_titel"], *_leihfelder(vorauswahl), offen=True)
+        kopf = '<input type="hidden" name="thema" value="ausleihen">'
+    else:
+        gruppen = "\n".join([
+            _gruppe("zela", KF_TEXTE["zela"], _feld("zela_alter", "number", min=3, max=99, inputmode="numeric"), _auswahl("zela_anliegen")),
+            _gruppe("angebote", KF_TEXTE["angebote"], _auswahl("angebot"), _feld("angebot_alter", "number", min=3, max=99, inputmode="numeric")),
+            _gruppe("ausleihen", KF_TEXTE["ausleihen"], *_leihfelder()),
+            _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
+        ])
+        kopf = (f'<p class="f-einleitung">{KF_EINLEITUNG}</p>\n  <div class="f-feld"><label for="f-thema">{KF_TEXTE["thema"]}{_pflicht(True)}</label>\n'
+                f'    <select id="f-thema" name="thema" required><option value="">{KF_TEXTE["bitte"]}</option>{themen}</select></div>')
+    turnstile = (f'\n  <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}"></div>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITEKEY else "")
+    kontakt = f'''<div class="f-zeile">
+    {_feld("name", pflicht=True, maxlength=100, autocomplete="name")}
+    {_feld("email", "email", pflicht=True, maxlength=200, autocomplete="email")}
+  </div>
+  {_feld("telefon", "tel", maxlength=40, autocomplete="tel")}'''
+    nachricht = f'''<div class="f-feld"><label for="f-nachricht"><span class="f-l-std"{" hidden" if leihen else ""}>{KF_TEXTE["nachricht"]}{_pflicht(True)}</span><span class="f-l-leihen"{"" if leihen else " hidden"}>{KF_TEXTE["nachricht_leihen"]}</span></label>
+    <textarea id="f-nachricht" name="nachricht" rows="{5 if leihen else 7}"{"" if leihen else " required"} minlength="5" maxlength="2000"></textarea>
+    <p class="f-hinweis">{KF_TEXTE["hinweis"]}</p></div>'''
+    ein = f'''<div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
+    <label for="f-einwilligung">{KF_TEXTE["ein1"]} <a href="datenschutz.html">{KF_TEXTE["ein2"]}</a> {KF_TEXTE["ein3"]}{_pflicht(True)}</label></div>'''
+    mail = f'''<p class="f-hinweis f-mail">{KF_TEXTE["mail1"]} <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>''' if leihen else ""
+    reihenfolge = [kopf, gruppen, kontakt, nachricht] if leihen else [kopf, kontakt, gruppen, nachricht]
+    return f'''<form class="formular{"" if leihen else " container"}" id="kontaktformular" novalidate data-endpoint="{FORMULAR_URL}" data-mail="kjg.mainzgonsenheim@gmail.com"{' data-fest="ausleihen"' if leihen else ""}>
+  {chr(10).join("  " + x if False else x for x in reihenfolge)}
+  {ein}
+  <div class="f-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>{turnstile}
+  <p class="f-status" id="f-status" role="status" aria-live="polite" tabindex="-1"></p>
+  <button class="f-senden" type="submit">{KF_TEXTE["senden"]}</button>
+  {mail}
+</form>'''
+
+def anfrage_abschnitt(vorauswahl):
+    """Abschnitt „Jetzt anfragen“ am Ende einer Verleih-Seite: Formular mit vorausgewähltem Material"""
+    return f'''<section class="anfrage" id="anfrage">
+  <div class="container"><h2>{KF_TEXTE["anfrage_titel"]}</h2><p class="anfrage-text">{KF_TEXTE["anfrage_text"]}</p></div>
+{kontaktformular("ausleihen", vorauswahl)}
+</section>'''
+
+def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False, links=None, anfrage=None):
     pg = fname[:-5]
     D = DETAIL[pg]
     cls = ' class="wide"' if wide else ""
@@ -176,21 +247,21 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     mehr = "\n\n" + mehr_links(links) if links else ""
     main = f'''{tag_hero_split(hero_inhalt, "hero-split" + (" small" if small else ""), bildname(pg, 1, alt), alt)}
 
-{jump([("teaser", ta), ("vorbereitungen", tb)], "jump-detail")}
+{jump([("teaser", ta), ("vorbereitungen", tb)] + ([("anfrage", KF_TEXTE["anfrage_sprung"])] if anfrage else []), "jump-detail")}
 
 {zahlen_tag(pg)}
 
 {teil_a}
 
-{zitat}{teil_b}{mehr}''' + (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else "")
-    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
+{zitat}{teil_b}{mehr}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else ""))
+    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True, links=LINKS_72H)
 detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
 detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
-detail("bubble-ball.html", "Bubble Ball", "Bubble Ball", small=True, kontakt=KONTAKT_VERLEIH_TAG)
-detail("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", small=True, kontakt=KONTAKT_VERLEIH_TAG)
+detail("bubble-ball.html", "Bubble Ball", "Bubble Ball", small=True, anfrage="bubbleball")
+detail("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", small=True, anfrage="zelte")
 detail("tansania.html", "Hilfe für<br> Tansania", "Hilfe für Tansania", small=True, kontakt=True, links=ERDBEER_LINKS)
 detail("gruppenstunde.html", "Gruppen-<br>stunde", "Gruppenstunde", anmeldung=False)
 detail("trainee-wochenende.html", "Trainee-<br>Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
@@ -252,48 +323,6 @@ page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"],
 {KONTAKT_VERLEIH_TAG}''')
 
 # ===================== Kontakt (Formular) =====================
-def _feld(name, typ="text", pflicht=False, **attr):
-    extra = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in attr.items())
-    return f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{" <span class=\"f-pflicht\" aria-hidden=\"true\">*</span>" if pflicht else ""}</label><input id="f-{name}" name="{name}" type="{typ}"{" required" if pflicht else ""}{extra}></div>'
-
-def _auswahl(name, pflicht=False):
-    opts = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_AUSWAHL[name])
-    return (f'<div class="f-feld"><label for="f-{name}">{KF_TEXTE[name]}{" <span class=\"f-pflicht\" aria-hidden=\"true\">*</span>" if pflicht else ""}</label>'
-            f'<select id="f-{name}" name="{name}"{" required" if pflicht else ""}><option value="">{KF_TEXTE["bitte"]}</option>{opts}</select></div>')
-
-def _gruppe(thema, titel, *felder):
-    return f'<fieldset class="f-gruppe" data-thema="{thema}" hidden><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
-
-def kontaktformular():
-    themen = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_THEMEN)
-    gruppen = "\n".join([
-        _gruppe("zela", KF_TEXTE["zela"], _feld("zela_alter", "number", min=3, max=99, inputmode="numeric"), _auswahl("zela_anliegen")),
-        _gruppe("angebote", KF_TEXTE["angebote"], _auswahl("angebot"), _feld("angebot_alter", "number", min=3, max=99, inputmode="numeric")),
-        _gruppe("ausleihen", KF_TEXTE["ausleihen"], _auswahl("leih_was", True), _feld("leih_von", "date"), _feld("leih_bis", "date"),
-                _feld("leih_anzahl", "number", min=1, max=999, inputmode="numeric"), _feld("leih_gruppe", maxlength=120)),
-        _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
-    ])
-    turnstile = (f'\n  <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}"></div>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITEKEY else "")
-    return f'''<form class="formular container" id="kontaktformular" novalidate data-endpoint="{FORMULAR_URL}" data-mail="kjg.mainzgonsenheim@gmail.com" data-sprache="de">
-  <p class="f-einleitung">{KF_EINLEITUNG}</p>
-  <div class="f-feld"><label for="f-thema">{KF_TEXTE["thema"]} <span class="f-pflicht" aria-hidden="true">*</span></label>
-    <select id="f-thema" name="thema" required><option value="">{KF_TEXTE["bitte"]}</option>{themen}</select></div>
-  <div class="f-zeile">
-    {_feld("name", pflicht=True, maxlength=100, autocomplete="name")}
-    {_feld("email", "email", pflicht=True, maxlength=200, autocomplete="email")}
-  </div>
-  {_feld("telefon", "tel", maxlength=40, autocomplete="tel")}
-{gruppen}
-  <div class="f-feld"><label for="f-nachricht">{KF_TEXTE["nachricht"]} <span class="f-pflicht" aria-hidden="true">*</span></label>
-    <textarea id="f-nachricht" name="nachricht" rows="7" required minlength="5" maxlength="2000"></textarea>
-    <p class="f-hinweis">{KF_TEXTE["hinweis"]}</p></div>
-  <div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
-    <label for="f-einwilligung">{KF_TEXTE["ein1"]} <a href="datenschutz.html">{KF_TEXTE["ein2"]}</a> {KF_TEXTE["ein3"]} <span class="f-pflicht" aria-hidden="true">*</span></label></div>
-  <div class="f-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>{turnstile}
-  <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
-  <button class="f-senden" type="submit">{KF_TEXTE["senden"]}</button>
-</form>'''
-
 page("kontakt.html", "Kontakt", "", desc=BESCHREIBUNG["kontakt"], main=f'''{simple_hero("kontakt", "Kontakt", short=False)}
 
 {kontaktformular()}''', extra_js=("kontaktformular",))

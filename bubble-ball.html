@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="de" href="bubble-ball.html">
   <link rel="alternate" hreflang="en" href="en/bubble-ball.html">
   <link rel="stylesheet" href="assets/css/style.css?v=851734a3">
-  <link rel="stylesheet" href="assets/css/unterseiten.css?v=26a69889">
+  <link rel="stylesheet" href="assets/css/unterseiten.css?v=f8b499f4">
   <script src="assets/js/bilder.js?v=e1756519"></script>
   <script src="assets/js/module.js?v=6a343654"></script>
   <script src="assets/js/gemeinsam.js?v=93f148f6" defer></script>
@@ -18,6 +18,7 @@
   <script src="assets/js/einflug.js?v=8745cd83" defer></script>
   <script src="assets/js/kennzahlen.js?v=f38e1d03" defer></script>
   <script src="assets/js/ablauf.js?v=feb61dbb" defer></script>
+  <script src="assets/js/kontaktformular.js?v=1bb04457" defer></script>
   <script data-goatcounter="https://matte.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "alternateName": "Katholische junge Gemeinde Mainz-Gonsenheim", "url": "https://derhuhn-05.github.io/KjG-Gonsenheim/", "email": "kjg.mainzgonsenheim@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Pfarrer-Grimm-Strasse 1", "postalCode": "55124", "addressLocality": "Mainz", "addressCountry": "DE"}, "parentOrganization": {"@type": "Organization", "name": "KjG Deutschland", "url": "https://www.kjg.de/"}, "sameAs": ["https://www.instagram.com/kjg_gonsenheim"]}]}</script>
 </head>
@@ -34,6 +35,7 @@
 <kjg-sprung variante="unter" klasse="jump-detail">
   <a href="#teaser">Worum geht’s?</a>
   <a href="#vorbereitungen">So leiht ihr aus</a>
+  <a href="#anfrage">Anfrage stellen</a>
 </kjg-sprung>
 
 <kjg-zahlen>
@@ -92,10 +94,34 @@
  </div>
 </section>
 
-<kjg-kontakt formular="kontakt.html?thema=ausleihen">
-<h2>Anfrage zum Ausleihen?</h2>
-<p>Schreibt uns eine E-Mail mit Wunschtermin und Anzahl – wir melden uns bei euch. Preis und Kaution besprechen wir persönlich.</p>
-</kjg-kontakt>
+<section class="anfrage" id="anfrage">
+  <div class="container"><h2>Jetzt anfragen</h2><p class="anfrage-text">Sagt uns, was ihr braucht und wann. Wir melden uns mit Preis, Kaution und Abholung.</p></div>
+<form class="formular" id="kontaktformular" novalidate data-endpoint="" data-mail="kjg.mainzgonsenheim@gmail.com" data-fest="ausleihen">
+  <input type="hidden" name="thema" value="ausleihen">
+<fieldset class="f-gruppe" data-thema="ausleihen"><legend>Eure Anfrage</legend>
+<div class="f-feld"><label for="f-leih_was">Was möchtet ihr ausleihen? <span class="f-pflicht" aria-hidden="true">*</span></label><select id="f-leih_was" name="leih_was" required><option value="bubbleball" selected>Bubble Ball</option><option value="zelte">Zelte</option><option value="beides">Bubble Ball und Zelte</option></select></div>
+<div class="f-feld" data-was="bubbleball beides"><label for="f-leih_anzahl_bubble">Anzahl Bubble Balls</label><input id="f-leih_anzahl_bubble" name="leih_anzahl_bubble" type="number" min="1" max="99" inputmode="numeric"></div>
+<div class="f-feld" data-was="zelte beides"><label for="f-leih_anzahl_zelte">Anzahl Zelte</label><input id="f-leih_anzahl_zelte" name="leih_anzahl_zelte" type="number" min="1" max="99" inputmode="numeric"></div>
+<div class="f-zeile"><div class="f-feld"><label for="f-leih_von">Gewünscht ab <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_von" name="leih_von" type="date" required></div><div class="f-feld"><label for="f-leih_bis">Gewünscht bis <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_bis" name="leih_bis" type="date" required></div></div>
+<p class="f-hinweis">Der Zeitraum ist ein Wunsch. Wir bestätigen ihn euch per E-Mail.</p>
+<div class="f-feld"><label for="f-leih_gruppe">Verein oder Gruppe (freiwillig)</label><input id="f-leih_gruppe" name="leih_gruppe" type="text" maxlength="120"></div>
+</fieldset>
+<div class="f-zeile">
+    <div class="f-feld"><label for="f-name">Name <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+    <div class="f-feld"><label for="f-email">E-Mail-Adresse <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+  </div>
+  <div class="f-feld"><label for="f-telefon">Telefon (für Rückfragen, freiwillig)</label><input id="f-telefon" name="telefon" type="tel" maxlength="40" autocomplete="tel"></div>
+<div class="f-feld"><label for="f-nachricht"><span class="f-l-std" hidden>Eure Nachricht <span class="f-pflicht" aria-hidden="true">*</span></span><span class="f-l-leihen">Weitere Wünsche oder Fragen (freiwillig)</span></label>
+    <textarea id="f-nachricht" name="nachricht" rows="5" minlength="5" maxlength="2000"></textarea>
+    <p class="f-hinweis">Bitte schreibt hier keine Gesundheitsdaten und keine Namen von Kindern. Das besprechen wir persönlich oder am Telefon.</p></div>
+  <div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
+    <label for="f-einwilligung">Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. <span class="f-pflicht" aria-hidden="true">*</span></label></div>
+  <div class="f-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="f-status" id="f-status" role="status" aria-live="polite" tabindex="-1"></p>
+  <button class="f-senden" type="submit">Nachricht senden</button>
+  <p class="f-hinweis f-mail">Lieber per E-Mail? Schreibt uns direkt an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>
+</form>
+</section>
 </main>
 
 <kjg-footer></kjg-footer>

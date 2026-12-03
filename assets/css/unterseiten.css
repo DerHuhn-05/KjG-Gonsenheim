@@ -459,3 +459,15 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 @media (max-width: 960px) { .sub .ext-link .more-link { font-size: 17px; } }
 .sub .feature .body p.ext-link, .sub .feature.tight .body p.ext-link { margin-top: 22px; }
 .sub .feature .body p.ext-link + p.ext-link, .sub .feature.tight .body p.ext-link + p.ext-link { margin-top: 10px; }
+
+/* Anfrage-Abschnitt auf den Verleih-Seiten (Formular mit vorausgewähltem Material) */
+.sub .anfrage { padding: 40px 0 0; }
+.sub .anfrage h2 { font: 800 44px/1.1 var(--i); }
+.sub .anfrage-text { margin-top: 12px; max-width: 34em; font: 400 21px/32px var(--i); }
+.sub .anfrage .formular { width: 1030px; max-width: calc(100% - 32px); margin-inline: auto; padding: 32px 0 100px; }
+.sub .anfrage .container { max-width: calc(100% - 32px); }
+.sub .f-feld[hidden] { display: none; }
+.sub .f-mail a { text-decoration: underline; text-underline-offset: 3px; }
+.sub .f-l-std[hidden], .sub .f-l-leihen[hidden] { display: none; }
+@media (max-width: 960px) { .sub .anfrage h2 { font-size: 30px; line-height: 36px; } .sub .anfrage-text { font-size: 18px; line-height: 28px; } .sub .anfrage .formular { padding: 24px 0 72px; } }
+.sub .f-gruppe .f-hinweis, .sub .f-gruppe .f-zeile { grid-column: 1 / -1; }

@@ -144,6 +144,22 @@ KJG.beiBereit(() => {
     if (hinweis) hinweis.style.opacity = p < HINWEIS_BIS ? 1 : 0;
   };
 
+  // Wischen zur Seite blättert wie Scrollen: Finger nach links = weiter nach unten, nach links = zurück nach oben
+  const WISCH_MIN = 40;                        // px – kürzere Bewegungen zählen nicht
+  let wischStart = null;
+  feuer.addEventListener("touchstart", (e) => { wischStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  feuer.addEventListener("touchend", (e) => {
+    if (!wischStart) return;
+    const t = e.changedTouches[0], dx = t.clientX - wischStart.x, dy = t.clientY - wischStart.y;
+    wischStart = null;
+    if (Math.abs(dx) < WISCH_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // nur deutlich waagerechte Bewegungen
+    zuPerson(KJG.klemmen(aktiv + (dx < 0 ? 1 : -1), 0, N - 1));
+  }, { passive: true });
+  // Trackpad und Maus mit Seitwärts-Rad: waagerechtes Scrollen bewegt die Seite ebenfalls (rechts = runter, links = hoch)
+  feuer.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { window.scrollBy(0, e.deltaX); e.preventDefault(); }
+  }, { passive: false });
+
   layout();
   KJG.beimScrollen(bewegen);
   KJG.beiBreitenAenderung(() => { layout(); bewegen(); });

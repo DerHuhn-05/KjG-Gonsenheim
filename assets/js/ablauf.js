@@ -56,7 +56,7 @@ KJG.beiBereit(() => {
       const aktiv = letzterUeber(a.schritte, linie);
       if (aktiv === a.zuletzt) return;
       a.zuletzt = aktiv;
-      a.schritte.forEach((el, i) => el.classList.toggle("an", i === aktiv));
+      a.schritte.forEach((el, i) => { el.classList.toggle("an", i === aktiv); el.classList.toggle("davor", i < aktiv); });
       const bild = Number(a.schritte[aktiv].dataset.bild || 0);   // soziale Aktionen: jedes Kapitel hat sein eigenes Bild
       a.bilder.forEach((el, i) => el.classList.toggle("an", i === bild));
     });

@@ -87,3 +87,8 @@
 /* Handy mit wenig Platz: Zitat der Person entfällt (Klasse setzt lagerfeuer.js) */
 .sub .feuer.kompakt .feuer-it blockquote { display: none; }
 @media (max-width: 360px) { .sub .feuer-dots button, .sub .feuer-dots .feuer-seg, .sub .feuer-dots .feuer-seg.an { width: 26px; height: 26px; } .sub .feuer-dots .feuer-pfeil { width: 32px; height: 32px; } .sub .feuer-dots { gap: 3px; } }
+
+/* Desktop: die Pfeile entfallen (Scrollen und Fortschrittsbalken genügen); auf dem Handy bleiben sie */
+@media (min-width: 861px) { .sub .feuer-dots .feuer-pfeil { display: none; } }
+/* waagerechtes Wischen läuft über lagerfeuer.js, senkrechtes Scrollen bleibt dem Browser */
+.sub .feuer { touch-action: pan-y; }

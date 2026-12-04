@@ -99,7 +99,6 @@
     <button class="menu-toggle" aria-label="${T("Menü öffnen", "Open menu")}" aria-expanded="false"><span class="bar1"></span><span class="bar2"></span></button>
   </div>
   <nav class="mobile-nav" aria-label="${T("Mobile Navigation", "Mobile navigation")}">
-    <a href="startseite.html">${T("Startseite", "Home")}</a>
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
     ${gruppe(GRUPPEN[1])}
     ${gruppe(GRUPPEN[2])}

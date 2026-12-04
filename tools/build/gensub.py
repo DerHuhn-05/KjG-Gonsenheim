@@ -258,7 +258,7 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 
 {teil_a}
 
-{zitat}{teil_b}{mehr}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else ""))
+{zitat}{teil_b}{mehr}{chr(10) * 2 + angebot_faq(pg) if pg in ANGEBOT_FAQ else ""}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else ""))
     page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet

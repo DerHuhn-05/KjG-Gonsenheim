@@ -127,6 +127,8 @@ html = f'''<!DOCTYPE html>
 
 {feature("vierzehn", "Du bist schon 14 Jahre?", VIERZEHN, 7, reverse=True, cls="h157")}
 </div>
+
+{angebot_faq("zela-2027")}
 </main>
 
 {TAG_FOOTER}

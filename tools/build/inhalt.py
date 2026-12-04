@@ -832,3 +832,94 @@ EXT_LINKS = {
     ("tansania", "vorbereitungen", 0): [(URL_BP_ORG, t("Die Heilig-Geist-Schwestern auf betterplace.org", "The Sisters of the Holy Spirit on betterplace.org"))],
     ("tansania", "vorbereitungen", 1): [(URL_AZ, t("Bericht in der Mainzer Allgemeinen Zeitung", "Report in the Mainzer Allgemeine Zeitung"))],
 }
+
+
+# ============================ Kleines FAQ auf den Seiten der Angebote ============================
+# Je fünf Fragen: Preis, Alter, Aufsichtspflicht/Gruppenleiter und zwei weitere. Beträge stehen als ??? da, bis sie bekannt sind.
+_GL = "Sie sind geschult und haben ein erweitertes Führungszeugnis vorgelegt."
+_GL_EN = "They are trained and have presented an extended police clearance certificate."
+ANGEBOT_FAQ = {
+ "gruppenstunde": (("Häufige Fragen zur Gruppenstunde", "Frequently asked questions about group meetings"), [
+  ("Was kostet die Gruppenstunde?", "How much do group meetings cost?",
+   "Der Beitrag beträgt ??? €. Kein Kind soll aus finanziellen Gründen fehlen – sprecht uns einfach an.",
+   "The fee is ??? €. No child should miss out for financial reasons, so please just talk to us."),
+  ("Ab welchem Alter kann mein Kind mitmachen?", "From what age can my child take part?",
+   "Ab 7 Jahren. Die Kinder sind in sechs Altersgruppen eingeteilt.",
+   "From age 7. The children are divided into six age groups."),
+  ("Wer hat die Aufsichtspflicht?", "Who is responsible for supervision?",
+   "Während der Gruppenstunde liegt die Aufsichtspflicht bei den Gruppenleiterinnen und Gruppenleitern. " + _GL + " Auf dem Weg hin und zurück sind die Eltern verantwortlich.",
+   "During the meeting the group leaders are responsible for supervision. " + _GL_EN + " On the way there and back the parents are responsible."),
+  ("Wann und wo trifft sich die Gruppe?", "When and where does the group meet?",
+   "Einmal pro Woche für etwa 90 Minuten in Mainz-Gonsenheim. Schreibt uns, dann sagen wir euch, wann sich welche Gruppe trifft.",
+   "Once a week for about 90 minutes in Mainz-Gonsenheim. Write to us and we will tell you when each group meets."),
+  ("Kann mein Kind erst einmal unverbindlich vorbeischauen?", "Can my child just drop by first without obligation?",
+   "Ja, jederzeit. Schreibt uns einfach eine E-Mail, dann finden wir die passende Gruppe.",
+   "Yes, at any time. Just send us an email and we will find the right group."),
+ ]),
+ "mowo": (("Häufige Fragen zum MoWo", "Frequently asked questions about MoWo"), [
+  ("Was kostet das Monsterwochenende?", "How much does the monster weekend cost?",
+   "Der Teilnahmebeitrag beträgt ??? €. Die Details stehen im Anmeldeformular. Kein Kind soll aus finanziellen Gründen zu Hause bleiben – sprecht uns einfach an.",
+   "The participation fee is ??? €. Details are in the registration form. No child should have to stay at home for financial reasons, so please just talk to us."),
+  ("Ab welchem Alter kann mein Kind mitfahren?", "From what age can my child come along?",
+   "Ab 8 Jahren.", "From age 8."),
+  ("Wer hat die Aufsichtspflicht und wer begleitet die Kinder?", "Who is responsible for supervision and who accompanies the children?",
+   "Die Kinder sind rund um die Uhr betreut. Die Aufsichtspflicht liegt bei den Gruppenleiterinnen und Gruppenleitern. " + _GL,
+   "The children are looked after around the clock. The group leaders are responsible for supervision. " + _GL_EN),
+  ("Wo schlafen die Kinder und wie ist es mit dem Essen?", "Where do the children sleep and what about food?",
+   "Die Kinder schlafen im Jugendhaus. Die Verpflegung ist organisiert. Termin, Kosten und Packliste bekommt ihr rechtzeitig vorab.",
+   "The children sleep in the youth hostel. Meals are organised. You will receive the date, costs and packing list in good time."),
+  ("Was ist bei Allergien oder Medikamenten?", "What about allergies or medication?",
+   "Bitte tragt Allergien und Unverträglichkeiten bei der Anmeldung ein. Wir stimmen alles vorab mit euch ab.",
+   "Please enter allergies and intolerances when you register. We will agree everything with you beforehand."),
+ ]),
+ "trainee-wochenende": (("Häufige Fragen zum Trainee-Wochenende", "Frequently asked questions about the trainee weekend"), [
+  ("Was kostet das Trainee-Wochenende?", "How much does the trainee weekend cost?",
+   "Der Teilnahmebeitrag beträgt ??? €. Die Details stehen im Anmeldeformular. Sprecht uns an, wenn der Beitrag ein Problem ist.",
+   "The participation fee is ??? €. Details are in the registration form. Talk to us if the fee is a problem."),
+  ("Ab welchem Alter kann ich teilnehmen?", "From what age can I take part?",
+   "Ab 15 Jahren.", "From age 15."),
+  ("Wer begleitet das Wochenende und wer hat die Aufsichtspflicht?", "Who accompanies the weekend and who is responsible for supervision?",
+   "Erfahrene Gruppenleiterinnen und Gruppenleiter begleiten das Wochenende und tragen die Aufsichtspflicht. " + _GL,
+   "Experienced group leaders accompany the weekend and are responsible for supervision. " + _GL_EN),
+  ("Muss ich danach Gruppenleiterin oder Gruppenleiter werden?", "Do I have to become a group leader afterwards?",
+   "Nein. Wer das Wochenende besucht hat, kann in der KjG mitwirken, muss es aber nicht. Niemand wird zu etwas gedrängt.",
+   "No. Anyone who has been to the weekend can get involved in the KjG, but does not have to. Nobody is pushed into anything."),
+  ("Was lerne ich beim Trainee-Wochenende?", "What will I learn at the trainee weekend?",
+   "Wie man eine Gruppenstunde plant, Spiele anleitet und in schwierigen Situationen ruhig bleibt – mit Tipps aus der Praxis.",
+   "How to plan a group meeting, lead games and stay calm in difficult situations, with tips from experience."),
+ ]),
+ "zela-2027": (("Häufige Fragen zum Zela", "Frequently asked questions about Zela"), [
+  ("Was kostet das Zeltlager?", "How much does the summer camp cost?",
+   "Der Teilnahmebeitrag beträgt ??? €. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.",
+   "The participation fee is ??? €. If you bring a child who has never been to one of our camps, you save 20 €. Registration is done via the online form."),
+  ("Wie alt müssen die Kinder sein?", "How old do the children have to be?",
+   "Das Zeltlager ist für Kinder von 9 bis 14 Jahren. Kinder ab 8 Jahren können mit älteren Geschwistern mitkommen.",
+   "The camp is for children aged 9 to 14. Children from age 8 can come along with older siblings."),
+  ("Wer betreut die Kinder und wer hat die Aufsichtspflicht?", "Who looks after the children and who is responsible for supervision?",
+   "Die Gruppenleiterinnen und Gruppenleiter betreuen die Kinder rund um die Uhr und tragen die Aufsichtspflicht. " + _GL,
+   "The group leaders look after the children around the clock and are responsible for supervision. " + _GL_EN),
+  ("Bis wann kann ich mein Kind anmelden?", "Until when can I register my child?",
+   "Anmeldeschluss ist der 01.05.2027.", "The registration deadline is 1 May 2027."),
+  ("Was ist bei Allergien oder Medikamenten?", "What about allergies or medication?",
+   "Bitte tragt Allergien und Unverträglichkeiten bei der Anmeldung ein. Wir stimmen alles vorab mit euch ab, damit euer Kind gut versorgt ist.",
+   "Please enter allergies and intolerances when you register. We will agree everything with you beforehand so your child is well looked after."),
+ ]),
+}
+FAQ_ALLE = t("Alle Fragen im FAQ", "All questions in the FAQ")
+for _titel, _liste in ANGEBOT_FAQ.values():
+    reg(*_titel)
+    for _q, _qe, _a, _ae in _liste: reg(_q, _qe); reg(_a, _ae)
+
+def angebot_faq(pg):
+    """kleines FAQ am Ende einer Angebotsseite: 5 Fragen und Link zum ganzen FAQ"""
+    titel, liste = ANGEBOT_FAQ[pg]
+    fragen = "\n".join(f"      <kjg-frage><span>{q}</span><p>{a}</p></kjg-frage>" for q, qe, a, ae in liste)
+    return f'''<section class="faq faq-klein" id="faq-angebot" aria-label="{titel[0]}">
+  <div class="faq-wrap">
+    <h2>{titel[0]}</h2>
+    <div class="faq-list">
+{fragen}
+    </div>
+    <a class="faq-more" href="faq.html"><img class="right" src="icons/pfeil-rechts.svg" width="22" height="12" alt=""><span>{FAQ_ALLE}</span></a>
+  </div>
+</section>'''

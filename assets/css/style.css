@@ -85,18 +85,16 @@ kjg-bild { display: block; }
 .site-header.open .menu-toggle .bar1 { top: 5.5px; width: 30px; transform: rotate(45deg); }
 .site-header.open .menu-toggle .bar2 { top: 5.5px; width: 30px; transform: rotate(-45deg); }
 .mobile-nav { display: none; position: relative; background: var(--teal); padding: 8px 16px 24px; box-shadow: 0 12px 24px rgba(0,0,0,.25); }
-/* Menüeinträge im Stil der FAQ: Trennlinien, die zu den Rändern auslaufen, fette Schrift,
-   aufklappbare Gruppen mit dem FAQ-Pfeil (dreht sich beim Öffnen) */
+/* Menüeinträge: große fette Schrift ohne Trennlinien, aufklappbare Gruppen mit dem FAQ-Pfeil (dreht sich beim Öffnen);
+   beim Überfahren, Drücken und Antippen färbt sich der Eintrag kurz Koralle */
 .mobile-nav > a, .mobile-nav > details { position: relative; }
-.mobile-nav > a::before, .mobile-nav > details::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
-  background: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,.9) 50%, rgba(255,255,255,.35)); }
-.mobile-nav > a, .mobile-nav summary { display: block; padding: 15px 0 13px; font-size: 24px; font-weight: 700; }
+.mobile-nav > a, .mobile-nav summary { display: block; padding: 14px 0; font-size: 30px; line-height: 1.2; font-weight: 700; transition: color .35s ease; }
 .mobile-nav summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
 .mobile-nav summary::-webkit-details-marker { display: none; }
 .mobile-nav .mn-chev { flex: none; width: 22px; height: 13px; margin-right: 8px; transition: transform .2s; }
 .mobile-nav details[open] .mn-chev { transform: rotate(180deg); }
 .mobile-nav .mn-sub { padding: 0 0 8px 16px; }
-.mobile-nav .mn-sub a { display: block; padding: 10px 0; font-size: 20px; font-weight: 400; border-top: 1px solid rgba(255,255,255,.18); }
+.mobile-nav .mn-sub a { display: block; padding: 10px 0; font-size: 22px; font-weight: 400; transition: color .35s ease; }
 .mobile-nav .mn-sub a.mn-alle { font-weight: 700; }
 .mobile-nav details[open] .mn-sub { animation: mn-auf .25s ease; }
 @keyframes mn-auf { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
@@ -691,3 +689,6 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 /* Burger-Menü: Klick genau auf den Text öffnet die Übersichtsseite, Klick daneben (Zeile, Pfeil) klappt die Gruppe auf */
 .mobile-nav summary a.mn-titel { display: inline-block; padding: 0; font: inherit; color: inherit; }
 .mobile-nav summary a.mn-titel:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+@media (hover: hover) { .mobile-nav a:hover, .mobile-nav summary:hover, .mobile-nav summary:hover .mn-titel { color: var(--accent); transition-duration: .12s; } }
+.mobile-nav a:active, .mobile-nav summary:active, .mobile-nav .leuchtet, .mobile-nav .leuchtet .mn-titel { color: var(--accent); transition-duration: .08s; }

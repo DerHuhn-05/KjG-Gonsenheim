@@ -24,6 +24,13 @@ KJG.beiBereit(() => {
     knopf.setAttribute("aria-label", offen ? KJG.T("Menü schließen", "Close menu") : KJG.T("Menü öffnen", "Open menu"));
     pruefen();
   };
+  const gruppen = [...document.querySelectorAll(".mobile-nav details")];   // Akkordeon: es ist immer nur eine Gruppe offen
+  gruppen.forEach((g) => g.addEventListener("toggle", () => { if (g.open) gruppen.forEach((x) => { if (x !== g) x.open = false; }); }));
+  // kurzes Aufleuchten in Koralle beim Antippen/Klicken – zeigt, dass der Eintrag klickbar ist
+  document.querySelectorAll(".mobile-nav a, .mobile-nav summary").forEach((el) => el.addEventListener("click", () => {
+    el.classList.add("leuchtet");
+    setTimeout(() => el.classList.remove("leuchtet"), 350);
+  }));
   knopf.addEventListener("click", () => menue(!header.classList.contains("open")));
   abdunkeln.addEventListener("click", () => menue(false));
   document.addEventListener("keydown", (e) => {

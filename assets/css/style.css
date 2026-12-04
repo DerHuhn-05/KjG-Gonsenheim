@@ -682,3 +682,7 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .zl-text .zl-ext a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) { .zl-text .zl-ext a:hover span:first-child { text-decoration-thickness: 2px; } }
 @media (max-width: 960px) { .zl-text .zl-ext { font-size: 16px; } .zl-eintrag:nth-child(odd) .zl-text .zl-ext a { flex-direction: row; } }
+
+/* Burger-Menü: Klick genau auf den Text öffnet die Übersichtsseite, Klick daneben (Zeile, Pfeil) klappt die Gruppe auf */
+.mobile-nav summary a.mn-titel { display: inline-block; padding: 0; font: inherit; color: inherit; }
+.mobile-nav summary a.mn-titel:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

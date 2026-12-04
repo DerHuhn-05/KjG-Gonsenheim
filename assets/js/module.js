@@ -76,7 +76,7 @@
   const link = (p) => `<a href="${p[0]}">${T(p[1], p[2])}</a>`;
   const gruppe = (g) => `
     <details class="mn-group">
-      <summary>${T(...g.titel)}${ICON.menuChevron}</summary>
+      <summary><a class="mn-titel" href="${g.alle[0]}">${T(...g.titel)}</a>${ICON.menuChevron}</summary>
       <div class="mn-sub">
         <a class="mn-alle" href="${g.alle[0]}">${T(g.alle[1], g.alle[2])}</a>
         ${g.punkte.map(link).join("\n        ")}

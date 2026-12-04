@@ -582,8 +582,8 @@ AUSLEIHEN_ABLAUF = (t("So funktioniert das Ausleihen", "How borrowing works"), [
   ("Drittens: Ihr holt das Material ab und gebt es nach der Nutzung sauber und vollständig wieder zurück.",
    "Third: you pick up the equipment and return it clean and complete after use.")])
 KONTAKT_VERLEIH = ("Anfrage zum Ausleihen?", "Want to borrow something?",
-                   "Schreibt uns eine E-Mail mit Wunschtermin und Anzahl – wir melden uns bei euch. Preis und Kaution besprechen wir persönlich.",
-                   "Send us an email with your preferred date and quantity and we will get back to you. We will discuss price and deposit in person.")
+                   "Wählt im Kontaktformular Zelte oder Bubble Balls und nennt uns Wunschtermin und Anzahl – wir melden uns bei euch. Preis und Kaution besprechen wir persönlich.",
+                   "Choose tents or bubble balls in the contact form and tell us your preferred date and quantity – we will get back to you. We will discuss price and deposit in person.")
 reg(KONTAKT_VERLEIH[0], KONTAKT_VERLEIH[1]); reg(KONTAKT_VERLEIH[2], KONTAKT_VERLEIH[3])
 
 DETAIL["bubble-ball"] = dict(

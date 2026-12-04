@@ -93,7 +93,7 @@ def feature(pg, n, title, paras, reverse=False, id_=None, cls="", anchors=()):
 
 # ===================== Detailseiten (MoWo, 72h, Aktion, Gruppenstunde, Trainee) =====================
 KONTAKT = "<kjg-kontakt></kjg-kontakt>"
-KONTAKT_VERLEIH_TAG = f"<kjg-kontakt formular=\"kontakt.html?thema=zelte\">\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
+KONTAKT_VERLEIH_TAG = f"<kjg-kontakt formular=\"kontakt.html\" nur-formular>\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
 def story(pg, anker, titel, absaetze_, bildnr, bild_links=False):
     """Abschnitt als Scrollytelling: das Bild bleibt beim Scrollen stehen, die Absätze sind einzelne Schritte –
     der aktive ist voll sichtbar, die übrigen blass (Steuerung: assets/js/ablauf.js)"""

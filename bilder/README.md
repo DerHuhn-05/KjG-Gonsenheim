@@ -1,195 +1,215 @@
 # Bilder-Ordner
 
-Hier alle Bilder und das Header-Video der Startseite ablegen. Jede Bildfläche lädt automatisch die Datei mit dem passenden Namen.
+Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/bauen.sh`) und ist deshalb immer aktuell. **Nicht von Hand ändern.**
 
 ## So geht's
 
-1. Bild genau so benennen wie in der Tabelle unten, z. B. `startseite-2.jpg`.
-2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (Kleinschreibung).
-3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*).
-4. Solange ein Bild fehlt, zeigt die Seite die graue Fläche aus dem Entwurf.
+1. Bild genau so benennen wie in der Spalte „Datei“, z. B. `bubble-ball-2.jpg`.
+2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` – **alles klein geschrieben** (`.JPG` wird auf GitHub Pages nicht gefunden).
+3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
+4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Tipp:** Bilder auf ca. 1600–2000 px Breite verkleinern (< 500 KB). Das Video als MP4 (H.264) ohne Ton, möglichst unter 10 MB (Cloudflare Pages erlaubt max. 25 MB pro Datei).
+**Stand beim Bauen: 4 von 78 Bildern vorhanden** (dazu das Video der Startseite: ✅).
+
+## Allgemeine Regeln
+
+- **Zuschnitt:** Bilder werden auf die Fläche zugeschnitten (nicht gestaucht). Wichtiges immer in die Mitte, nichts Wichtiges am Rand.
+- **Größe:** lieber etwas größer als die Zielgröße liefern (siehe Typen), aber unter **500 KB** pro Bild (JPG, Qualität ca. 80 %).
+- **Fotos von Kindern und Jugendlichen:** nur mit schriftlicher Einwilligung (bei Kindern der Eltern). Keine Namen oder Schilder mit Namen im Bild.
+- **Kopfbild zählt doppelt:** Das Kopfbild einer Seite (`…-1.jpg`) erscheint auch in den Kacheln, Karten und Vorschauen, die auf diese Seite verlinken. Es muss also im Quadrat, im Breitbild *und* als kleines Querformat funktionieren: Motiv mittig, ruhiger Hintergrund.
+- **Video:** `startseite-video.mp4`, MP4 (H.264), ohne Ton, 1920 × 1080, 10–20 Sekunden als Schleife, unter 10 MB (Cloudflare Pages erlaubt max. 25 MB pro Datei). Auf dem Handy wird die Mitte gezeigt.
+
+## Bildtypen
+
+| Typ | Seitenverhältnis (Anzeige) | Empfohlene Größe | Hinweis |
+|---|---|---|---|
+| **Breitbild** | Desktop 16:9 (1440 × 785), Handy hochkant 4:5 (390 × 480) | 2400 × 1350 px | Kopfbild über die ganze Breite. Auf dem Handy wird der **mittlere Streifen** gezeigt: Motiv in die Mitte. |
+| **Quadrat** | Desktop 1:1 (705 × 705), Handy ca. 5:4 (390 × 320) | 1600 × 1600 px | Kopfbild neben dem Titel. Auf dem Handy wird oben und unten etwas abgeschnitten: Motiv in die Mitte. |
+| **Hochformat** | Desktop 4:5 hoch (483 × 604), Handy 16:10 quer (358 × 224) | 1400 × 1750 px | Bild neben einem Abschnitt der Geschichte. Es wechselt auf dem Handy ins Querformat: Motiv in die Mitte, nichts Wichtiges am oberen oder unteren Rand. |
+| **Seitenbild** | 3:4 hoch (Desktop 400 × 533, Handy 358 × 420) | 1200 × 1600 px | Bild neben einem Text-Modul. |
+| **Zeitleiste** | 4:3 quer (400 × 300) | 1200 × 900 px | Foto an einer Station der Zela-Zeitleiste. |
+| **Rund** | 1:1, wird rund ausgeschnitten (295 × 295) | 800 × 800 px | Gesicht oder Motiv genau in die Mitte, die Ecken fallen weg. |
+| **Porträt** | 4:5 hoch, klein (60–195 px breit) | 600 × 750 px | Person im Kreis ums Lagerfeuer. Nur Kopf und Schultern, Gesicht mittig. Die mittlere (größte) Person darf 800 × 1000 px haben. |
+
+Kacheln, Karten und kleine Vorschauen zeigen das **Kopfbild der Seite, auf die sie verlinken** (zugeschnitten auf ca. 7:5 bzw. 3:2, Motiv mittig). Dafür gibt es keine eigenen Dateien.
 
 ## Startseite (startseite.html)
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `startseite-video.mp4` | Video im Header (MP4, ohne Ton, möglichst < 10 MB) – Dateiname genau so, inkl. .mp4 |
+| Datei | Da? | Typ | Motiv |
+|---|---|---|---|
+| `startseite-video.mp4` | ✅ | Video | Header-Video, 16:9 (Desktop 1440 × 785, Handy 390 × 293) |
 
-Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatisch das **Header-Bild der Seite, auf die sie verlinken** – z. B. `zela-1.jpg`, `team-1.jpg`, `mowo-1.jpg` (siehe die Abschnitte der jeweiligen Seiten unten). Dafür gibt es keine eigenen Bilddateien.
+Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die Kopfbilder der Unterseiten.
 
 ## Zela 2027 (zela-2027.html)
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `zela-zeit-1.jpg` | Foto Zeitraum |
-| `zela-zeit-2.jpg` | Foto Zeltplatz |
-| `zela-zeit-3.jpg` | Foto Alter |
-| `zela-zeit-4.jpg` | Foto Geschwister |
-| `zela-zeit-5.jpg` | Foto Anmeldung |
-| `zela-1.jpg` | Header-Bild Zeltlager |
-| `zela-2.jpg` | Bild Programm |
-| `zela-3.jpg` | Foto Jonas |
-| `zela-4.jpg` | Bild Zusammen lohnt’s sich! |
-| `zela-6.jpg` | Foto Sophie |
-| `zela-7.jpg` | Bild Du bist schon 14 Jahre? |
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `zela-1.jpg` | ✅ | Quadrat | Kopfbild „Zeltlager“ | Startseite, Unsere Angebote, Über uns |
+| `zela-2.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Programm“ | – |
+| `zela-3.jpg` | ✅ | Rund | Foto der Person im Zitat (Jonas) | – |
+| `zela-4.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Zusammen lohnt’s sich!“ | – |
+| `zela-6.jpg` | ⬜ | Rund | Foto der Person im Zitat (Sophie) | – |
+| `zela-7.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Du bist schon 14 Jahre?“ | – |
+| `zela-zeit-1.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Zeitraum“ | – |
+| `zela-zeit-2.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Zeltplatz“ | – |
+| `zela-zeit-3.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Alter“ | – |
+| `zela-zeit-4.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Geschwister“ | – |
+| `zela-zeit-5.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Anmeldung“ | – |
 
-## Unterseiten
+## Unsere Angebote (events.html)
 
-### Unsere Angebote (events.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `events-1.jpg` | ⬜ | Breitbild | Kopfbild „Unsere Angebote“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `events-1.jpg` | Header-Bild Unsere Angebote |
+## Gruppenstunde (gruppenstunde.html)
 
-### Soziale Aktionen (soziale-aktionen.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `gruppenstunde-1.jpg` | ⬜ | Quadrat | Kopfbild „Gruppenstunde“ | Startseite, Unsere Angebote |
+| `gruppenstunde-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Was wird gemacht“ | – |
+| `gruppenstunde-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `soziale-aktionen-1.jpg` | Header-Bild Soziale Aktionen |
+## MoWo – Monsterwochenende (mowo.html)
 
-### MoWo (mowo.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `mowo-1.jpg` | ⬜ | Quadrat | Kopfbild „MoWo – Monsterwochenende“ | Startseite, Unsere Angebote |
+| `mowo-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
+| `mowo-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `mowo-2.jpg` | Bild Worum geht’s? |
-| `mowo-3.jpg` | Bild Gut zu wissen |
-| `mowo-1.jpg` | Header-Bild MoWo – Monsterwochenende |
+## Trainee-Wochenende (trainee-wochenende.html)
 
-### 72h-Aktion (72h-aktion.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `trainee-wochenende-1.jpg` | ⬜ | Quadrat | Kopfbild „Trainee-Wochenende“ | Startseite, Unsere Angebote |
+| `trainee-wochenende-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Das Wochenende“ | – |
+| `trainee-wochenende-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `72h-aktion-2.jpg` | Bild Eine Aktion für ganz Deutschland |
-| `72h-aktion-3.jpg` | Bild Drei Tage, ein Projekt |
-| `72h-aktion-4.jpg` | Bild Mit anpacken |
-| `72h-aktion-5.jpg` | Bild In vertrauten Gruppen |
-| `72h-aktion-6.jpg` | Bild Anmeldung und Ablauf |
-| `72h-aktion-7.jpg` | Bild Fragen? |
-| `72h-aktion-1.jpg` | Header-Bild 72h-Aktion |
+## Soziale Aktionen (soziale-aktionen.html)
 
-### Hilfe im Stadtteil (aktion.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `soziale-aktionen-1.jpg` | ⬜ | Breitbild | Kopfbild „Soziale Aktionen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `aktion-2.jpg` | Bild Helfen, wo es gebraucht wird |
-| `aktion-3.jpg` | Bild Gemeinsam ausgesucht |
-| `aktion-4.jpg` | Bild Etwas bewirken |
-| `aktion-5.jpg` | Bild Sicher begleitet |
-| `aktion-6.jpg` | Bild Termine |
-| `aktion-1.jpg` | Header-Bild Hilfe im Stadtteil |
+## 72h-Aktion (72h-aktion.html)
 
-### Klamottenspende (klamottenspende.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `72h-aktion-1.jpg` | ⬜ | Quadrat | Kopfbild „72h-Aktion“ | Soziale Aktionen, Startseite |
+| `72h-aktion-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Eine Aktion für ganz Deutschland“ | – |
+| `72h-aktion-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Drei Tage, ein Projekt“ | – |
+| `72h-aktion-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Mit anpacken“ | – |
+| `72h-aktion-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „In vertrauten Gruppen“ | – |
+| `72h-aktion-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anmeldung und Ablauf“ | – |
+| `72h-aktion-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Fragen?“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `klamottenspende-2.jpg` | Bild Sammeln und weitergeben |
-| `klamottenspende-3.jpg` | Bild Sortieren und packen |
-| `klamottenspende-4.jpg` | Bild Teilen lernen |
-| `klamottenspende-5.jpg` | Bild Was wir sammeln |
-| `klamottenspende-6.jpg` | Bild Mithelfen |
-| `klamottenspende-1.jpg` | Header-Bild Klamottenspende |
+## Hilfe im Stadtteil (aktion.html)
 
-### Hilfe für Tansania (tansania.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `aktion-1.jpg` | ⬜ | Quadrat | Kopfbild „Hilfe im Stadtteil“ | Soziale Aktionen, Startseite |
+| `aktion-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Helfen, wo es gebraucht wird“ | – |
+| `aktion-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gemeinsam ausgesucht“ | – |
+| `aktion-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Etwas bewirken“ | – |
+| `aktion-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sicher begleitet“ | – |
+| `aktion-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Termine“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `tansania-2.jpg` | Bild Unser Stand |
-| `tansania-3.jpg` | Bild Die Spenden |
-| `tansania-4.jpg` | Bild Danke! |
-| `tansania-5.jpg` | Bild Für die Heilig-Geist-Schwestern |
-| `tansania-6.jpg` | Bild Nachzulesen |
-| `tansania-1.jpg` | Header-Bild Hilfe für Tansania |
+## Klamottenspende (klamottenspende.html)
 
-### Material ausleihen (ausleihen.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `klamottenspende-1.jpg` | ⬜ | Quadrat | Kopfbild „Klamottenspende“ | Soziale Aktionen, Startseite |
+| `klamottenspende-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sammeln und weitergeben“ | – |
+| `klamottenspende-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sortieren und packen“ | – |
+| `klamottenspende-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Teilen lernen“ | – |
+| `klamottenspende-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Was wir sammeln“ | – |
+| `klamottenspende-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Mithelfen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `ausleihen-1.jpg` | Header-Bild Material ausleihen |
+## Hilfe für Tansania (tansania.html)
 
-### Bubble Ball (bubble-ball.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `tansania-1.jpg` | ⬜ | Quadrat | Kopfbild „Hilfe für Tansania“ | Soziale Aktionen |
+| `tansania-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Unser Stand“ | – |
+| `tansania-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Die Spenden“ | – |
+| `tansania-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Danke!“ | – |
+| `tansania-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Für die Heilig-Geist-Schwestern“ | – |
+| `tansania-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Nachzulesen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `bubble-ball-2.jpg` | Bild Spielspaß in der Kugel |
-| `bubble-ball-3.jpg` | Bild Für jede Gelegenheit |
-| `bubble-ball-4.jpg` | Bild Von der KjG für euch |
-| `bubble-ball-5.jpg` | Bild Anfragen |
-| `bubble-ball-6.jpg` | Bild Absprechen |
-| `bubble-ball-7.jpg` | Bild Spielen und zurückgeben |
-| `bubble-ball-1.jpg` | Header-Bild Bubble Ball |
+## Material ausleihen (ausleihen.html)
 
-### Zelte ausleihen (zeltverleih.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `ausleihen-1.jpg` | ⬜ | Breitbild | Kopfbild „Material ausleihen“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `zeltverleih-2.jpg` | Bild Zelte für jede Gruppe |
-| `zeltverleih-3.jpg` | Bild Zeltlager, Freizeit, Fest |
-| `zeltverleih-4.jpg` | Bild Erst bei uns, dann bei euch |
-| `zeltverleih-5.jpg` | Bild Anfragen |
-| `zeltverleih-6.jpg` | Bild Absprechen |
-| `zeltverleih-7.jpg` | Bild Zurückgeben |
-| `zeltverleih-1.jpg` | Header-Bild Zelte ausleihen |
+## Bubble Ball (bubble-ball.html)
 
-### Kontakt (kontakt.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `bubble-ball-1.jpg` | ⬜ | Quadrat | Kopfbild „Bubble Ball“ | Material ausleihen, Startseite |
+| `bubble-ball-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Spielspaß in der Kugel“ | – |
+| `bubble-ball-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Für jede Gelegenheit“ | – |
+| `bubble-ball-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Von der KjG für euch“ | – |
+| `bubble-ball-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anfragen“ | – |
+| `bubble-ball-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Absprechen“ | – |
+| `bubble-ball-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Spielen und zurückgeben“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `kontakt-1.jpg` | Header-Bild Kontakt |
+## Zelte ausleihen (zeltverleih.html)
 
-### Gruppenstunde (gruppenstunde.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `zeltverleih-1.jpg` | ⬜ | Quadrat | Kopfbild „Zelte ausleihen“ | Material ausleihen, Startseite |
+| `zeltverleih-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zelte für jede Gruppe“ | – |
+| `zeltverleih-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zeltlager, Freizeit, Fest“ | – |
+| `zeltverleih-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Erst bei uns, dann bei euch“ | – |
+| `zeltverleih-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anfragen“ | – |
+| `zeltverleih-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Absprechen“ | – |
+| `zeltverleih-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zurückgeben“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `gruppenstunde-2.jpg` | Bild Was wird gemacht |
-| `gruppenstunde-3.jpg` | Bild Gut zu wissen |
-| `gruppenstunde-1.jpg` | Header-Bild Gruppenstunde |
+## Über uns (ueber-uns.html)
 
-### Trainee-Wochenende (trainee-wochenende.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `ueber-uns-1.jpg` | ⬜ | Breitbild | Kopfbild „Über uns“ | – |
+| `ueber-uns-2.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Die KjG Gonsenheim“ | – |
+| `ueber-uns-4.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „KjG-Dachverband“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `trainee-wochenende-2.jpg` | Bild Das Wochenende |
-| `trainee-wochenende-3.jpg` | Bild Gut zu wissen |
-| `trainee-wochenende-1.jpg` | Header-Bild Trainee-Wochenende |
+## Unser Team (team.html)
 
-### Über uns (ueber-uns.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `team-1.jpg` | ⬜ | Breitbild | Kopfbild „Unser Team“ | Startseite, Über uns |
+| `team-2.jpg` | ⬜ | Porträt | Porträt von Lena | – |
+| `team-3.jpg` | ⬜ | Porträt | Porträt von Jonas | – |
+| `team-4.jpg` | ⬜ | Porträt | Porträt von Sophie | – |
+| `team-5.jpg` | ⬜ | Porträt | Porträt von Max | – |
+| `team-6.jpg` | ⬜ | Porträt | Porträt von Hanna | – |
+| `team-7.jpg` | ⬜ | Porträt | Porträt von Felix | – |
+| `team-8.jpg` | ⬜ | Porträt | Porträt von Anna | – |
+| `team-9.jpg` | ⬜ | Porträt | Porträt von Thomas | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `ueber-uns-1.jpg` | Header-Bild Über uns |
-| `ueber-uns-2.jpg` | Bild Die KjG Gonsenheim |
-| `ueber-uns-4.jpg` | Bild KjG-Dachverband |
+## FAQ (faq.html)
 
-### Unser Team (team.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `faq-1.jpg` | ⬜ | Quadrat | Kopfbild „FAQ“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `team-1.jpg` | Header-Bild Unser Team |
-| `team-2.jpg` | Foto Lena |
-| `team-3.jpg` | Foto Jonas |
-| `team-4.jpg` | Foto Sophie |
-| `team-5.jpg` | Foto Max |
-| `team-6.jpg` | Foto Hanna |
-| `team-7.jpg` | Foto Felix |
-| `team-8.jpg` | Foto Anna |
-| `team-9.jpg` | Foto Thomas |
+## Kontakt (kontakt.html)
 
-### FAQ (faq.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `kontakt-1.jpg` | ⬜ | Breitbild | Kopfbild „Kontakt“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `faq-1.jpg` | Header-Bild FAQ |
+## Impressum (impressum.html)
 
-### Impressum (impressum.html)
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `impressum-1.jpg` | ⬜ | Breitbild | Kopfbild „Impressum“ | – |
 
-| Datei | Wo auf der Seite |
-|---|---|
-| `impressum-1.jpg` | Header-Bild Impressum |
+## Datenschutz (datenschutz.html)
 
-### Datenschutz (datenschutz.html)
-
-| Datei | Wo auf der Seite |
-|---|---|
-| `datenschutz-1.jpg` | Header-Bild Datenschutz |
+| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
+|---|---|---|---|---|
+| `datenschutz-1.jpg` | ⬜ | Breitbild | Kopfbild „Datenschutz“ | – |

@@ -135,11 +135,4 @@ html = f'''<!DOCTYPE html>
 '''
 open(os.path.join(root, "zela-2027.html"), "w").write(html)
 
-# Bilder-Liste ergänzen
-p = os.path.join(root, "bilder", "README.md")
-s = open(p).read()
-vor, _, rest = s.partition("\n## Zela 2027")
-danach = ("\n## " + rest.split("\n## ", 1)[1]) if "\n## " in rest else ""   # folgende Abschnitte behalten
-s = vor.rstrip("\n") + "\n\n## Zela 2027 (zela-2027.html)\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG) + "\n" + danach
-open(p, "w").write(s)
 print("ok", len(REG))

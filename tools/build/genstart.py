@@ -128,17 +128,4 @@ html = f'''<!DOCTYPE html>
 '''
 open(os.path.join(root, "startseite.html"), "w").write(html)
 
-lines = ["# Bilder-Ordner", "",
- "Hier alle Bilder und das Header-Video der Startseite ablegen. Jede Bildfläche lädt automatisch die Datei mit dem passenden Namen.", "",
- "## So geht's", "",
- "1. Bild genau so benennen wie in der Tabelle unten, z. B. `startseite-2.jpg`.",
- "2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (Kleinschreibung).",
- "3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*).",
- "4. Solange ein Bild fehlt, zeigt die Seite die graue Fläche aus dem Entwurf.", "",
- "**Tipp:** Bilder auf ca. 1600–2000 px Breite verkleinern (< 500 KB). Das Video als MP4 (H.264) ohne Ton, möglichst unter 10 MB (Cloudflare Pages erlaubt max. 25 MB pro Datei).", "",
- "## Startseite (startseite.html)", "", "| Datei | Wo auf der Seite |", "|---|---|"]
-lines += [f"| `{n}` | {w} |" for n, w in REG]
-lines += ["", "Die Kacheln und Karten (Zela, Team, Angebote, Soziale Aktionen) zeigen automatisch das **Header-Bild der Seite, auf die sie verlinken** – z. B. `zela-1.jpg`, `team-1.jpg`, `mowo-1.jpg` (siehe die Abschnitte der jeweiligen Seiten unten). Dafür gibt es keine eigenen Bilddateien."]
-os.makedirs(os.path.join(root, "bilder"), exist_ok=True)
-open(os.path.join(root, "bilder", "README.md"), "w").write("\n".join(lines) + "\n")
 print("ok", len(REG))

@@ -489,15 +489,4 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
             body = body.replace(alt, neu)
     page(f, t, "", body)
 
-# ===================== bilder/README.md ergänzen =====================
-titles = {"events": "Unsere Angebote (events.html)", "soziale-aktionen": "Soziale Aktionen (soziale-aktionen.html)",
-          "mowo": "MoWo (mowo.html)", "72h-aktion": "72h-Aktion (72h-aktion.html)", "aktion": "Hilfe im Stadtteil (aktion.html)", "klamottenspende": "Klamottenspende (klamottenspende.html)", "ausleihen": "Material ausleihen (ausleihen.html)", "kontakt": "Kontakt (kontakt.html)", "bubble-ball": "Bubble Ball (bubble-ball.html)", "zeltverleih": "Zelte ausleihen (zeltverleih.html)", "tansania": "Hilfe für Tansania (tansania.html)",
-          "gruppenstunde": "Gruppenstunde (gruppenstunde.html)", "trainee-wochenende": "Trainee-Wochenende (trainee-wochenende.html)",
-          "faq": "FAQ (faq.html)", "impressum": "Impressum (impressum.html)", "datenschutz": "Datenschutz (datenschutz.html)", "ueber-uns": "Über uns (ueber-uns.html)", "team": "Unser Team (team.html)"}
-p = os.path.join(root, "bilder", "README.md")
-s = open(p).read().split("\n## Unterseiten")[0].rstrip("\n")
-s += "\n\n## Unterseiten\n"
-for pg in ["events", "soziale-aktionen", "mowo", "72h-aktion", "aktion", "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "kontakt", "gruppenstunde", "trainee-wochenende", "ueber-uns", "team", "faq", "impressum", "datenschutz"]:
-    s += f"\n### {titles[pg]}\n\n| Datei | Wo auf der Seite |\n|---|---|\n" + "\n".join(f"| `{n}` | {w} |" for n, w in REG[pg]) + "\n"
-open(p, "w").write(s)
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

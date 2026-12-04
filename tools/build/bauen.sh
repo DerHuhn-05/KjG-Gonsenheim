@@ -11,6 +11,7 @@ python3 "$B/genzela.py" .
 python3 "$B/gensub.py" .
 python3 "$B/genen.py" .                     # englische Texte der Inhalte sammeln
 python3 -I tools/i18n/i18n_build.py .       # englische Seiten erzeugen (bricht ab, wenn eine Übersetzung fehlt)
+python3 "$B/genbilder.py" .                  # bilder/README.md: welche Bilder es geben muss
 python3 "$B/genseo.py" .                     # sitemap.xml und robots.txt für Suchmaschinen
 python3 "$B/cachebust.py" .                 # Versionsnummern an CSS/JS-Links, damit Browser Änderungen sofort laden
 rm -rf tools/i18n/__pycache__ "$B/__pycache__"

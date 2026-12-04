@@ -102,9 +102,9 @@
     <a href="startseite.html">${T("Startseite", "Home")}</a>
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
     ${gruppe(GRUPPEN[1])}
-    <a href="team.html">Team</a>
     ${gruppe(GRUPPEN[2])}
     <a href="faq.html">FAQ</a>
+    <a href="team.html">Team</a>
     <a href="ueber-uns.html">${T("Über uns", "About us")}</a>
   </nav>
 </header>`);

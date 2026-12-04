@@ -211,7 +211,10 @@ html.menu-offen { overflow: hidden; }
 .site-footer ul { margin-top: 22.75px; }
 .site-footer .col-faq ul { margin-top: 17.75px; }
 .site-footer li { margin-bottom: 10px; font: 700 16px/19px var(--o); letter-spacing: .8px; white-space: nowrap; }
-.site-footer a:hover { text-decoration: underline; }
+.site-footer a { text-decoration: none; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (hover: hover) { .site-footer a:hover { text-decoration-line: underline; } }   /* nur mit Maus: auf dem Handy bleibt der Unterstrich nach dem Tippen nicht hängen */
+.site-footer a:active { text-decoration-line: underline; }   /* rosa, solange gedrückt */
+.site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* =====================================================================
    Seite „Zela 2027“ (zela-2027.html) – gleiches Raster wie die Startseite

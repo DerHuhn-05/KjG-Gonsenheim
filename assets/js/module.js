@@ -117,9 +117,9 @@
     return vorlage(`<footer class="site-footer">
   <div class="grid">
     <div class="brand"><a href="startseite.html"><img class="footer-logo" src="${BASIS}assets/img/logo-icon.svg" width="192" height="190" alt="${T("KjG Logo – zur Startseite", "KjG logo – to the home page")}"></a></div>
-    <div class="col">
+    <div class="col col-adresse">
       <h3>${extern(MAPS, T("Adresse", "Address"))}</h3>
-      <ul><li>${extern(MAPS, "Pfarrer-Grimm-Strasse 1")}</li><li>${extern(MAPS, "55124 Mainz")}</li></ul>
+      <ul><li><a class="adr" href="${MAPS}" target="_blank" rel="noopener">Pfarrer-Grimm-Strasse 1<br>55124 Mainz</a></li></ul>
     </div>
     <div class="col">
       <h3>${T("Kontakt", "Contact")}</h3>

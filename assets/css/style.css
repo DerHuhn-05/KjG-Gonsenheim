@@ -213,6 +213,8 @@ html.menu-offen { overflow: hidden; }
 .site-footer li { margin-bottom: 10px; font: 700 16px/19px var(--o); letter-spacing: .8px; white-space: nowrap; }
 .site-footer a { text-decoration: none; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (hover: hover) { .site-footer a:hover { text-decoration-line: underline; } }   /* nur mit Maus: auf dem Handy bleibt der Unterstrich nach dem Tippen nicht hängen */
+.site-footer li a.adr { display: inline-block; }   /* Straße und Ort sind ein Link und werden zusammen unterstrichen */
+@media (hover: hover) { .site-footer .col-adresse:has(h3 a:hover) a.adr { text-decoration-line: underline; } }   /* „Adresse“ überfahren: der Text darunter wird unterstrichen */
 .site-footer a:active { text-decoration-line: underline; }   /* rosa, solange gedrückt */
 .site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

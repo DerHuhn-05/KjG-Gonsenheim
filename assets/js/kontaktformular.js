@@ -6,10 +6,9 @@ KJG.beiBereit(() => {
   const form = document.getElementById("kontaktformular");
   if (!form) return;
 
-  const THEMEN = { allgemein: "Allgemeine Frage", zela: "Zela 2027", angebote: "Angebote", ausleihen: "Material ausleihen", soziales: "Soziale Aktionen" };
+  const THEMEN = { allgemein: "Allgemeines", zelte: "Zelte", bubbleball: "Bubble Balls", soziales: "Soziale Aktionen" };
   const ZUSATZ_LABEL = {   // Beschriftung im Mail-Text (immer Deutsch, das lesen wir)
-    zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen", angebot: "Angebot", angebot_alter: "Alter des Kindes",
-    leih_was: "Material", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
+    leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_gruppe: "Verein / Gruppe", soz_thema: "Aktion",
   };
   const status = document.getElementById("f-status");
   const thema = form.elements.thema;
@@ -18,32 +17,30 @@ KJG.beiBereit(() => {
 
   const nachricht = form.elements.nachricht;
   const labelStd = form.querySelector(".f-l-std"), labelLeihen = form.querySelector(".f-l-leihen");
-  const wasWert = () => { const x = form.querySelector('[name="leih_was"]:checked'); return x ? x.value : ""; };
   const von = form.elements.leih_von, bis = form.elements.leih_bis;
 
   // Zeltart (Schlaf-/Hauszelte) nur bei „Zelte“ – dann Pflicht
   const zeigeMaterial = () => form.querySelectorAll("[data-was]").forEach((feld) => {
-    const an = thema.value === "ausleihen" && feld.dataset.was === wasWert();
+    const an = feld.dataset.was === thema.value;
     feld.hidden = !an;
     feld.querySelectorAll("input").forEach((x) => { x.disabled = !an; x.required = an; });
   });
   // Nachricht ist beim Ausleihen freiwillig (die Angaben oben reichen), sonst Pflicht
   const zeigeNachricht = () => {
-    const leihen = thema.value === "ausleihen";
+    const leihen = thema.value === "zelte" || thema.value === "bubbleball";
     nachricht.required = !leihen;
     if (labelStd) labelStd.hidden = leihen;
     if (labelLeihen) labelLeihen.hidden = !leihen;
   };
   const zeigeGruppe = () => {
     gruppen.forEach((g) => {
-      const an = g.dataset.thema === thema.value;
+      const an = g.dataset.thema.split(" ").includes(thema.value);
       g.hidden = !an;
       g.querySelectorAll("input, select, textarea").forEach((f) => { f.disabled = !an; });   // ausgeblendete Felder werden nicht mitgeschickt
     });
     zeigeMaterial(); zeigeNachricht();
   };
   thema.addEventListener("change", zeigeGruppe);
-  form.addEventListener("change", (e) => { if (e.target.name === "leih_was") zeigeMaterial(); });
 
   // Zeitraum: frühestens heute, Ende nicht vor dem Start
   const heute = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -52,7 +49,7 @@ KJG.beiBereit(() => {
     von.addEventListener("change", () => { bis.min = von.value || heute; if (bis.value && bis.value < bis.min) bis.value = ""; });
   }
 
-  // Vorauswahl über die Adresse, z. B. kontakt.html?thema=ausleihen
+  // Vorauswahl über die Adresse, z. B. kontakt.html?thema=zelte
   const vorgabe = new URLSearchParams(location.search).get("thema");
   if (vorgabe && thema.options && [...thema.options].some((o) => o.value === vorgabe)) thema.value = vorgabe;
   zeigeGruppe();

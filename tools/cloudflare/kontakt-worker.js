@@ -15,35 +15,28 @@
 
 // Themen und die Zusatzfelder, die dazu abgefragt werden (Namen wie im Formular)
 const THEMEN = {
-  allgemein: "Allgemeine Frage",
-  zela: "Zela 2027",
-  angebote: "Angebote (Gruppenstunde, MoWo, Trainee-Wochenende)",
-  ausleihen: "Material ausleihen",
+  allgemein: "Allgemeines",
+  zelte: "Zelte",
+  bubbleball: "Bubble Balls",
   soziales: "Soziale Aktionen",
 };
 const ZUSATZ = {
   allgemein: [],
-  zela: ["zela_alter", "zela_anliegen"],
-  angebote: ["angebot", "angebot_alter"],
-  ausleihen: ["leih_was", "leih_zelt", "leih_anzahl", "leih_von", "leih_bis", "leih_gruppe"],
+  zelte: ["leih_zelt", "leih_anzahl", "leih_von", "leih_bis", "leih_gruppe"],
+  bubbleball: ["leih_anzahl", "leih_von", "leih_bis", "leih_gruppe"],
   soziales: ["soz_thema"],
 };
 const LABEL = {
-  zela_alter: "Alter des Kindes", zela_anliegen: "Anliegen",
-  angebot: "Angebot", angebot_alter: "Alter des Kindes",
-  leih_was: "Material", leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_gruppe: "Verein / Gruppe",
+  leih_zelt: "Zeltart", leih_anzahl: "Anzahl", leih_von: "Gewünscht ab", leih_bis: "Gewünscht bis", leih_gruppe: "Verein / Gruppe",
   soz_thema: "Aktion",
 };
 // Auswahlfelder: erlaubte Werte → Klartext in der Mail
 const AUSWAHL = {
-  zela_anliegen: { anmeldung: "Frage zur Anmeldung", kosten: "Kosten und Zuschüsse", ablauf: "Ablauf und Packliste", sonstiges: "Sonstiges" },
-  angebot: { gruppenstunde: "Gruppenstunde", mowo: "MoWo (Monsterwochenende)", trainee: "Trainee-Wochenende" },
-  leih_was: { bubbleball: "Bubble Ball", zelte: "Zelte" },
   leih_zelt: { schlafzelte: "Schlafzelte", hauszelte: "Hauszelte" },
   soz_thema: { "72h": "72-Stunden-Aktion", tansania: "Hilfe für Tansania / Spenden", stadtteil: "Hilfe im Stadtteil", klamotten: "Klamottenspende", sonstiges: "Sonstiges" },
 };
 const DATUM = ["leih_von", "leih_bis"];
-const ZAHL = { zela_alter: [3, 99], angebot_alter: [3, 99], leih_anzahl: [1, 99] };
+const ZAHL = { leih_anzahl: [1, 99] };
 const MAX_LAENGE = { name: 100, email: 200, telefon: 40, nachricht: 2000, leih_gruppe: 120 };
 
 const antwort = (daten, status, ursprung) => new Response(JSON.stringify(daten), {
@@ -63,7 +56,8 @@ function pruefen(roh) {
   const nachricht = sauber(roh.nachricht, MAX_LAENGE.nachricht);
   if (name.length < 2) return { fehler: "name" };
   if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(email)) return { fehler: "email" };
-  if (thema !== "ausleihen" && nachricht.length < 5) return { fehler: "nachricht" };   // beim Ausleihen ist die Nachricht freiwillig
+  const leihen = thema === "zelte" || thema === "bubbleball";
+  if (!leihen && nachricht.length < 5) return { fehler: "nachricht" };   // beim Ausleihen ist die Nachricht freiwillig
   if (roh.einwilligung !== true) return { fehler: "einwilligung" };
 
   const zusatz = {};
@@ -78,15 +72,12 @@ function pruefen(roh) {
       zusatz[feld] = String(n);
     } else zusatz[feld] = einzeilig(wert, MAX_LAENGE[feld] || 200);
   }
-  if (thema === "ausleihen") {   // Pflichtangaben beim Ausleihen: Material, Zeitraum und die Anzahl zum gewählten Material
-    for (const f of ["leih_was", "leih_anzahl", "leih_von", "leih_bis"]) if (!zusatz[f]) return { fehler: f };
+  if (leihen) {   // Pflichtangaben beim Ausleihen: Anzahl, Zeitraum und bei Zelten die Zeltart
+    for (const f of ["leih_anzahl", "leih_von", "leih_bis"].concat(thema === "zelte" ? ["leih_zelt"] : [])) if (!zusatz[f]) return { fehler: f };
     const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });   // JJJJ-MM-TT
     const von = String(roh.leih_von).trim(), bis = String(roh.leih_bis).trim();
     if (von < heute) return { fehler: "leih_von" };
     if (bis < von) return { fehler: "leih_bis" };
-    const wahl = String(roh.leih_was).trim();
-    if (wahl === "zelte" && !zusatz.leih_zelt) return { fehler: "leih_zelt" };   // bei Zelten: Schlaf- oder Hauszelte
-    if (wahl !== "zelte") delete zusatz.leih_zelt;   // Zeltart ohne Zelte wird verworfen
   }
   return { daten: { thema, name, email, telefon: einzeilig(roh.telefon, MAX_LAENGE.telefon), nachricht, zusatz, sprache: roh.sprache === "en" ? "Englisch" : "Deutsch" } };
 }

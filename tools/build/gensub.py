@@ -93,7 +93,7 @@ def feature(pg, n, title, paras, reverse=False, id_=None, cls="", anchors=()):
 
 # ===================== Detailseiten (MoWo, 72h, Aktion, Gruppenstunde, Trainee) =====================
 KONTAKT = "<kjg-kontakt></kjg-kontakt>"
-KONTAKT_VERLEIH_TAG = f"<kjg-kontakt formular=\"kontakt.html?thema=ausleihen\">\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
+KONTAKT_VERLEIH_TAG = f"<kjg-kontakt formular=\"kontakt.html?thema=zelte\">\n<h2>{KONTAKT_VERLEIH[0]}</h2>\n<p>{KONTAKT_VERLEIH[2]}</p>\n</kjg-kontakt>"
 def story(pg, anker, titel, absaetze_, bildnr, bild_links=False):
     """Abschnitt als Scrollytelling: das Bild bleibt beim Scrollen stehen, die Absätze sind einzelne Schritte –
     der aktive ist voll sichtbar, die übrigen blass (Steuerung: assets/js/ablauf.js)"""
@@ -178,32 +178,29 @@ def _schalter(name, vorauswahl=None, was=None):
 def _gruppe(thema, titel, *felder, offen=False):
     return f'<fieldset class="f-gruppe" data-thema="{thema}"{"" if offen else " hidden"}><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
 
-def _leihfelder(vorauswahl=None):
-    """Material ausleihen: Material (Bubble Ball oder Zelte, nie beides), bei Zelten die Art, Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe. Die Anzahl-Felder blendet kontaktformular.js je nach Material ein."""
-    return [_schalter("leih_was", vorauswahl),
-            f'<p class="f-hinweis f-getrennt">{KF_TEXTE["leih_getrennt"]}</p>',
+def _leihfelder():
+    """Zelte und Bubble Balls: Hinweis „getrennte Anfragen“, bei Zelten die Zeltart (Schlaf-/Hauszelte), Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe"""
+    return [f'<p class="f-hinweis f-getrennt">{KF_TEXTE["leih_getrennt"]}</p>',
             _schalter("leih_zelt", was="zelte"),
             _feld("leih_anzahl", "number", True, min=1, max=99, inputmode="numeric"),
             '<div class="f-zeile">' + _feld("leih_von", "date", True) + _feld("leih_bis", "date", True) + '</div>',
             f'<p class="f-hinweis">{KF_TEXTE["datum_hinweis"]}</p>',
             _feld("leih_gruppe", maxlength=120)]
 
-def kontaktformular(fest=None, vorauswahl=None):
-    """fest="ausleihen": Formular nur für das Ausleihen (Thema fest, kein Themenfeld), vorauswahl = Material (bubbleball/zelte), änderbar"""
-    themen = "".join(f'<option value="{v}">{l}</option>' for v, l in KF_THEMEN)
-    leihen = fest == "ausleihen"
-    if leihen:
-        gruppen = _gruppe("ausleihen", KF_TEXTE["ausleihen_titel"], *_leihfelder(vorauswahl), offen=True)
-        kopf = '<input type="hidden" name="thema" value="ausleihen">'
-    else:
-        gruppen = "\n".join([
-            _gruppe("zela", KF_TEXTE["zela"], _feld("zela_alter", "number", min=3, max=99, inputmode="numeric"), _auswahl("zela_anliegen")),
-            _gruppe("angebote", KF_TEXTE["angebote"], _auswahl("angebot"), _feld("angebot_alter", "number", min=3, max=99, inputmode="numeric")),
-            _gruppe("ausleihen", KF_TEXTE["ausleihen"], *_leihfelder()),
-            _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
-        ])
-        kopf = (f'<p class="f-einleitung">{KF_EINLEITUNG}</p>\n  <div class="f-feld"><label for="f-thema">{KF_TEXTE["thema"]}{_pflicht(True)}</label>\n'
-                f'    <select id="f-thema" name="thema" required><option value="">{KF_TEXTE["bitte"]}</option>{themen}</select></div>')
+def kontaktformular(vorauswahl=None):
+    """vorauswahl="zelte"/"bubbleball": Formular für die Verleih-Seiten (nur diese zwei Themen, eines vorausgewählt, änderbar, ohne Einleitung);
+    ohne Vorauswahl: allgemeines Kontaktformular mit allen Themen"""
+    leihen = bool(vorauswahl)
+    themen = [(v, l) for v, l in KF_THEMEN if not leihen or v in ("zelte", "bubbleball")]
+    opts = "".join(f'<option value="{v}"{" selected" if v == vorauswahl else ""}>{l}</option>' for v, l in themen)
+    leer = "" if leihen else f'<option value="">{KF_TEXTE["bitte"]}</option>'
+    wahl = (f'<div class="f-feld"><label for="f-thema">{KF_TEXTE["thema_leihen" if leihen else "thema"]}{_pflicht(True)}</label>\n'
+            f'    <select id="f-thema" name="thema" required>{leer}{opts}</select></div>')
+    kopf = wahl if leihen else f'<p class="f-einleitung">{KF_EINLEITUNG}</p>\n  {wahl}'
+    gruppen = "\n".join([
+        _gruppe("zelte bubbleball", KF_TEXTE["ausleihen_titel"], *_leihfelder(), offen=leihen),
+        _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
+    ])
     turnstile = (f'\n  <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}"></div>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITEKEY else "")
     kontakt = f'''<div class="f-zeile">
     {_feld("name", pflicht=True, maxlength=100, autocomplete="name")}
@@ -216,9 +213,9 @@ def kontaktformular(fest=None, vorauswahl=None):
     ein = f'''<div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
     <label for="f-einwilligung">{KF_TEXTE["ein1"]} <a href="datenschutz.html">{KF_TEXTE["ein2"]}</a> {KF_TEXTE["ein3"]}{_pflicht(True)}</label></div>'''
     mail = f'''<p class="f-hinweis f-mail">{KF_TEXTE["mail1"]} <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>''' if leihen else ""
-    reihenfolge = [kopf, gruppen, kontakt, nachricht] if leihen else [kopf, kontakt, gruppen, nachricht]
-    return f'''<form class="formular{"" if leihen else " container"}" id="kontaktformular" novalidate data-endpoint="{FORMULAR_URL}" data-mail="kjg.mainzgonsenheim@gmail.com"{' data-fest="ausleihen"' if leihen else ""}>
-  {chr(10).join("  " + x if False else x for x in reihenfolge)}
+    reihenfolge = [kopf, gruppen, kontakt, nachricht] if leihen else [kopf, gruppen, kontakt, nachricht]
+    return f'''<form class="formular{"" if leihen else " container"}" id="kontaktformular" novalidate data-endpoint="{FORMULAR_URL}" data-mail="kjg.mainzgonsenheim@gmail.com">
+  {chr(10).join(reihenfolge)}
   {ein}
   <div class="f-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>{turnstile}
   <p class="f-status" id="f-status" role="status" aria-live="polite" tabindex="-1"></p>
@@ -230,7 +227,7 @@ def anfrage_abschnitt(vorauswahl):
     """Abschnitt „Jetzt anfragen“ am Ende einer Verleih-Seite: Formular mit vorausgewähltem Material"""
     return f'''<section class="anfrage" id="anfrage">
   <div class="container"><h2>{KF_TEXTE["anfrage_titel"]}</h2><p class="anfrage-text">{KF_TEXTE["anfrage_text"]}</p></div>
-{kontaktformular("ausleihen", vorauswahl)}
+{kontaktformular(vorauswahl)}
 </section>'''
 
 def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=False, links=None, anfrage=None):

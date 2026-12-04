@@ -18,7 +18,7 @@
   <script src="../assets/js/einflug.js?v=8745cd83" defer></script>
   <script src="../assets/js/kennzahlen.js?v=f38e1d03" defer></script>
   <script src="../assets/js/ablauf.js?v=feb61dbb" defer></script>
-  <script src="../assets/js/kontaktformular.js?v=b029cc98" defer></script>
+  <script src="../assets/js/kontaktformular.js?v=9206fc44" defer></script>
   <script data-goatcounter="https://matte.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "alternateName": "Katholische junge Gemeinde Mainz-Gonsenheim", "url": "https://derhuhn-05.github.io/KjG-Gonsenheim/", "email": "kjg.mainzgonsenheim@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Pfarrer-Grimm-Strasse 1", "postalCode": "55124", "addressLocality": "Mainz", "addressCountry": "DE"}, "parentOrganization": {"@type": "Organization", "name": "KjG Deutschland", "url": "https://www.kjg.de/"}, "sameAs": ["https://www.instagram.com/kjg_gonsenheim"]}]}</script>
 </head>
@@ -96,16 +96,19 @@
 
 <section class="anfrage" id="anfrage">
   <div class="container"><h2>Make a request</h2><p class="anfrage-text">Tell us what you need and when. We will get back to you with price, deposit and pick-up.</p></div>
-<form class="formular" id="kontaktformular" novalidate data-endpoint="" data-mail="kjg.mainzgonsenheim@gmail.com" data-fest="ausleihen">
-  <input type="hidden" name="thema" value="ausleihen">
-<fieldset class="f-gruppe" data-thema="ausleihen"><legend>Your request</legend>
-<div class="f-feld f-wahl" role="radiogroup" aria-labelledby="l-leih_was"><span class="f-etikett" id="l-leih_was">What would you like to borrow? <span class="f-pflicht" aria-hidden="true">*</span></span><div class="f-schalter n2"><label><input type="radio" name="leih_was" value="bubbleball" required checked><span>Bubble Ball</span></label><label><input type="radio" name="leih_was" value="zelte" required><span>Tents</span></label></div></div>
+<form class="formular" id="kontaktformular" novalidate data-endpoint="" data-mail="kjg.mainzgonsenheim@gmail.com">
+  <div class="f-feld"><label for="f-thema">What would you like to borrow? <span class="f-pflicht" aria-hidden="true">*</span></label>
+    <select id="f-thema" name="thema" required><option value="zelte">Tents</option><option value="bubbleball" selected>Bubble balls</option></select></div>
+<fieldset class="f-gruppe" data-thema="zelte bubbleball"><legend>Your request</legend>
 <p class="f-hinweis f-getrennt">Please request bubble balls and tents in separate requests.</p>
 <div class="f-feld f-wahl" data-was="zelte" role="radiogroup" aria-labelledby="l-leih_zelt"><span class="f-etikett" id="l-leih_zelt">Which tents? <span class="f-pflicht" aria-hidden="true">*</span></span><div class="f-schalter n2"><label><input type="radio" name="leih_zelt" value="schlafzelte" required><span>Sleeping tents</span></label><label><input type="radio" name="leih_zelt" value="hauszelte" required><span>House tents</span></label></div></div>
 <div class="f-feld"><label for="f-leih_anzahl">Number <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_anzahl" name="leih_anzahl" type="number" required min="1" max="99" inputmode="numeric"></div>
 <div class="f-zeile"><div class="f-feld"><label for="f-leih_von">From <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_von" name="leih_von" type="date" required></div><div class="f-feld"><label for="f-leih_bis">Until <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_bis" name="leih_bis" type="date" required></div></div>
 <p class="f-hinweis">The period is a request. We will confirm it by email.</p>
 <div class="f-feld"><label for="f-leih_gruppe">Club or group (optional)</label><input id="f-leih_gruppe" name="leih_gruppe" type="text" maxlength="120"></div>
+</fieldset>
+<fieldset class="f-gruppe" data-thema="soziales" hidden><legend>Social projects</legend>
+<div class="f-feld"><label for="f-soz_thema">Which project is it about?</label><select id="f-soz_thema" name="soz_thema"><option value="">Please choose</option><option value="72h">72-Hour Project</option><option value="tansania">Help for Tanzania / donations</option><option value="stadtteil">Help in the neighbourhood</option><option value="klamotten">Clothing donation</option><option value="sonstiges">Other</option></select></div>
 </fieldset>
 <div class="f-zeile">
     <div class="f-feld"><label for="f-name">Name <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>

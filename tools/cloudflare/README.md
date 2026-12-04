@@ -37,7 +37,7 @@ In `tools/build/inhalt.py` bei `FORMULAR_URL` die Worker-Adresse eintragen, dann
 Danach enthält die Datenschutzerklärung automatisch einen Absatz zum Kontaktformular (die gelben Platzhalter bitte prüfen).
 
 ## 5. Testen
-`kontakt.html` öffnen, Thema „Material ausleihen“ wählen, alles ausfüllen, senden. Die Mail kommt nach wenigen Sekunden (Spam-Ordner prüfen).
+`kontakt.html` öffnen, Thema „Zelte“ oder „Bubble Balls“ wählen, alles ausfüllen, senden. Die Mail kommt nach wenigen Sekunden (Spam-Ordner prüfen).
 Kommt eine Fehlermeldung, öffnet sich das E-Mail-Programm – dann sind `ALLOWED_ORIGIN`, `MAIL_TO` oder der Schlüssel noch falsch.
 Im Worker unter **Logs** steht der Grund.
 

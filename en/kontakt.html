@@ -17,7 +17,7 @@
   <script src="../assets/js/kopfzeile.js?v=64840ee2" defer></script>
   <script src="../assets/js/einflug.js?v=8745cd83" defer></script>
   <script src="../assets/js/kennzahlen.js?v=f38e1d03" defer></script>
-  <script src="../assets/js/kontaktformular.js?v=b029cc98" defer></script>
+  <script src="../assets/js/kontaktformular.js?v=9206fc44" defer></script>
   <script data-goatcounter="https://matte.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "alternateName": "Katholische junge Gemeinde Mainz-Gonsenheim", "url": "https://derhuhn-05.github.io/KjG-Gonsenheim/", "email": "kjg.mainzgonsenheim@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Pfarrer-Grimm-Strasse 1", "postalCode": "55124", "addressLocality": "Mainz", "addressCountry": "DE"}, "parentOrganization": {"@type": "Organization", "name": "KjG Deutschland", "url": "https://www.kjg.de/"}, "sameAs": ["https://www.instagram.com/kjg_gonsenheim"]}]}</script>
 </head>
@@ -32,22 +32,8 @@
 <form class="formular container" id="kontaktformular" novalidate data-endpoint="" data-mail="kjg.mainzgonsenheim@gmail.com">
   <p class="f-einleitung">Write to us: first choose what it is about. Then we only ask for what we really need to give you a quick answer.</p>
   <div class="f-feld"><label for="f-thema">What is it about? <span class="f-pflicht" aria-hidden="true">*</span></label>
-    <select id="f-thema" name="thema" required><option value="">Please choose</option><option value="allgemein">General question</option><option value="zela">Zela 2027</option><option value="angebote">Activities (group meetings, MoWo, trainee weekend)</option><option value="ausleihen">Borrow equipment</option><option value="soziales">Social projects</option></select></div>
-<div class="f-zeile">
-    <div class="f-feld"><label for="f-name">Name <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
-    <div class="f-feld"><label for="f-email">Email address <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
-  </div>
-  <div class="f-feld"><label for="f-telefon">Phone (for questions, optional)</label><input id="f-telefon" name="telefon" type="tel" maxlength="40" autocomplete="tel"></div>
-<fieldset class="f-gruppe" data-thema="zela" hidden><legend>Zela 2027</legend>
-<div class="f-feld"><label for="f-zela_alter">Child’s age</label><input id="f-zela_alter" name="zela_alter" type="number" min="3" max="99" inputmode="numeric"></div>
-<div class="f-feld"><label for="f-zela_anliegen">What is your question about Zela?</label><select id="f-zela_anliegen" name="zela_anliegen"><option value="">Please choose</option><option value="anmeldung">Question about registration</option><option value="kosten">Costs and subsidies</option><option value="ablauf">Schedule and packing list</option><option value="sonstiges">Other</option></select></div>
-</fieldset>
-<fieldset class="f-gruppe" data-thema="angebote" hidden><legend>Activity</legend>
-<div class="f-feld"><label for="f-angebot">Which activity?</label><select id="f-angebot" name="angebot"><option value="">Please choose</option><option value="gruppenstunde">Group meeting</option><option value="mowo">MoWo (monster weekend)</option><option value="trainee">Trainee weekend</option></select></div>
-<div class="f-feld"><label for="f-angebot_alter">Child’s age</label><input id="f-angebot_alter" name="angebot_alter" type="number" min="3" max="99" inputmode="numeric"></div>
-</fieldset>
-<fieldset class="f-gruppe" data-thema="ausleihen" hidden><legend>Borrow equipment</legend>
-<div class="f-feld f-wahl" role="radiogroup" aria-labelledby="l-leih_was"><span class="f-etikett" id="l-leih_was">What would you like to borrow? <span class="f-pflicht" aria-hidden="true">*</span></span><div class="f-schalter n2"><label><input type="radio" name="leih_was" value="bubbleball" required><span>Bubble Ball</span></label><label><input type="radio" name="leih_was" value="zelte" required><span>Tents</span></label></div></div>
+    <select id="f-thema" name="thema" required><option value="">Please choose</option><option value="allgemein">General</option><option value="zelte">Tents</option><option value="bubbleball">Bubble balls</option><option value="soziales">Social projects</option></select></div>
+<fieldset class="f-gruppe" data-thema="zelte bubbleball" hidden><legend>Your request</legend>
 <p class="f-hinweis f-getrennt">Please request bubble balls and tents in separate requests.</p>
 <div class="f-feld f-wahl" data-was="zelte" role="radiogroup" aria-labelledby="l-leih_zelt"><span class="f-etikett" id="l-leih_zelt">Which tents? <span class="f-pflicht" aria-hidden="true">*</span></span><div class="f-schalter n2"><label><input type="radio" name="leih_zelt" value="schlafzelte" required><span>Sleeping tents</span></label><label><input type="radio" name="leih_zelt" value="hauszelte" required><span>House tents</span></label></div></div>
 <div class="f-feld"><label for="f-leih_anzahl">Number <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-leih_anzahl" name="leih_anzahl" type="number" required min="1" max="99" inputmode="numeric"></div>
@@ -58,6 +44,11 @@
 <fieldset class="f-gruppe" data-thema="soziales" hidden><legend>Social projects</legend>
 <div class="f-feld"><label for="f-soz_thema">Which project is it about?</label><select id="f-soz_thema" name="soz_thema"><option value="">Please choose</option><option value="72h">72-Hour Project</option><option value="tansania">Help for Tanzania / donations</option><option value="stadtteil">Help in the neighbourhood</option><option value="klamotten">Clothing donation</option><option value="sonstiges">Other</option></select></div>
 </fieldset>
+<div class="f-zeile">
+    <div class="f-feld"><label for="f-name">Name <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+    <div class="f-feld"><label for="f-email">Email address <span class="f-pflicht" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+  </div>
+  <div class="f-feld"><label for="f-telefon">Phone (for questions, optional)</label><input id="f-telefon" name="telefon" type="tel" maxlength="40" autocomplete="tel"></div>
 <div class="f-feld"><label for="f-nachricht"><span class="f-l-std">Your message <span class="f-pflicht" aria-hidden="true">*</span></span><span class="f-l-leihen" hidden>Further requests or questions (optional)</span></label>
     <textarea id="f-nachricht" name="nachricht" rows="7" required minlength="5" maxlength="2000"></textarea>
     <p class="f-hinweis">Please do not write any health data or children’s names here. We will discuss that in person or by phone.</p></div>

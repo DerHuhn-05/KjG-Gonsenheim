@@ -709,9 +709,8 @@ def _opt(wert, de, en):
 KF_SEITE_TITEL = t("Kontakt", "Contact")
 KF_EINLEITUNG = t("Schreibt uns: Wählt zuerst, worum es geht. Dann fragen wir nur das, was wir für eine schnelle Antwort wirklich brauchen.",
                   "Write to us: first choose what it is about. Then we only ask for what we really need to give you a quick answer.")
-KF_THEMEN = [_opt("allgemein", "Allgemeine Frage", "General question"), _opt("zela", "Zela 2027", "Zela 2027"),
-             _opt("angebote", "Angebote (Gruppenstunde, MoWo, Trainee-Wochenende)", "Activities (group meetings, MoWo, trainee weekend)"),
-             _opt("ausleihen", "Material ausleihen", "Borrow equipment"), _opt("soziales", "Soziale Aktionen", "Social projects")]
+KF_THEMEN = [_opt("allgemein", "Allgemeines", "General"), _opt("zelte", "Zelte", "Tents"),
+             _opt("bubbleball", "Bubble Balls", "Bubble balls"), _opt("soziales", "Soziale Aktionen", "Social projects")]
 KF_TEXTE = {
     "thema": t("Worum geht es?", "What is it about?"), "bitte": t("Bitte wählen", "Please choose"),
     "name": t("Name", "Name"), "email": t("E-Mail-Adresse", "Email address"), "telefon": t("Telefon (für Rückfragen, freiwillig)", "Phone (for questions, optional)"),
@@ -722,9 +721,7 @@ KF_TEXTE = {
     "ein3": t("gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden.",
               "and agree that my details are processed to answer my request."),
     "senden": t("Nachricht senden", "Send message"),
-    "zela": t("Zela 2027", "Zela 2027"), "zela_alter": t("Alter des Kindes", "Child’s age"), "zela_anliegen": t("Worum geht es bei Zela?", "What is your question about Zela?"),
-    "angebote": t("Angebot", "Activity"), "angebot": t("Welches Angebot?", "Which activity?"), "angebot_alter": t("Alter des Kindes", "Child’s age"),
-    "ausleihen": t("Material ausleihen", "Borrow equipment"), "leih_was": t("Was möchtet ihr ausleihen?", "What would you like to borrow?"),
+    "thema_leihen": t("Was möchtet ihr ausleihen?", "What would you like to borrow?"),
     "leih_von": t("Gewünscht ab", "From"), "leih_bis": t("Gewünscht bis", "Until"),
     "leih_anzahl": t("Anzahl", "Number"), "leih_zelt": t("Welche Zelte?", "Which tents?"),
     "leih_getrennt": t("Bubble Balls und Zelte fragt ihr bitte in getrennten Anfragen an.", "Please request bubble balls and tents in separate requests."),
@@ -739,11 +736,6 @@ KF_TEXTE = {
     "soziales": t("Soziale Aktionen", "Social projects"), "soz_thema": t("Um welche Aktion geht es?", "Which project is it about?"),
 }
 KF_AUSWAHL = {
-    "zela_anliegen": [_opt("anmeldung", "Frage zur Anmeldung", "Question about registration"), _opt("kosten", "Kosten und Zuschüsse", "Costs and subsidies"),
-                      _opt("ablauf", "Ablauf und Packliste", "Schedule and packing list"), _opt("sonstiges", "Sonstiges", "Other")],
-    "angebot": [_opt("gruppenstunde", "Gruppenstunde", "Group meeting"), _opt("mowo", "MoWo (Monsterwochenende)", "MoWo (monster weekend)"),
-                _opt("trainee", "Trainee-Wochenende", "Trainee weekend")],
-    "leih_was": [_opt("bubbleball", "Bubble Ball", "Bubble Ball"), _opt("zelte", "Zelte", "Tents")],
     "leih_zelt": [_opt("schlafzelte", "Schlafzelte", "Sleeping tents"), _opt("hauszelte", "Hauszelte", "House tents")],
     "soz_thema": [_opt("72h", "72-Stunden-Aktion", "72-hour project"), _opt("tansania", "Hilfe für Tansania / Spenden", "Help for Tanzania / donations"),
                   _opt("stadtteil", "Hilfe im Stadtteil", "Help in the neighbourhood"), _opt("klamotten", "Klamottenspende", "Clothing donation"), _opt("sonstiges", "Sonstiges", "Other")],

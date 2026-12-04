@@ -45,10 +45,13 @@ const detailseite = async (seite, ort) => {
 const kontaktseite = async (seite, ort) => {
   const sichtbar = async () => seite.$$eval("[data-thema]", (g) => g.filter((x) => !x.hidden).map((x) => x.dataset.thema));
   if ((await sichtbar()).length) melden(ort, "Formular: ohne Thema dürfen keine Zusatzfelder sichtbar sein");
-  await seite.selectOption("#f-thema", "ausleihen");
-  if ((await sichtbar()).join() !== "ausleihen") melden(ort, "Formular: Thema „Material ausleihen“ zeigt nicht genau seine Zusatzfelder");
-  await seite.selectOption("#f-thema", "zela");
-  if ((await sichtbar()).join() !== "zela") melden(ort, "Formular: Thema „Zela“ zeigt nicht genau seine Zusatzfelder");
+  await seite.selectOption("#f-thema", "zelte");
+  if ((await sichtbar()).join() !== "zelte bubbleball") melden(ort, "Formular: Thema „Zelte“ zeigt nicht genau seine Zusatzfelder");
+  if (!(await seite.$eval('[data-was="zelte"]', (f) => !f.hidden))) melden(ort, "Formular: bei Zelten fehlt die Auswahl Schlaf-/Hauszelte");
+  await seite.selectOption("#f-thema", "bubbleball");
+  if (await seite.$eval('[data-was="zelte"]', (f) => !f.hidden)) melden(ort, "Formular: bei Bubble Balls darf die Zeltart nicht erscheinen");
+  await seite.selectOption("#f-thema", "soziales");
+  if ((await sichtbar()).join() !== "soziales") melden(ort, "Formular: Thema „Soziale Aktionen“ zeigt nicht genau seine Zusatzfelder");
   const offeneFelder = await seite.$$eval("[data-thema][hidden] input, [data-thema][hidden] select", (f) => f.filter((x) => !x.disabled).length);
   if (offeneFelder) melden(ort, "Formular: ausgeblendete Felder dürfen nicht mitgeschickt werden");
   await seite.click(".f-senden");   // leer abschicken → Hinweis, es passiert nichts
@@ -57,16 +60,16 @@ const kontaktseite = async (seite, ort) => {
 };
 
 const verleihseite = (material) => async (seite, ort) => {
-  const wert = await seite.$eval('[name="leih_was"]:checked', (x) => x.value).catch(() => "");
-  if (wert !== material) melden(ort, `Verleih-Formular: Material sollte „${material}“ vorausgewählt sein, ist „${wert}“`);
-  if (await seite.$("select[name=thema]")) melden(ort, "Verleih-Formular: das Thema ist fest und braucht keine Auswahl");
-  if (await seite.$('[value="beides"]')) melden(ort, "Verleih-Formular: „beides“ darf es nicht geben (getrennte Anfragen)");
+  const wert = await seite.$eval("#f-thema", (x) => x.value);
+  if (wert !== material) melden(ort, `Verleih-Formular: Thema sollte „${material}“ vorausgewählt sein, ist „${wert}“`);
+  const themen = await seite.$$eval("#f-thema option", (o) => o.map((x) => x.value).sort().join());
+  if (themen !== "bubbleball,zelte") melden(ort, `Verleih-Formular: im Thema sollen nur Zelte und Bubble Balls stehen (gefunden: ${themen})`);
   const zeltSichtbar = () => seite.$eval('[data-was="zelte"]', (f) => !f.hidden);
   if ((await zeltSichtbar()) !== (material === "zelte")) melden(ort, "Verleih-Formular: Zeltart nur bei Zelten sichtbar");
   const andere = material === "zelte" ? "bubbleball" : "zelte";
-  await seite.click(`label:has([name="leih_was"][value="${andere}"])`);   // Auswahl lässt sich wechseln
+  await seite.selectOption("#f-thema", andere);   // Auswahl lässt sich wechseln
   if ((await zeltSichtbar()) !== (andere === "zelte")) melden(ort, "Verleih-Formular: Zeltart blendet sich beim Wechsel nicht richtig ein/aus");
-  await seite.click(`label:has([name="leih_was"][value="${material}"])`);
+  await seite.selectOption("#f-thema", material);
   await seite.click(".f-senden");   // leer abschicken → Hinweis, es wird nichts verschickt
   await warten(seite, 200);
   const fehlende = await seite.$$eval("#kontaktformular input:invalid, #kontaktformular select:invalid, #kontaktformular textarea:invalid", (f) => [...new Set(f.map((x) => x.name))].sort().join());

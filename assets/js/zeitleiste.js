@@ -26,7 +26,7 @@ KJG.beiBereit(() => {
     stationen.forEach((station, i) => {
       const r = station.getBoundingClientRect();
       const erreicht = handy ? r.top < vh * HANDY_OBERKANTE_BIS : r.top + r.height / 2 < vh * AKTIV_BIS;
-      station.classList.toggle("an", erreicht);
+      if (erreicht) station.classList.add("an");   // einmal erschienen, bleibt sie stehen (auch beim Hochscrollen)
       if (erreicht) aktuell = i;
     });
     const zeigen = aktuell >= 0 && rahmen.bottom > linie;

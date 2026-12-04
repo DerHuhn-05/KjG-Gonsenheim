@@ -43,6 +43,7 @@ KJG.beiBereit(() => {
   }
   if (!abschnitte.length && !buchstaben.length) return;
 
+  let zitatStand = 0;
   const letzterUeber = (elemente, linie) => {
     let index = 0;
     elemente.forEach((el, i) => { if (el.getBoundingClientRect().top < linie) index = i; });
@@ -56,7 +57,7 @@ KJG.beiBereit(() => {
       const aktiv = letzterUeber(a.schritte, linie);
       if (aktiv === a.zuletzt) return;
       a.zuletzt = aktiv;
-      a.schritte.forEach((el, i) => { el.classList.toggle("an", i === aktiv); el.classList.toggle("davor", i < aktiv); });
+      a.schritte.forEach((el, i) => { el.classList.toggle("an", i === aktiv); el.classList.toggle("davor", i < aktiv); if (i === aktiv) el.classList.add("gesehen"); });   // „gesehen“: der Einflug von der Seite läuft nur einmal
       const bild = Number(a.schritte[aktiv].dataset.bild || 0);   // soziale Aktionen: jedes Kapitel hat sein eigenes Bild
       a.bilder.forEach((el, i) => el.classList.toggle("an", i === bild));
     });
@@ -64,7 +65,8 @@ KJG.beiBereit(() => {
     if (buchstaben.length) {
       const [start, ende] = handy ? [HANDY_ZITAT_START, HANDY_ZITAT_ENDE] : [ZITAT_START, ZITAT_ENDE];
       const r = zitat.getBoundingClientRect();
-      const gelesen = erstesWort + KJG.klemmen((vh * start - r.top) / (vh * (start - ende))) * (buchstaben.length - erstesWort);
+      zitatStand = Math.max(zitatStand, KJG.klemmen((vh * start - r.top) / (vh * (start - ende))));   // nur vorwärts: beim Hochscrollen bleibt das Zitat gefüllt
+      const gelesen = erstesWort + zitatStand * (buchstaben.length - erstesWort);
       buchstaben.forEach((b, i) => {
         const d = BUCHSTABE_BLASS + (1 - BUCHSTABE_BLASS) * KJG.klemmen(gelesen - i);
         b.style.opacity = d >= 1 ? "" : d.toFixed(3);

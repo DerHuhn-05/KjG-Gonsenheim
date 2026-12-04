@@ -23,7 +23,7 @@ KJG.beiBereit(() => {
   // Abschnitte: Bild kommt von seiner Seite (reverse = Bild links), Text von der anderen
   // (mobil ist .text „display: contents“ – dann bewegen sich Überschrift und Absätze einzeln)
   const abschnitte = [...bereich.querySelectorAll(".z-feature")].map((el) => ({
-    el,
+    el, erreicht: 0,   // erreicht: größter Fortschritt – die Animation läuft nur einmal (beim Runterscrollen), beim Hochscrollen bleibt alles stehen
     bild: el.querySelector(":scope > .media"),
     textHuelle: el.querySelector(":scope > .text"),
     text: [],
@@ -55,7 +55,7 @@ KJG.beiBereit(() => {
       });
       knoten.replaceWith(ersatz);
     });
-    return { el, bild: el.querySelector(".circle"), woerter, richtung: el.classList.contains("circle-right") ? 1 : -1 };
+    return { el, erreicht: 0, gelesen: 0, bild: el.querySelector(".circle"), woerter, richtung: el.classList.contains("circle-right") ? 1 : -1 };
   });
   bereich.classList.add("seitlich");
 
@@ -71,19 +71,21 @@ KJG.beiBereit(() => {
     const versatz = window.innerWidth <= HANDY_BIS ? VERSATZ_HANDY : VERSATZ_DESKTOP;
     const handy = KJG.handy(), ende = handy ? HANDY_ENDE : ENDE;
     const zStart = handy ? HANDY_ZITAT_START : ZITAT_START, zEnde = handy ? HANDY_ZITAT_ENDE : ZITAT_ENDE;
-    abschnitte.forEach(({ el, bild, text, richtung }) => {
+    abschnitte.forEach((a) => {
+      const { el, bild, text, richtung } = a;
       const rahmen = el.getBoundingClientRect();
       if (rahmen.top > vh * 1.2 || rahmen.bottom < -vh * 0.2) return;   // weit weg: nichts tun
-      const e = auslaufen(fortschritt(rahmen, vh, START, ende));
+      const e = a.erreicht = Math.max(a.erreicht, auslaufen(fortschritt(rahmen, vh, START, ende)));
       schieben(bild, richtung * versatz * (1 - e), e);
       text.forEach((t) => schieben(t, -richtung * versatz * TEXT_ANTEIL * (1 - e), e));
     });
-    zitate.forEach(({ el, bild, woerter, richtung }) => {
+    zitate.forEach((z) => {
+      const { el, bild, woerter, richtung } = z;
       const rahmen = el.getBoundingClientRect();
       if (rahmen.top > vh * 1.2 || rahmen.bottom < -vh * 0.2) return;
-      const e = auslaufen(fortschritt(rahmen, vh, START, ende));
+      const e = z.erreicht = Math.max(z.erreicht, auslaufen(fortschritt(rahmen, vh, START, ende)));
       schieben(bild, richtung * versatz * (1 - e), e);
-      const lesen = fortschritt(rahmen, vh, zStart, zEnde) * woerter.length;   // so viele Wörter sind „gelesen“
+      const lesen = z.gelesen = Math.max(z.gelesen, fortschritt(rahmen, vh, zStart, zEnde) * woerter.length);   // so viele Wörter sind „gelesen“ (nur vorwärts)
       woerter.forEach((wort, i) => {
         const d = WORT_BLASS + (1 - WORT_BLASS) * KJG.klemmen(lesen - i);
         wort.style.opacity = d >= 1 ? "" : d.toFixed(3);

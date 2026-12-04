@@ -488,7 +488,7 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 /* Texte der Geschichte gleiten leicht von der Seite herein wie auf der Zela-Seite: der kommende Absatz startet etwas außen (auf der Textseite) und kommt, sobald er aktiv wird */
 .sub .story-schritt { transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .sub .story-schritte { overflow-x: clip; }
-.sub .story.aktiv .story-schritt:not(.an):not(.davor) { transform: translateX(56px); }
-.sub .story.links.aktiv .story-schritt:not(.an):not(.davor) { transform: translateX(-56px); }
-@media (max-width: 960px) { .sub .story.aktiv .story-schritt:not(.an):not(.davor), .sub .story.links.aktiv .story-schritt:not(.an):not(.davor) { transform: translateX(32px); } }
+.sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(56px); }
+.sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(-56px); }
+@media (max-width: 960px) { .sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen), .sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(32px); } }
 @media (prefers-reduced-motion: reduce) { .sub .story-schritt { transition: none; transform: none !important; } }

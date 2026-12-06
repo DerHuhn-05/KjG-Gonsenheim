@@ -121,7 +121,7 @@ html = f'''<!DOCTYPE html>
 
 {feature("zusammen", "Zusammen lohnt’s sich!", ZUSAMMEN, 4, reverse=True, cls="h128")}
 
-{feature("vortreffen", "Vortreffen", PROGRAMM, None, reverse=True, cls="tight h143")}
+{feature("vortreffen", "Vortreffen", PROGRAMM, 5, reverse=True, cls="tight h143")}
 
 {quote("circle-right", 6, QUOTE_ZELA[1])}
 

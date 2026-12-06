@@ -5,11 +5,11 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 ## So geht's
 
 1. Bild genau so benennen wie in der Spalte „Datei“, z. B. `bubble-ball-2.jpg`.
-2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` – **alles klein geschrieben** (`.JPG` wird auf GitHub Pages nicht gefunden).
+2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`.
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 1 von 78 Bildern vorhanden** (dazu das Video der Startseite: ✅).
+**Stand beim Bauen: 1 von 79 Bildern vorhanden** (dazu das Video der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -49,6 +49,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | `zela-2.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Programm“ | – |
 | `zela-3.jpg` | ⬜ | Rund | Foto der Person im Zitat (Jonas) | – |
 | `zela-4.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Zusammen lohnt’s sich!“ | – |
+| `zela-5.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Vortreffen“ | – |
 | `zela-6.jpg` | ⬜ | Rund | Foto der Person im Zitat (Sophie) | – |
 | `zela-7.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Du bist schon 14 Jahre?“ | – |
 | `zela-zeit-1.jpg` | ⬜ | Zeitleiste | Bild zum Abschnitt „Zeitraum“ | – |

@@ -54,7 +54,7 @@ for seite in ORDER:   # Kacheln und Karten: kein eigener Platz, nur „auch zu s
 
 vorhanden = set(os.listdir(os.path.join(root, "bilder"))) if os.path.isdir(os.path.join(root, "bilder")) else set()
 def da(n):
-    return any(f"{n}.{e}" in vorhanden for e in ("jpg", "jpeg", "png", "webp"))
+    return any(f"{n}.{e}" in vorhanden for e in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"))
 
 kurz = lambda s: re.sub(r"^(Header-Bild|Kachel-Bild|Bild|Foto) ", "", s)
 def motiv(n, typ, alt):
@@ -77,7 +77,7 @@ L = ["# Bilder-Ordner", "",
      "Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/bauen.sh`) und ist deshalb immer aktuell. **Nicht von Hand ändern.**", "",
      "## So geht's", "",
      "1. Bild genau so benennen wie in der Spalte „Datei“, z. B. `bubble-ball-2.jpg`.",
-     "2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` – **alles klein geschrieben** (`.JPG` wird auf GitHub Pages nicht gefunden).",
+     "2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`.",
      "3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.",
      "4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.", ""]
 gesamt = len(slots); fertig = sum(da(n) for n in slots)
@@ -97,7 +97,7 @@ for seite in ORDER[1:]:
     own = [n for n, s in slots.items() if s["seite"] == seite]
     if not own: continue
     L += [f"## {titel[seite]} ({seite}.html)", ""] + tabelle(seite) + [""]
-bekannt = set(f"{n}.{e}" for n in slots for e in ("jpg", "jpeg", "png", "webp")) | {"startseite-video.mp4", "README.md"}
+bekannt = set(f"{n}.{e}" for n in slots for e in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP")) | {"startseite-video.mp4", "README.md"}
 unbekannt = sorted(f for f in vorhanden if f not in bekannt)
 if unbekannt:
     L += ["## Dateien im Ordner, die keine Seite verwendet", "", "Falsch geschrieben (Endung klein?) oder nicht mehr gebraucht:", ""] + [f"- `{f}`" for f in unbekannt] + [""]

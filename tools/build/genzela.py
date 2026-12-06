@@ -80,7 +80,7 @@ html = f'''<!DOCTYPE html>
   <script src="assets/js/module.js"></script>
 {skripte("zeitleiste", "seitlich")}{zaehler_tag()}{jsonld_tag(zela=True)}
 </head>
-<body class="page-zela nav-alt">
+<body class="page-zela nav-alt anim-unten">
 {tag_header("zela-2027.html", "zela-2027.html")}
 
 <main>

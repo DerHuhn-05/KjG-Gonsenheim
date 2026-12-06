@@ -1,5 +1,5 @@
 /* Zela 2027, ab „Programm“: Scrollytelling
-   - Text und Bild jedes Abschnitts gleiten beim Scrollen von der Seite herein (Bild von seiner Seite, Text von der anderen),
+   - Text und Bild jedes Abschnitts fliegen beim Scrollen von unten herein (ohne Transparenz zu ändern; Text etwas später als das Bild),
      direkt an die Scrollposition gekoppelt – auch rückwärts
    - in den Zitaten füllen sich die Wörter beim Scrollen Stück für Stück (von blass zu voller Deckkraft)
    Bei „Bewegung reduzieren“ bleibt alles ruhig und voll sichtbar. */
@@ -8,7 +8,7 @@ KJG.beiBereit(() => {
   const bereich = document.querySelector(".z-content");
   if (!bereich || KJG.ruhig) return;
 
-  const VERSATZ_DESKTOP = 160, VERSATZ_HANDY = 56;   // px – so weit außen starten Bild und Text
+  const VERSATZ_DESKTOP = 110, VERSATZ_HANDY = 64;   // px – so weit unten starten Bild und Text
   const HANDY_BIS = 960;
   const START = 1.0;        // Bewegung beginnt, wenn die Oberkante am unteren Fensterrand ist …
   const ENDE = 0.5;         // … und ist fertig, wenn sie die Fenstermitte erreicht
@@ -30,7 +30,7 @@ KJG.beiBereit(() => {
     richtung: el.classList.contains("reverse") ? -1 : 1,
   }));
   const textZuordnen = () => abschnitte.forEach((a) => {
-    a.text.forEach((t) => { t.style.transform = ""; t.style.opacity = ""; });
+    a.text.forEach((t) => { t.style.transform = ""; });
     a.text = getComputedStyle(a.textHuelle).display === "contents" ? [...a.textHuelle.children] : [a.textHuelle];
   });
   textZuordnen();
@@ -60,10 +60,9 @@ KJG.beiBereit(() => {
   bereich.classList.add("seitlich");
 
   const fortschritt = (rahmen, vh, start, ende) => KJG.klemmen((vh * start - rahmen.top) / (vh * (start - ende)));
-  const schieben = (el, x, deckkraft) => {
+  const schieben = (el, y) => {   // y: Abstand nach unten in px (0 = an seinem Platz); die Deckkraft bleibt unverändert
     if (!el) return;
-    el.style.transform = x ? `translate3d(${x.toFixed(1)}px,0,0)` : "";
-    el.style.opacity = deckkraft >= 1 ? "" : deckkraft.toFixed(3);
+    el.style.transform = y > 0.5 ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
   };
 
   KJG.beimScrollen(() => {
@@ -76,15 +75,15 @@ KJG.beiBereit(() => {
       const rahmen = el.getBoundingClientRect();
       if (rahmen.top > vh * 1.2 || rahmen.bottom < -vh * 0.2) return;   // weit weg: nichts tun
       const e = a.erreicht = Math.max(a.erreicht, auslaufen(fortschritt(rahmen, vh, START, ende)));
-      schieben(bild, richtung * versatz * (1 - e), e);
-      text.forEach((t) => schieben(t, -richtung * versatz * TEXT_ANTEIL * (1 - e), e));
+      schieben(bild, versatz * (1 - e));
+      text.forEach((t) => schieben(t, versatz * (1 + (1 - TEXT_ANTEIL)) * (1 - e) * 0.8));   // der Text startet etwas tiefer, kommt also etwas später an
     });
     zitate.forEach((z) => {
       const { el, bild, woerter, richtung } = z;
       const rahmen = el.getBoundingClientRect();
       if (rahmen.top > vh * 1.2 || rahmen.bottom < -vh * 0.2) return;
       const e = z.erreicht = Math.max(z.erreicht, auslaufen(fortschritt(rahmen, vh, START, ende)));
-      schieben(bild, richtung * versatz * (1 - e), e);
+      schieben(bild, versatz * (1 - e));
       const lesen = z.gelesen = Math.max(z.gelesen, fortschritt(rahmen, vh, zStart, zEnde) * woerter.length);   // so viele Wörter sind „gelesen“ (nur vorwärts)
       woerter.forEach((wort, i) => {
         const d = WORT_BLASS + (1 - WORT_BLASS) * KJG.klemmen(lesen - i);

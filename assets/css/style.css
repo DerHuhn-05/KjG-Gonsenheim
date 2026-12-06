@@ -692,3 +692,10 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 
 @media (hover: hover) { .mobile-nav a:hover, .mobile-nav summary:hover, .mobile-nav summary:hover .mn-titel { color: var(--accent); transition-duration: .12s; } }
 .mobile-nav a:active, .mobile-nav summary:active, .mobile-nav .leuchtet, .mobile-nav .leuchtet .mn-titel { color: var(--accent); transition-duration: .08s; }
+
+/* Angebote (Zela, Gruppenstunde, MoWo, Trainee-Wochenende): Elemente fliegen von unten ein, ohne ihre Transparenz zu ändern (nur Zitate füllen sich) */
+.reveal-ready .anim-unten [data-reveal] { opacity: 1; transform: translateY(64px); transition: transform .9s cubic-bezier(.16,.84,.24,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready .anim-unten [data-reveal].is-visible { transform: none; }
+.anim-unten .zl-text, .anim-unten .zl-bild { opacity: 1; transform: translateY(64px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.anim-unten .zl-eintrag.an .zl-text, .anim-unten .zl-eintrag.an .zl-bild { transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-ready .anim-unten [data-reveal], .anim-unten .zl-text, .anim-unten .zl-bild { transform: none; transition: none; } }

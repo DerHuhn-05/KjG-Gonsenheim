@@ -25,7 +25,7 @@ def br(*lines):
 
 FOOTER = TAG_FOOTER
 
-def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische junge Gemeinde", extra_css="", extra_js=()):
+def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische junge Gemeinde", extra_css="", extra_js=(), body_cls=""):
     html = f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -41,7 +41,7 @@ def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische 
   <script src="assets/js/module.js"></script>
 {skripte(*extra_js)}{zaehler_tag()}{jsonld_tag()}
 </head>
-<body class="sub nav-alt">
+<body class="sub nav-alt{body_cls}">
 {tag_header(fname, active)}
 
 <main>
@@ -259,7 +259,7 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 {teil_a}
 
 {zitat}{teil_b}{chr(10) * 2 + angebot_faq(pg) if pg in ANGEBOT_FAQ else ""}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else "")) + mehr   # Kontaktformular vor „Mehr dazu“
-    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",))   # nur Seiten, die selbst im Header stehen, werden fett
+    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True, links=LINKS_72H)

@@ -5,10 +5,27 @@ KJG.beiBereit(() => {
   if (!video) return;
   video.muted = true;                       // stumm ist Voraussetzung für Autoplay auf dem Handy
   video.setAttribute("playsinline", "");
-  const starten = () => { const versuch = video.play(); if (versuch && versuch.catch) versuch.catch(() => { /* Autoplay blockiert: Knopf bleibt auf „Abspielen“ */ }); };
-  if (KJG.ruhig) video.pause(); else starten();
+  // Das Video startet immer von allein (auch bei „Bewegung reduzieren“ – pausieren kann man es mit dem Knopf).
+  // Blockiert der Browser den Autostart (z. B. Stromsparmodus am Handy), starten wir bei der ersten Berührung, Taste oder beim ersten Scrollen.
+  let wartetAufGeste = false;
+  const starten = () => {
+    const versuch = video.play();
+    if (versuch && versuch.catch) versuch.catch(() => {
+      if (wartetAufGeste) return;
+      wartetAufGeste = true;
+      const nachholen = () => {
+        ["pointerdown", "touchstart", "keydown", "scroll"].forEach((e) => window.removeEventListener(e, nachholen));
+        wartetAufGeste = false;
+        if (!vonHandPausiert) starten();
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach((e) => window.addEventListener(e, nachholen, { passive: true, once: true }));
+    });
+  };
+  let vonHandPausiert = false;
+  video.addEventListener("loadeddata", () => { if (!vonHandPausiert && video.paused) starten(); });
+  starten();
 
-  let vonHandPausiert = KJG.ruhig;          // außerhalb des Bildschirms anhalten spart Akku – aber nicht wieder starten, wenn jemand pausiert hat
+  // außerhalb des Bildschirms anhalten spart Akku – aber nicht wieder starten, wenn jemand pausiert hat
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((eintraege) => {
       if (!eintraege[0].isIntersecting) video.pause();

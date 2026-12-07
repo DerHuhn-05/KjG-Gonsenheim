@@ -55,7 +55,7 @@ window.KJG = (function () {
     const start = window.scrollY, weg = ziel - start;
     if (weg <= 0 || laeuft) return;
     if (ruhig) { window.scrollTo(0, ziel); return; }
-    const dauer = klemmen(Math.abs(weg) * 1.1, 1800, 7000);   // ms: lang genug, damit der langsame Start spürbar ist
+    const dauer = 750;   // ms: das ganze Scrollen dauert insgesamt 0,75 Sekunden (langsamer Start, dann immer schneller)
     const t0 = performance.now();
     laeuft = true;
     const stopp = () => { laeuft = false; };

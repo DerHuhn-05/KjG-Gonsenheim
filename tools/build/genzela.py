@@ -121,11 +121,11 @@ html = f'''<!DOCTYPE html>
 
 {feature("zusammen", "Zusammen lohnt’s sich!", ZUSAMMEN, 4, reverse=True, cls="h128")}
 
-{feature("vortreffen", "Vortreffen", PROGRAMM, 5, reverse=True, cls="tight h143")}
+{feature("vortreffen", "Vortreffen", PROGRAMM, 5, reverse=False, cls="tight h143")}
 
-{quote("circle-right", 6, QUOTE_ZELA[1])}
+{quote("circle-left", 6, QUOTE_ZELA[1])}
 
-{feature("vierzehn", "Du bist schon 14 Jahre?", VIERZEHN, 7, reverse=True, cls="h157")}
+{feature("vierzehn", "Du bist schon 14 Jahre?", VIERZEHN, 7, reverse=False, cls="h157")}
 </div>
 
 {angebot_faq("zela-2027")}

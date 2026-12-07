@@ -49,6 +49,7 @@
   // ---- Icons ---------------------------------------------------------------------------------------------
   const ICON = {
     runter: `<img class="down" src="${BASIS}icons/pfeil-unten.svg" width="14" height="16" alt="">`,
+    runterGross: `<img class="down" src="${BASIS}icons/pfeil-sprung.svg" width="16" height="26" alt="">`,
     klein: `<img class="pfeil" src="${BASIS}icons/pfeil-rechts-klein.svg" width="14" height="10" alt="">`,
     rechts: `<img class="right" src="${BASIS}icons/pfeil-rechts.svg" width="22" height="12" alt="">`,
     chevron: `<img class="chev" src="${BASIS}icons/chevron-unten.svg" width="22" height="13" alt="">`,
@@ -165,7 +166,7 @@
   function sprung(el) {
     const v = attr(el, "variante", "unter");
     const punkte = [...el.querySelectorAll(":scope > a")];
-    const eintrag = (a) => `<a href="${esc(a.getAttribute("href"))}">${ICON.runter}<span>${a.innerHTML}</span></a>`;
+    const eintrag = (a) => `<a href="${esc(a.getAttribute("href"))}">${v === "start" ? ICON.runterGross : ICON.runter}<span>${a.innerHTML}</span></a>`;
     const label = T("Inhalt", "Contents");
     if (v === "start") {      // Startseite: freie Positionen (x in px, Zeile r) im Raster
       return vorlage(`<nav class="jump" aria-label="${label}">
@@ -302,7 +303,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
 
   // ---- Scroll-Hinweis --------------------------------------------------------------------------------------
   function scrollhinweis() {
-    return vorlage(`<div class="scroll-hinweis" aria-hidden="true"><span>${T("Weiter scrollen", "Keep scrolling")}</span><img src="${BASIS}icons/pfeil-unten-weiss.svg" width="14" height="16" alt=""></div>`);
+    return vorlage(`<button type="button" class="scroll-hinweis"><span>${T("Weiter scrollen", "Keep scrolling")}</span><img src="${BASIS}icons/pfeil-unten-weiss.svg" width="22" height="25" alt=""></button>`);
   }
 
   // ---- Ausführen -----------------------------------------------------------------------------------------

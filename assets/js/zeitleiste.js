@@ -5,8 +5,8 @@
 KJG.beiBereit(() => {
   "use strict";
   const LINIE_BIS = 0.6;      // Desktop: die Linie ist bis 60 % der Fensterhöhe gefüllt
-  const AKTIV_BIS = 0.65;     // Desktop: eine Station gilt als erreicht, wenn ihre Mitte über 65 % der Fensterhöhe liegt
-  const HANDY_LINIE_BIS = 0.8, HANDY_OBERKANTE_BIS = 0.82;   // Handy: Linie bis 80 %; Station erreicht, sobald ihre Oberkante über 82 % liegt
+  const AKTIV_BIS = 0.92;     // Desktop: eine Station gilt als erreicht, wenn ihre Mitte über 65 % der Fensterhöhe liegt
+  const HANDY_LINIE_BIS = 0.8, HANDY_OBERKANTE_BIS = 0.98;   // Handy: Linie bis 80 %; Station erreicht, sobald ihre Oberkante über 82 % liegt
 
   const leiste = document.querySelector(".zeitleiste");
   if (!leiste) return;

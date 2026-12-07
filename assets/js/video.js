@@ -1,4 +1,4 @@
-/* Startseite: Video spielt automatisch und stumm, hält außerhalb des Bildschirms an; Knopf zum Pausieren/Abspielen */
+/* Startseite: Video spielt automatisch und stumm und läuft weiter; nur der Knopf unten rechts pausiert/startet es */
 KJG.beiBereit(() => {
   "use strict";
   const video = document.querySelector(".hero video");
@@ -25,13 +25,9 @@ KJG.beiBereit(() => {
   video.addEventListener("loadeddata", () => { if (!vonHandPausiert && video.paused) starten(); });
   starten();
 
-  // außerhalb des Bildschirms anhalten spart Akku – aber nicht wieder starten, wenn jemand pausiert hat
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((eintraege) => {
-      if (!eintraege[0].isIntersecting) video.pause();
-      else if (!vonHandPausiert) starten();
-    }, { threshold: 0 }).observe(video);
-  }
+  // Das Video läuft immer weiter und wird nur durch den Knopf unten rechts pausiert (nicht automatisch, auch nicht außerhalb des Bildschirms).
+  // Hält der Browser es von selbst an (z. B. Stromsparmodus), starten wir es wieder, solange niemand pausiert hat.
+  video.addEventListener("pause", () => { if (!vonHandPausiert && !document.hidden) setTimeout(() => { if (!vonHandPausiert && video.paused) starten(); }, 150); });
 
   const knopf = document.querySelector(".video-toggle");
   if (!knopf) return;

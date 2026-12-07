@@ -388,7 +388,6 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
   .hero h1 { position: static; margin: 0; padding: 0 16px; font-size: 40px; line-height: 48px; white-space: normal; }
   .hero-btn { position: static; transform: none; width: auto; height: auto; padding: 10px 20px; font-size: 20px; line-height: 1.2; }
-  .video-toggle { display: none; }   /* mobil nicht pausierbar – das Video hält nur an, wenn es aus dem Bild gescrollt ist */
   .jump { padding: 32px 0; }
   .jump ul { justify-content: flex-start; flex-direction: column; }
   .tile, .tile.reverse { grid-template-columns: 1fr; }
@@ -462,7 +461,7 @@ html[lang="en"] .z-quote.circle-right blockquote p { max-width: 700px; }
    main.js markiert die Elemente mit data-reveal="up|left|right" und setzt .is-visible,
    sobald sie ins Bild kommen. Ohne JavaScript bleibt alles sichtbar.
    ===================================================================== */
-.reveal-ready [data-reveal] { opacity: 0; transition: opacity .7s ease, transform .9s cubic-bezier(.16,.84,.24,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready [data-reveal] { opacity: 0; transition: opacity .8s ease-out, transform 1s cubic-bezier(.22,.61,.36,1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal-ready [data-reveal="up"] { transform: translateY(60px); }
 .reveal-ready [data-reveal="left"] { transform: translateX(-90px); }
 .reveal-ready [data-reveal="right"] { transform: translateX(90px); }
@@ -558,7 +557,10 @@ h1, h2, h3, h4, h5, h6, .faq-item summary { color: var(--teal); }
 
 /* ---------- Hinweis „Weiter scrollen“ in den Scrollytellings (Zela-Zeitleiste, Karte); Sichtbarkeit und Lage setzt main.js ---------- */
 .scroll-hinweis { position: absolute; right: 24px; padding: 8px 16px 10px; background: var(--teal); top: 20px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 6px;
-  color: var(--white); font: 600 15px/1 var(--i); letter-spacing: .02em; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  color: var(--white); font: 600 20px/1 var(--i); letter-spacing: .02em; border: 0; cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .25s ease, background .2s ease; }
+.scroll-hinweis { padding: 12px 24px 14px; gap: 8px; }
+@media (hover: hover) { .scroll-hinweis:hover { background: #005f60; } }
+.scroll-hinweis:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .scroll-hinweis img { animation: hinweis-hoch-runter 1.4s ease-in-out infinite; }
 @keyframes hinweis-hoch-runter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hinweis img { animation: none; } }
@@ -598,7 +600,7 @@ html, a, summary, .btn, .hero-btn, .karte-btn { text-decoration-skip-ink: none; 
 .zl-eintrag { position: relative; display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; min-height: 62vh; }
 .zl-punkt { grid-column: 2; grid-row: 1; justify-self: center; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--white); background: var(--teal); position: relative; z-index: 2; transition: background .4s, border-color .4s, transform .4s; }
 .zl-eintrag.an .zl-punkt { background: var(--white); border-color: var(--accent); transform: scale(1.35); }
-.zl-text, .zl-bild { grid-row: 1; opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.zl-text, .zl-bild { grid-row: 1; opacity: 0; transform: translateY(32px); transition: opacity .8s ease-out, transform 1s cubic-bezier(.22,.61,.36,1); }
 .zl-eintrag.an .zl-text, .zl-eintrag.an .zl-bild { opacity: 1; transform: none; }
 .zl-eintrag.an .zl-bild { transition-delay: .15s; }
 .zl-text img { display: block; width: 56px; height: 56px; margin-bottom: 18px; }   /* rosa Icon */
@@ -707,9 +709,9 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .mobile-nav a:active, .mobile-nav summary:active, .mobile-nav .leuchtet, .mobile-nav .leuchtet .mn-titel { color: var(--accent); transition-duration: .08s; }
 
 /* Angebote (Zela, Gruppenstunde, MoWo, Trainee-Wochenende): Elemente fliegen von unten ein, ohne ihre Transparenz zu ändern (nur Zitate füllen sich) */
-.reveal-ready .anim-unten [data-reveal] { opacity: 1; transform: translateY(64px); transition: transform .9s cubic-bezier(.16,.84,.24,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready .anim-unten [data-reveal] { opacity: 1; transform: translateY(64px); transition: transform 1s cubic-bezier(.22,.61,.36,1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal-ready .anim-unten [data-reveal].is-visible { transform: none; }
-.anim-unten .zl-text, .anim-unten .zl-bild { opacity: 1; transform: translateY(64px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.anim-unten .zl-text, .anim-unten .zl-bild { opacity: 1; transform: translateY(64px); transition: transform 1s cubic-bezier(.22,.61,.36,1); }
 .anim-unten .zl-eintrag.an .zl-text, .anim-unten .zl-eintrag.an .zl-bild { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal-ready .anim-unten [data-reveal], .anim-unten .zl-text, .anim-unten .zl-bild { transform: none; transition: none; } }
 
@@ -729,3 +731,11 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
   .z-hero .right, .sub .hero-split .content { padding-right: 56px; box-sizing: border-box; } }
 /* Zweizeilige Überschriften wie im Entwurf: schmale Höchstbreite, lange Wörter trennen sich an &shy; */
 .zw { display: inline-block; max-width: var(--zb, 6em); }
+
+/* Startseiten-Video: nur unser Pausenknopf unten rechts – keine Abspiel-/Pause-Symbole des Browsers (z. B. iOS-Mitte) */
+.hero video::-webkit-media-controls, .hero video::-webkit-media-controls-start-playback-button, .hero video::-webkit-media-controls-overlay-play-button,
+.hero video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0; }
+.hero video { pointer-events: none; }
+/* Sprungmarken der Startseite: großer Pfeil in Koralle wie im Entwurf */
+.jump .down { margin-top: 9px; }
+.jump span { margin-left: 12px; }

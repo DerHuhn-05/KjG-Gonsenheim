@@ -48,5 +48,33 @@ window.KJG = (function () {
     else document.addEventListener("DOMContentLoaded", start);
   };
 
-  return { ruhig, en, basis, T, klemmen, handy, kopfHoehe, beimScrollen, beiBreitenAenderung, beiBereit };
+  // „Weiter scrollen“ (Scrollytellings): klickt man darauf, scrollt die Seite langsam los und wird immer schneller bis zum Ende des Abschnitts.
+  // Berührung, Mausrad oder Taste brechen das Scrollen ab. Bei „Bewegung reduzieren“ springt die Seite direkt ans Ende.
+  let laeuft = false;
+  const beschleunigtBis = (ziel) => {
+    const start = window.scrollY, weg = ziel - start;
+    if (weg <= 0 || laeuft) return;
+    if (ruhig) { window.scrollTo(0, ziel); return; }
+    const dauer = klemmen(Math.abs(weg) * 1.1, 1800, 7000);   // ms: lang genug, damit der langsame Start spürbar ist
+    const t0 = performance.now();
+    laeuft = true;
+    const stopp = () => { laeuft = false; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) => window.addEventListener(e, stopp, { passive: true, once: true }));
+    const schritt = (jetzt) => {
+      if (!laeuft) return;
+      const t = klemmen((jetzt - t0) / dauer);
+      window.scrollTo({ top: start + weg * Math.pow(t, 2.6), behavior: "instant" });   // Ease-in: langsam los, dann immer schneller
+      if (t < 1) window.requestAnimationFrame(schritt); else laeuft = false;
+    };
+    window.requestAnimationFrame(schritt);
+  };
+  document.addEventListener("click", (e) => {
+    const knopf = e.target.closest && e.target.closest(".scroll-hinweis");
+    if (!knopf || parseFloat(getComputedStyle(knopf).opacity) < 0.5) return;
+    const szene = knopf.closest(".karte-sektion, .feuer");
+    if (!szene) return;
+    beschleunigtBis(Math.floor(szene.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));   // Ende des Scrollytellings
+  });
+
+  return { ruhig, en, basis, T, klemmen, handy, kopfHoehe, beimScrollen, beiBreitenAenderung, beiBereit, beschleunigtBis };
 })();

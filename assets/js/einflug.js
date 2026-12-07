@@ -12,18 +12,17 @@ KJG.beiBereit(() => {
     ".z-quote blockquote", ".z-quote .circle",
     ".event-tile > .text", ".event-tile > .media",
     ".feature > .text", ".feature > .media",
-    ".stats li",
     ".prose > *",
   ];
   const BREIT = 0.6;                 // Elemente breiter als 60 % des Fensters kommen von unten
   const SCHMALES_FENSTER = 700;      // px – darunter kommt alles von unten
   const LINKS_BIS = 0.45, RECHTS_AB = 0.55;   // Lage der Elementmitte im Fenster → Einflugrichtung
   const VERSATZ_MS = 90, MAX_VERSATZ = 5;     // Geschwister starten leicht nacheinander (höchstens 5 Stufen)
-  const SICHTBAR_RAND = "0px 0px -40px 0px";  // erscheint, sobald 40 px im Bild sind
+  const SICHTBAR_RAND = "0px 0px 18% 0px";   // startet schon, wenn das Element noch 18 % der Fensterhöhe unterhalb des Bildes ist – es fliegt ein, bevor man es erwartet
   const SPRUNG_START_MS = 150, SPRUNG_VERSATZ_MS = 80;
 
-  // ausgenommen: Bereiche mit eigenem Scrollytelling (Zela ab „Programm“, siehe seitlich.js)
-  const elemente = [...new Set(document.querySelectorAll(EINFLIEGEN.join(",")))].filter((el) => !el.closest(".z-content"));
+  // Handy: dort ist .text „display: contents“ – dann fliegen Überschrift und Absätze einzeln ein
+  const elemente = [...new Set(document.querySelectorAll(EINFLIEGEN.join(",")))].flatMap((el) => (getComputedStyle(el).display === "contents" ? [...el.children] : [el]));
   const vw = window.innerWidth;
   const richtung = (rahmen) => {
     const mitte = rahmen.left + rahmen.width / 2;

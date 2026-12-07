@@ -1,3 +1,19 @@
+# Automatische Prüfung ist VORÜBERGEHEND AUSGESCHALTET.
+# Diese Datei bleibt absichtlich gültig (sonst meldet GitHub bei jedem Push einen Fehler): sie läuft nur auf Knopfdruck
+# („Actions“ → „Prüfen (ausgeschaltet)“ → „Run workflow“) und tut dann nichts.
+# Die komplette bisherige Prüfung steht unten auskommentiert; zum Wiedereinschalten den Block unten entkommentieren
+# und diesen Kopf (name/on/jobs) durch den ursprünglichen ersetzen.
+name: Prüfen (ausgeschaltet)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  aus:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Die automatische Prüfung ist derzeit ausgeschaltet."
+
 # ============================================================================================================
 # VORÜBERGEHEND AUSGESCHALTET: Die automatische Prüfung („Prüfen“) ist komplett auskommentiert und läuft nicht.
 # Zum Wiedereinschalten bei allen folgenden Zeilen das führende „# “ entfernen (der Inhalt ist unverändert).

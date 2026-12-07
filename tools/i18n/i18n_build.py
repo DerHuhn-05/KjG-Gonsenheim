@@ -36,7 +36,7 @@ def lookup(text, fname):
     missing.setdefault(k, set()).add(fname)
     return None
 
-PATH_ATTR = re.compile(r'\b(src|href|data-base|poster)="([^"]*)"')
+PATH_ATTR = re.compile(r'\b(src|srcset|href|data-base|poster)="([^"]*)"')
 def fix_paths(tag):
     def rep(m):
         a, v = m.group(1), m.group(2)

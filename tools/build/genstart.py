@@ -34,8 +34,7 @@ JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile
 ]
 jump = tag_sprung([(h, t, x - 100, r) for t, h, x, r in JUMP], "start")
 
-hero_poster = "bilder/startseite-video-poster.jpg"
-REG.insert(0, ("startseite-video.mp4", "Video im Header (MP4, ohne Ton, möglichst < 10 MB) – Dateiname genau so, inkl. .mp4"))
+REG.insert(0, ("startseite-video.webp", "Animation im Header (animiertes WebP, Schleife) – Dateiname genau so, inkl. .webp; fürs Handy zusätzlich startseite-video-mobil.webp"))
 
 faq = faq_html(3)
 
@@ -52,18 +51,19 @@ html = f'''<!DOCTYPE html>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/bilder.js"></script>
   <script src="assets/js/module.js"></script>
-{skripte("video", "slider")}{zaehler_tag()}{jsonld_tag()}
+{skripte("slider")}{zaehler_tag()}{jsonld_tag()}
 </head>
 <body>
 {HEADER}
 
 <main>
 <section class="hero">
-  <span class="ph-label">Video: bilder/startseite-video.mp4</span>
-  <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="bilder/startseite-video.mp4" type="video/mp4">
-  </video>
-  <button class="video-toggle" type="button" aria-label="Video pausieren"><img src="icons/video-pause.svg" width="20" height="20" alt=""></button>
+  <span class="ph-label">Video: bilder/startseite-video.webp</span>
+  <!-- Header-Animation: animiertes WebP (läuft sofort und dauerhaft in Schleife, nicht anhaltbar); am Handy die kleinere Datei -->
+  <picture>
+    <source media="(max-width: 860px)" srcset="bilder/startseite-video-mobil.webp" type="image/webp">
+    <img class="hero-media" src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()">
+  </picture>
   <div class="hero-content">
     <h1>KjG-Gonsenheim</h1>
     <a class="hero-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform" target="_blank" rel="noopener">Anmeldung Zela 2027</a>

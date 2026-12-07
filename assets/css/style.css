@@ -127,15 +127,9 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 
 /* ---------- Header mit Video ---------- */
 .hero { position: relative; height: 785px; overflow: hidden; color: var(--white); background: #120d14; }
-.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero picture, .hero .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 .hero .ph-label { place-items: end; padding: 16px 20px; color: rgba(255,255,255,.45); }
 .hero-content { display: contents; }   /* Desktop: Titel und Button behalten ihre Positionen aus dem Entwurf */
-/* Pause/Play für das Video (WCAG: automatisch laufende Videos müssen sich anhalten lassen) */
-.video-toggle { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: grid; place-items: center;
-  width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.7); border-radius: 50%;
-  background: rgba(0,0,0,.35); cursor: pointer; transition: background .15s; }
-.video-toggle:hover { background: rgba(0,0,0,.6); }
-.video-toggle img { width: 20px; height: 20px; }
 .hero h1, .hero-btn { z-index: 1; }
 .hero h1 {
   position: absolute; left: 0; right: 0; top: 333px; padding-left: .75px; margin-left: -4px;
@@ -383,7 +377,8 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
   /* Mobil: Video in voller Bildschirmbreite (16:9) direkt unter der Kopfzeile, nichts abgeschnitten.
      Titel und Button liegen mittig darüber. */
   .hero { height: auto; padding-top: 0; }
-  .hero video { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }   /* leicht gezoomt (Seiten werden abgeschnitten) → mehr Höhe */
+  .hero picture { position: relative; inset: auto; height: auto; }
+  .hero .hero-media { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }   /* leicht gezoomt (Seiten werden abgeschnitten) → mehr Höhe */
   .hero-content { position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 75vw; padding-top: 80px; box-sizing: border-box;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
   .hero h1 { position: static; margin: 0; padding: 0 16px; font-size: 40px; line-height: 48px; white-space: normal; }
@@ -431,8 +426,6 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 @media (max-width: 360px) {
   .hero h1 { font-size: 26px; line-height: 32px; }
   .hero-btn { font-size: 15px; padding: 7px 14px; }
-  .video-toggle { right: 8px; bottom: 8px; width: 32px; height: 32px; }
-  .video-toggle img { width: 16px; height: 16px; }
   .z-hero .btn { height: 52px; padding: 0 30px; font-size: 22px; }
   .z-hero h1 { font-size: 44px; line-height: 52px; }
 }
@@ -730,10 +723,6 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 /* Zweizeilige Überschriften wie im Entwurf: schmale Höchstbreite, lange Wörter trennen sich an &shy; */
 .zw { display: inline-block; max-width: var(--zb, 6em); }
 
-/* Startseiten-Video: nur unser Pausenknopf unten rechts – keine Abspiel-/Pause-Symbole des Browsers (z. B. iOS-Mitte) */
-.hero video::-webkit-media-controls, .hero video::-webkit-media-controls-start-playback-button, .hero video::-webkit-media-controls-overlay-play-button,
-.hero video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0; }
-.hero video { pointer-events: none; }
 /* Sprungmarken der Startseite: großer Pfeil in Koralle wie im Entwurf */
 .jump .down { margin-top: 9px; }
 .jump span { margin-left: 12px; }

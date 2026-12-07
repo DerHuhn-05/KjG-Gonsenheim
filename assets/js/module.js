@@ -202,6 +202,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
 
   function kachel(el) {      // große Petrol-Kachel (Startseite, Angebote, Über uns)
     const f = mitInhalt(`<section class="${esc(attr(el, "klasse", "tile"))}"${idAttr(el)}><div class="text"></div>${bildTag(el)}</section>`.replace('<div class="text">', '<div class="text">'), el, ".text");
+    f.querySelectorAll(".text br").forEach((br) => br.replaceWith(" "));   // Zeilenumbrüche setzt der Browser selbst
     f.querySelector(".text").insertAdjacentHTML("beforeend", `\n    <a class="tile-link" href="${esc(el.getAttribute("href"))}">${ICON.klein}<span>${attr(el, "link", T("genauere infos", "more info"))}</span></a>`);
     return f;
   }

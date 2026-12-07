@@ -167,9 +167,9 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .tile .media { background: var(--grey-tile); }
 .tile .text { background: var(--teal); color: var(--white); padding: 149.37px 0 0 22.177%; }
 .tile.reverse .text { padding-left: 19.592%; padding-top: 149.03px; }
-.tile h2 { font: 600 78px/96px var(--f); letter-spacing: 1.8px; white-space: nowrap; }
+.tile h2 { font: 600 78px/96px var(--f); letter-spacing: 1.8px; text-wrap: balance; }
 .tile.reverse h2 { font-size: 79px; letter-spacing: -.75px; }
-.tile p { margin-top: 15.74px; font: 600 17.5px/27px var(--f); letter-spacing: .3px; white-space: nowrap; }
+.tile p { margin-top: 15.74px; font: 600 17.5px/27px var(--f); letter-spacing: .3px; max-width: 27em; text-wrap: balance; padding-right: 16px; }
 .tile.reverse p { margin-top: 16.11px; }
 .tile-link { display: inline-flex; align-items: flex-start; margin-top: 14px; padding-left: 2.2px; font: 600 17.5px/27px var(--f); letter-spacing: .3px; }
 .tile-link .pfeil { flex: none; margin: 9px 8px 0 0; }

@@ -72,7 +72,7 @@ html = f'''<!DOCTYPE html>
 
 {jump}
 
-{tag_kachel(f"<h2>Zela 2027</h2>\n<p>Auch in diesem Jahr veranstalten wir ein Zeltlager<br> bei dem jeder mitfahren kann!</p>", "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="zela")}
+{tag_kachel(KACHEL_TEXT.format(h='Zela 2027', t='Auch in diesem Jahr veranstalten wir ein Zeltlager bei dem jeder mitfahren kann!'), "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="zela")}
 
 <section class="cards-section events" id="events">
   <div class="wrap">
@@ -91,7 +91,7 @@ html = f'''<!DOCTYPE html>
   </div>
 </section>
 
-{tag_kachel(f"<h2>Unser Team</h2>\n<p>Wer genau wir sind und welche Aufgaben jeder hat<br> kannst du hier erfahren</p>", "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team", id="team")}
+{tag_kachel(KACHEL_TEXT.format(h='Unser Team', t='Wer genau wir sind und welche Aufgaben jeder hat kannst du hier erfahren'), "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team", id="team")}
 
 <section class="cards-section social" id="soziale-aktionen">
   <div class="wrap">

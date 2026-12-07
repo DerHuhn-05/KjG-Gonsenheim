@@ -290,7 +290,7 @@ page("events.html", "Unsere Angebote", "events.html", desc=BESCHREIBUNG["events"
 {zahlen_tag("events")}
 
 <div class="events-list">
-{tag_kachel("<h2>Zela 2027</h2>\n<p>Auch in diesem Jahr veranstalten wir ein Zeltlager<br> bei dem jeder mitfahren kann!</p>", "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Kachel-Bild Zela 2027", id="zela")}
+{tag_kachel(KACHEL_TEXT.format(h='Zela 2027', t='Auch in diesem Jahr veranstalten wir ein Zeltlager bei dem jeder mitfahren kann!'), "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Kachel-Bild Zela 2027", id="zela")}
 {tiles("events", EV, ["teaser", "vorbereitungen", "finanzen"], start=1)}
 </div>''')
 
@@ -388,9 +388,9 @@ page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f''
 </div>
 
 
-{tag_kachel("<h2>Zela 2027</h2>\n<p>Auch in diesem Jahr veranstalten wir ein Zeltlager<br> bei dem jeder mitfahren kann!</p>", "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="vorbereitungen")}
+{tag_kachel(KACHEL_TEXT.format(h='Zela 2027', t='Auch in diesem Jahr veranstalten wir ein Zeltlager bei dem jeder mitfahren kann!'), "tile", "zela-2027.html", HERO_BILD["zela-2027.html"], "Bild Zeltlager 2027", id="vorbereitungen")}
 
-{tag_kachel("<h2>Unser Team</h2>\n<p>Wer genau wir sind und welche Aufgaben jeder hat<br> kannst du hier erfahren</p>", "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team")}
+{tag_kachel(KACHEL_TEXT.format(h='Unser Team', t='Wer genau wir sind und welche Aufgaben jeder hat kannst du hier erfahren'), "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team")}
 </div>''', extra_js=("karte",))
 
 # ===================== Unser Team =====================

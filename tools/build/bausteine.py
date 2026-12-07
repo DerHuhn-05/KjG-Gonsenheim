@@ -26,6 +26,10 @@ def tag_sprung(punkte, variante="unter", klasse=""):
 def _opt(**kw):
     return "".join(f' {k.replace("_", "-")}="{esc(v)}"' for k, v in kw.items() if v not in (None, ""))
 
+# Text einer Kachel: nur Überschrift (h) und Text (t) bearbeiten – Zeilenumbrüche setzt der Browser selbst (kein <br> nötig).
+# Die Kommentare stehen auch im fertigen HTML, damit man die Stellen dort wiederfindet.
+KACHEL_TEXT = "<!-- ÜBERSCHRIFT bearbeiten -->\n<h2>{h}</h2>\n<!-- TEXT bearbeiten (Zeilenumbrüche passieren automatisch) -->\n<p>{t}</p>"
+
 def tag_kachel(inhalt, klasse, href, bild, bild_alt, link="genauere infos", id=None):
     return f'<kjg-kachel{_opt(klasse=klasse, id=id, href=href, link=link, bild=bild, bild_alt=bild_alt)}>\n{inhalt}\n</kjg-kachel>'
 

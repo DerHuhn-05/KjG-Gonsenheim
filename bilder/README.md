@@ -17,7 +17,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 - **Größe:** lieber etwas größer als die Zielgröße liefern (siehe Typen), aber unter **500 KB** pro Bild (JPG, Qualität ca. 80 %).
 - **Fotos von Kindern und Jugendlichen:** nur mit schriftlicher Einwilligung (bei Kindern der Eltern). Keine Namen oder Schilder mit Namen im Bild.
 - **Kopfbild zählt doppelt:** Das Kopfbild einer Seite (`…-1.jpg`) erscheint auch in den Kacheln, Karten und Vorschauen, die auf diese Seite verlinken. Es muss also im Quadrat, im Breitbild *und* als kleines Querformat funktionieren: Motiv mittig, ruhiger Hintergrund.
-- **Header-Animation:** `startseite-video.webp` (animiertes WebP, ca. 1280 × 720, 12 Bilder/s, Endlosschleife, ohne Ton, möglichst unter 5 MB) und `startseite-video-mobil.webp` (ca. 640 px breit, unter 2 MB). Sie läuft sofort und lässt sich nicht anhalten. Aus einem Video erzeugen: `ffmpeg -i video.mp4 -vf fps=12,scale=1280:-1 -c:v libwebp -quality 50 -loop 0 -an startseite-video.webp`. Auf dem Handy wird die Mitte gezeigt.
+- **Header-Video:** `startseite-video.mp4`, MP4 (H.264), ohne Ton, 1920 × 1080, 10–20 Sekunden als Schleife, möglichst unter 10 MB. Es startet sofort, läuft dauerhaft und lässt sich nicht anhalten. Auf dem Handy wird die Mitte gezeigt.
 
 ## Bildtypen
 

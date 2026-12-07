@@ -1,5 +1,4 @@
-/* Startseite: Header-Video läuft sofort, stumm und dauerhaft in Schleife; es gibt keinen Knopf zum Anhalten.
-   Blockiert ein Gerät das Autoplay (z. B. Stromsparmodus), wird nach kurzer Zeit die animierte WebP-Datei als Ersatz gezeigt. */
+/* Startseite: Header-Video läuft sofort, stumm und dauerhaft in Schleife; es gibt keinen Knopf zum Anhalten. */
 KJG.beiBereit(() => {
   "use strict";
   const video = document.querySelector(".hero video");
@@ -12,19 +11,9 @@ KJG.beiBereit(() => {
   window.addEventListener("pageshow", starten);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) starten(); });
   video.addEventListener("pause", () => setTimeout(starten, 100));   // niemand soll es anhalten können
+  // Blockiert der Browser den Autostart (z. B. Stromsparmodus), startet es bei der ersten Berührung, Mausbewegung, Taste oder beim ersten Scrollen
+  const GESTEN = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "scroll", "click"];
+  const nachholen = () => { starten(); if (!video.paused) GESTEN.forEach((e) => window.removeEventListener(e, nachholen)); };
+  GESTEN.forEach((e) => window.addEventListener(e, nachholen, { passive: true }));
   starten();
-
-  let ersatzGezeigt = false;
-  const ersatz = () => {
-    if (ersatzGezeigt) return;
-    ersatzGezeigt = true;
-    const bild = document.querySelector(".hero-ersatz");
-    if (!bild) return;
-    bild.querySelectorAll("[data-srcset]").forEach((q) => q.setAttribute("srcset", q.dataset.srcset));
-    bild.querySelectorAll("[data-src]").forEach((i) => i.setAttribute("src", i.dataset.src));
-    bild.hidden = false;
-    video.hidden = true;
-  };
-  setTimeout(() => { if (video.paused) ersatz(); }, 2500);   // läuft nach 2,5 s nichts, blockiert das Gerät das Video
-  video.addEventListener("error", ersatz);
 });

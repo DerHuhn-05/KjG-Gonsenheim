@@ -63,11 +63,6 @@ html = f'''<!DOCTYPE html>
   <video class="hero-media" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture disableremoteplayback>
     <source src="bilder/startseite-video.mp4" type="video/mp4">
   </video>
-  <!-- Notlösung: blockiert ein Gerät das Autoplay (z. B. Stromsparmodus), zeigt video.js stattdessen diese animierte WebP-Datei -->
-  <picture class="hero-ersatz" hidden>
-    <source media="(max-width: 860px)" data-srcset="bilder/startseite-video-mobil.webp" type="image/webp">
-    <img class="hero-media" data-src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
-  </picture>
   <div class="hero-content">
     <h1>KjG-Gonsenheim</h1>
     <a class="hero-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform" target="_blank" rel="noopener">Anmeldung Zela 2027</a>

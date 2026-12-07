@@ -500,8 +500,8 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 
 /* 404-Seite */
 .fehler { padding: 170px 0 110px; }
-.fehler .wrap { display: flex; align-items: center; justify-content: space-between; gap: 56px; }
-.fehler-text { flex: 1 1 0; max-width: 560px; }
+.fehler .wrap { width: 1600px; display: flex; align-items: center; justify-content: center; gap: 96px; }   /* breiterer Rahmen, Text und Bild behalten ihre Größe und stehen zentriert */
+.fehler-text { flex: 0 1 560px; max-width: 560px; }
 .fehler h1 { color: var(--teal); font: 800 56px/1.1 var(--i); }
 .fehler p { margin-top: 20px; font: 400 22px/1.5 var(--i); }
 .fehler-btn { display: inline-block; margin-top: 32px; padding: 16px 36px; border-radius: 999px; background: var(--teal); color: var(--white); font: 600 22px/1 var(--i); transition: background .2s; }

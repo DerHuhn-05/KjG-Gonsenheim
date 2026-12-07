@@ -1,6 +1,6 @@
 """Redaktionelle Texte (Entwurf) für Eltern – Deutsch + Englisch an einer Stelle.
 Zela-2027-Texte stehen NICHT hier (final, bleiben unverändert).
-w(de, en, breite) gibt den deutschen Text mit Design-Zeilenumbrüchen (<br> + Leerzeichen) zurück und merkt sich die Übersetzung."""
+w(de, en, breite) gibt den deutschen Text zurück (Zeilenumbrüche setzt der Browser) und merkt sich die Übersetzung."""
 import os, re, sys, textwrap
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "i18n"))
 from i18n_tok import key, normalize
@@ -17,12 +17,12 @@ def t(de, en):
     return de
 
 def w(de, en, breite=48):
-    """Fließtext mit gestalterischen Zeilenumbrüchen (nur Desktop; mobil und Englisch brechen automatisch um)"""
+    """Fließtext; die Zeilenumbrüche setzt der Browser selbst (kein <br> im Quelltext)"""
     reg(de, en)
-    return "<br> ".join(textwrap.wrap(de, breite, break_on_hyphens=False))
+    return " ".join(de.split())
 
 def absaetze(paare, breite=48):
-    return [w(d, e, breite).split("<br> ") for d, e in paare]
+    return [[w(d, e, breite)] for d, e in paare]
 
 # ============================ Startseite: Karten ============================
 LINK_MEHR = t("Weitere Informationen", "More information")
@@ -72,8 +72,8 @@ reg("Monster Wochenende", "Monster Weekend")
 reg("Trainee Wochenende", "Trainee Weekend")
 reg("Hilfe im Stadtteil", "Help in the Neighbourhood")
 reg("Klamottenspende", "Clothing Donation")
-reg("Hilfe im<br> Stadtteil", "Help in the Neighbourhood")
-reg("Klamotten-<br>spende", "Clothing Donation")
+reg("Hilfe im Stadtteil", "Help in the Neighbourhood")
+reg("Klamottenspende", "Clothing Donation")
 
 # ============================ FAQ ============================
 FAQS = [
@@ -318,7 +318,7 @@ QUOTE_ZELA = [
   "Parents can rest assured: we look after your children as if they were our own siblings.", "Group leader"),
 ]
 def quote_p(d):
-    return "<br> ".join(textwrap.wrap("„" + d + "”", 40, break_on_hyphens=False))
+    return "„" + " ".join(d.split()) + "”"
 for d, n, r, e, re_ in QUOTE_ZELA:
     reg("„" + d + "”", "“" + e + "”")
     reg(n, n); reg(r, re_)
@@ -790,7 +790,7 @@ def vl(de, en, breite=None):
     plain = ""
     for i, a in enumerate(sd):
         plain += a + (ld[i].group(1).replace(" ", "\u00a0") if i < len(ld) else "")   # Linktext bricht nie um
-    text = "<br> ".join(textwrap.wrap(plain, breite, break_on_hyphens=False)) if breite else plain
+    text = plain
     pos = 0
     for x in ld:
         nb = x.group(1).replace(" ", "\u00a0")

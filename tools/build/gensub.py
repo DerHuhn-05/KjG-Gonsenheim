@@ -21,7 +21,7 @@ MENU = '<span class="bar1"></span><span class="bar2"></span>'   # wird per CSS z
 NAV = [("zela-2027.html", "Zela 2027"), ("events.html", "Angebote"), ("soziale-aktionen.html", "Soziales"), ("team.html", "Team"), ("faq.html", "FAQ")]
 
 def br(*lines):
-    return "<br> ".join(lines)
+    return " ".join(lines)
 
 FOOTER = TAG_FOOTER
 
@@ -262,14 +262,14 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
-detail("72h-aktion.html", "72h<br>Aktion", "72h-Aktion", kontakt=True, links=LINKS_72H)
-detail("aktion.html", "Hilfe im<br> Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
-detail("klamottenspende.html", "Klamotten-<br>spende", "Klamottenspende", small=True, kontakt=True)
+detail("72h-aktion.html", "72h Aktion", "72h-Aktion", kontakt=True, links=LINKS_72H)
+detail("aktion.html", "Hilfe im Stadtteil", "Hilfe im Stadtteil", small=True, kontakt=True)
+detail("klamottenspende.html", "Klamottenspende", "Klamottenspende", small=True, kontakt=True)
 detail("bubble-ball.html", "Bubble Ball", "Bubble Ball", small=True, anfrage="bubbleball")
 detail("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", small=True, anfrage="zelte")
-detail("tansania.html", "Hilfe für<br> Tansania", "Hilfe für Tansania", small=True, kontakt=True, links=ERDBEER_LINKS)
-detail("gruppenstunde.html", "Gruppen-<br>stunde", "Gruppenstunde", anmeldung=False)
-detail("trainee-wochenende.html", "Trainee-<br>Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
+detail("tansania.html", "Hilfe für Tansania", "Hilfe für Tansania", small=True, kontakt=True, links=ERDBEER_LINKS)
+detail("gruppenstunde.html", "Gruppenstunde", "Gruppenstunde", anmeldung=False)
+detail("trainee-wochenende.html", "Trainee-Wochenende", "Trainee-Wochenende", small=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 
 # ===================== Kachel-Übersichten =====================
 def tiles(pg, items, ids, start=0):   # start=1, wenn davor schon eine Kachel mit Bild rechts steht
@@ -280,9 +280,9 @@ def tiles(pg, items, ids, start=0):   # start=1, wenn davor schon eine Kachel mi
         out.append(tag_eventkachel(f"<h2{extra}>{h}</h2>\n<p>{txt}</p>", f"event-tile {cls}{rev}", href, HERO_BILD[href], alt, id=ids[k]))
     return "\n".join(out)
 
-EV = [("gruppenstunde.html", "Gruppenstunde", "Gruppen-<br>stunde", "t1", ev("gruppenstunde"), ""),
+EV = [("gruppenstunde.html", "Gruppenstunde", "Gruppenstunde", "t1", ev("gruppenstunde"), ""),
       ("mowo.html", "MoWo", "MoWo", "t2", ev("mowo"), ""),
-      ("trainee-wochenende.html", "Trainee-Wochenende", "Trainee-<br>Wochenende", "t3", ev("trainee"), "")]
+      ("trainee-wochenende.html", "Trainee-Wochenende", "Trainee-Wochenende", "t3", ev("trainee"), "")]
 page("events.html", "Unsere Angebote", "events.html", desc=BESCHREIBUNG["events"], main=f'''{simple_hero("events", "Unsere Angebote")}
 
 {jump(JUMP_EVENTS, "jump-events")}
@@ -295,9 +295,9 @@ page("events.html", "Unsere Angebote", "events.html", desc=BESCHREIBUNG["events"
 </div>''')
 
 SA = [("72h-aktion.html", "72h Aktion", "72h Aktion", "t2", ev("72h"), ' class="narrow h72"'),
-      ("tansania.html", T_ERDBEER, "Hilfe für<br> Tansania", "t3", ev("erdbeer"), ""),
-      ("aktion.html", T_HILFE, "Hilfe im<br> Stadtteil", "t3", ev("hilfe"), ""),
-      ("klamottenspende.html", T_KLAMOTTEN, "Klamotten-<br>spende", "t3", ev("klamotten"), "")]
+      ("tansania.html", T_ERDBEER, "Hilfe für Tansania", "t3", ev("erdbeer"), ""),
+      ("aktion.html", T_HILFE, "Hilfe im Stadtteil", "t3", ev("hilfe"), ""),
+      ("klamottenspende.html", T_KLAMOTTEN, "Klamottenspende", "t3", ev("klamotten"), "")]
 page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", desc=BESCHREIBUNG["soziale-aktionen"], main=f'''{simple_hero("soziale-aktionen", "Soziale Aktionen", tight=True)}
 
 {jump(JUMP_SOZ, "jump-events")}
@@ -356,7 +356,7 @@ KARTE = f'''<section class="karte-sektion" id="karte" aria-labelledby="karte-h">
     <svg class="karte-linie" aria-hidden="true" focusable="false"><path class="karte-linie-halo" d=""/><path class="karte-linie-pfad" d=""/><circle class="karte-linie-halo-punkt" r="9" cx="0" cy="0"/><circle class="karte-linie-punkt" r="5.5" cx="0" cy="0"/></svg>
     <div class="karte-label">
       <h2 id="karte-h">{KARTE_LABEL}</h2>
-      <p>{KARTE_ADRESSE[0]}<br>{KARTE_ADRESSE[1]}</p>
+      <p><span>{KARTE_ADRESSE[0]}</span> <span>{KARTE_ADRESSE[1]}</span></p>
       <a class="karte-btn" href="{MAPS_URL}" target="_blank" rel="noopener">{MAPS_BTN}<span class="sr-only"> {MAPS_NEU}</span></a>
     </div>
     <p class="karte-quelle"><a href="{URL_OSM}" target="_blank" rel="noopener">{KARTE_QUELLE}</a></p>
@@ -384,7 +384,7 @@ page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f''
 {KARTE}
 
 <div class="container">
-{feature("ueber-uns", 4, WER_B[0], [vl(d, e, 48).split("<br> ") for d, e in WER_B_LINKS] + [ext_zeile(u, l) for u, l in WER_B_PFEILE], reverse=True, id_="finanzen", cls="h143 tight")}
+{feature("ueber-uns", 4, WER_B[0], [[vl(d, e, 48)] for d, e in WER_B_LINKS] + [ext_zeile(u, l) for u, l in WER_B_PFEILE], reverse=True, id_="finanzen", cls="h143 tight")}
 </div>
 
 

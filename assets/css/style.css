@@ -181,7 +181,7 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 43.6px; }  /* je 4 Spalten = 400 px */
 .card .media { height: 270px; background: var(--placeholder); }
 .card h3 { margin-top: 21.7px; font: 600 20px/20px var(--i); }
-.card-text { margin-top: 22.78px; font: 400 16.5px/1.5 var(--i); letter-spacing: -.24px; white-space: nowrap; }   /* Zeilenabstand 150 % wie bei den übrigen Texten */
+.card-text { margin-top: 22.78px; font: 400 16.5px/1.5 var(--i); letter-spacing: -.24px;  }   /* Zeilenabstand 150 % wie bei den übrigen Texten */
 .card-text p + p { margin-top: .75em; }
 .more-link { display: inline-flex; align-items: flex-start; color: var(--teal); }
 .more-link .right { flex: none; margin-top: 3.5px; }
@@ -193,7 +193,7 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .about { margin-top: 0; height: 368px; background: var(--teal); color: var(--white); }
 .about .wrap { padding: 65.56px 0 0 210px; }
 .about h2 { font: 800 37.5px/37.5px var(--i); letter-spacing: .09px; }
-.about p { width: 820px; margin-top: 22.44px; font: 400 24px/29px var(--o); letter-spacing: -.06px; white-space: nowrap; }
+.about p { width: 820px; margin-top: 22.44px; font: 400 24px/29px var(--o); letter-spacing: -.06px;  }
 .about .more-link { margin-top: 15.16px; color: var(--white); }
 
 /* ---------- FAQ (Spalte 2–11) ---------- */
@@ -251,10 +251,10 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .z-hero .left { position: relative; }
 .z-hero .left .media { position: absolute; inset: 0; background: #787878; }   /* Bildfläche (bilder/zela-1.jpg) */
 .z-hero .intro { position: absolute; left: 7.943%; top: 289.25px; color: var(--teal);
-  font: 400 23px/36px var(--o); letter-spacing: .43px; white-space: nowrap; }
+  font: 400 23px/36px var(--o); letter-spacing: .43px;  }
 .z-hero .right { background: var(--teal); color: var(--white); padding: 199.26px 0 0 18.639%; }
 .z-hero h1 { font: 800 76px/76px var(--i); letter-spacing: -.1px; white-space: nowrap; }
-.z-hero .right p { margin-top: 32.99px; font: 400 23px/36px var(--o); letter-spacing: .41px; white-space: nowrap; }
+.z-hero .right p { margin-top: 32.99px; font: 400 23px/36px var(--o); letter-spacing: .41px;  }
 .z-hero .btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; margin-top: 24px; padding: 0 36px;
   background: var(--white); color: var(--teal); font: 400 24px/1 var(--o); letter-spacing: .5px; white-space: nowrap; text-align: center; }   /* kompakter, Text zentriert */
 .z-hero .btn:hover { background: #e9f3f3; }
@@ -277,7 +277,7 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .z-feature.h128 h2 { margin-top: 86.98px; }
 .z-feature.h143 h2 { margin-top: 101.48px; }
 .z-feature.h157 h2 { margin-top: 115.98px; }
-.z-feature .body { margin-top: 28.52px; color: #000; font: 400 22px/29px var(--o); letter-spacing: 1.13px; white-space: nowrap; }
+.z-feature .body { margin-top: 28.52px; color: #000; font: 400 22px/29px var(--o); letter-spacing: 1.13px;  }
 .z-feature .body p + p { margin-top: 29px; }
 .z-feature.tight .body p + p { margin-top: 0; }
 #zusammen h2 { letter-spacing: -.19px; }
@@ -295,7 +295,7 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .z-quote blockquote { position: absolute; top: 58.12px; margin: 0; }
 .z-quote.circle-left blockquote { left: 422px; }
 .z-quote.circle-right blockquote { left: 2px; }
-.z-quote blockquote p { font: italic 700 29.5px/42px var(--f); letter-spacing: 1.3px; white-space: nowrap; }
+.z-quote blockquote p { font: italic 700 29.5px/42px var(--f); letter-spacing: 1.3px;  }
 .z-quote blockquote footer { margin-top: 10.85px; }
 .z-quote blockquote strong { display: block; font: 700 15px/26px var(--f); letter-spacing: .6px; }
 .z-quote blockquote span { display: block; margin-top: -.33px; font: 400 16px/26px var(--f); letter-spacing: -.24px; }
@@ -712,3 +712,16 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .anim-unten .zl-text, .anim-unten .zl-bild { opacity: 1; transform: translateY(64px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .anim-unten .zl-eintrag.an .zl-text, .anim-unten .zl-eintrag.an .zl-bild { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal-ready .anim-unten [data-reveal], .anim-unten .zl-text, .anim-unten .zl-bild { transform: none; transition: none; } }
+
+/* Zeilenumbrüche setzt der Browser selbst: Überschriften ausgewogen, Fließtext ohne Einzelwort am Ende, lange Wörter trennen sich selbst */
+h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
+p, li, blockquote { text-wrap: pretty; }
+.z, .adr span { display: block; }
+/* Desktop: Textspalten haben jetzt feste Höchstbreiten statt fester Umbrüche */
+.z-hero .intro { max-width: 40%; }
+.z-hero .right p { max-width: 30em; }
+.z-feature .body, .sub .feature .body { max-width: 34em; }
+.z-quote blockquote p { max-width: 20em; }
+.sub .hero-split p { max-width: 36em; }
+.sub .event-tile p, .card-text { max-width: 30em; }
+@media (min-width: 861px) { .z-hero .right, .sub .hero-split .content { padding-right: 56px; box-sizing: border-box; } }

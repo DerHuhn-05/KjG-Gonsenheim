@@ -28,7 +28,7 @@
 .sub .hero-split h1.wide { letter-spacing: 9px; }
 .sub .hero-split.small .content { padding-top: 168.75px; }
 .sub .hero-split.small h1 { font-size: 57px; line-height: 72px; letter-spacing: 4px; }
-.sub .hero-split p { margin-top: 20.75px; font: 400 23px/32px var(--o); letter-spacing: .37px; white-space: nowrap; }
+.sub .hero-split p { margin-top: 20.75px; font: 400 23px/32px var(--o); letter-spacing: .37px;  }
 .sub .hero-split.small p { margin-top: 23px; }
 .sub .btn {
   display: flex; align-items: center; justify-content: center; width: 289px; height: 88px; margin-top: 23.25px; padding: 0 24px;
@@ -53,8 +53,8 @@
 .sub .event-tile .media { background: #787878; }
 .sub .event-tile .text { background: var(--teal); color: var(--white); padding-left: 22.177%; }
 .sub .event-tile.reverse .text { padding-left: 19.592%; }
-.sub .event-tile h2 { font-family: var(--o); font-weight: 800; white-space: nowrap; }
-.sub .event-tile p { font: 600 18px/27px var(--f); letter-spacing: .2px; white-space: nowrap; }
+.sub .event-tile h2 { font-family: var(--o); font-weight: 800;  }
+.sub .event-tile p { font: 600 18px/27px var(--f); letter-spacing: .2px;  }
 .sub .event-tile .more { display: inline-flex; align-items: flex-start; margin-top: 12.5px; padding-left: 2.2px; font: 600 18px/27px var(--f); }
 .sub .event-tile .more .pfeil { flex: none; margin: 9px 8px 0 0; }
 .sub .t1 .text { padding-top: 117.75px; }
@@ -78,9 +78,9 @@
 .sub .feature.reverse .text { padding-left: 20px; }
 .sub .feature.reverse .media { order: -1; }
 .sub .feature .media { background: var(--placeholder); }
-.sub .feature h2 { margin-top: 86.98px; color: var(--teal); font: 800 48px/48px var(--i); letter-spacing: .05px; white-space: nowrap; }
+.sub .feature h2 { margin-top: 86.98px; color: var(--teal); font: 800 48px/48px var(--i); letter-spacing: .05px;  }
 .sub .feature.h143 h2 { margin-top: 101.48px; }
-.sub .feature .body { width: 612px; margin-top: 28.52px; color: #000; font: 400 22px/29px var(--o); letter-spacing: 1.13px; white-space: nowrap; }
+.sub .feature .body { width: 612px; margin-top: 28.52px; color: #000; font: 400 22px/29px var(--o); letter-spacing: 1.13px;  }
 .sub .feature .body p + p { margin-top: 29px; }
 .sub .feature.tight .body p + p { margin-top: 0; }
 

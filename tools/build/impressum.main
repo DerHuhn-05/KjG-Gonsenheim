@@ -9,36 +9,34 @@
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
-    KjG Mainz-Gonsenheim<br>
-    <span class="ph">[Pfarrgruppe / Ortsgruppe]</span> der Katholischen jungen Gemeinde im Bistum Mainz<br>
-    Pfarrer-Grimm-Strasse 1<br>
-    55124 Mainz
+    <span class="z">KjG Mainz-Gonsenheim</span>
+    <span class="z"><span class="ph">[Pfarrgruppe / Ortsgruppe]</span> der Katholischen jungen Gemeinde im Bistum Mainz</span>
+    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">55124 Mainz</span>
   </address>
 
   <h3>Rechtsträger</h3>
   <address>
-    <span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim oder KjG Diözesanverband Mainz e.&nbsp;V.]</span><br>
-    <span class="ph">[Straße Hausnummer]</span><br>
-    <span class="ph">[PLZ Ort]</span>
+    <span class="z"><span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim oder KjG Diözesanverband Mainz e.&nbsp;V.]</span></span>
+    <span class="z"><span class="ph">[Straße Hausnummer]</span></span>
+    <span class="z"><span class="ph">[PLZ Ort]</span></span>
   </address>
 
   <h3>Vertreten durch</h3>
   <p><span class="ph">[Vor- und Nachname, Funktion – z.&nbsp;B. Pfarrer / Vorstand / Pfarrleitung]</span></p>
 
   <h3>Kontakt</h3>
-  <p>
-    E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a><br>
-    Telefon: <span class="ph">[optional: Telefonnummer]</span>
-  </p>
+  <p><span class="z">E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a></span>
+    <span class="z">Telefon: <span class="ph">[optional: Telefonnummer]</span></span></p>
 
   <h3>Registereintrag</h3>
   <p><span class="ph">[Nur falls vorhanden: Eingetragen im Vereinsregister, Registergericht: Amtsgericht …, Registernummer: VR …]</span></p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <address>
-    <span class="ph">[Vor- und Nachname, z.&nbsp;B. Pfarrleitung der KjG Mainz-Gonsenheim]</span><br>
-    Pfarrer-Grimm-Strasse 1<br>
-    55124 Mainz
+    <span class="z"><span class="ph">[Vor- und Nachname, z.&nbsp;B. Pfarrleitung der KjG Mainz-Gonsenheim]</span></span>
+    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">55124 Mainz</span>
   </address>
 
   <h2>Haftung für Inhalte</h2>

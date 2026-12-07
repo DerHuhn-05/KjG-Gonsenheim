@@ -25,19 +25,19 @@
 
   <h2 id="verantwortlich">1. Verantwortliche Stelle</h2>
   <address>
-    <span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim / KjG Diözesanverband Mainz e.&nbsp;V.]</span><br>
-    für die KjG Mainz-Gonsenheim<br>
-    Pfarrer-Grimm-Strasse 1<br>
-    55124 Mainz<br>
-    E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>
+    <span class="z"><span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim / KjG Diözesanverband Mainz e.&nbsp;V.]</span></span>
+    <span class="z">für die KjG Mainz-Gonsenheim</span>
+    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">55124 Mainz</span>
+    <span class="z">E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a></span>
   </address>
   <p>Vertreten durch: <span class="ph">[Vor- und Nachname, Funktion]</span></p>
 
   <h2 id="dsb">2. Datenschutzbeauftragte*r</h2>
   <address>
-    <span class="ph">[Name der/des zuständigen Datenschutzbeauftragten, z.&nbsp;B. betriebliche*r Datenschutzbeauftragte*r der Pfarrei bzw. des Bistums Mainz]</span><br>
-    <span class="ph">[Anschrift]</span><br>
-    E-Mail: <span class="ph">[E-Mail-Adresse]</span>
+    <span class="z"><span class="ph">[Name der/des zuständigen Datenschutzbeauftragten, z.&nbsp;B. betriebliche*r Datenschutzbeauftragte*r der Pfarrei bzw. des Bistums Mainz]</span></span>
+    <span class="z"><span class="ph">[Anschrift]</span></span>
+    <span class="z">E-Mail: <span class="ph">[E-Mail-Adresse]</span></span>
   </address>
 
   <h2 id="grundlagen">3. Rechtsgrundlagen</h2>
@@ -97,16 +97,14 @@
 
   <h2 id="beschwerde">11. Beschwerderecht</h2>
   <p>Du hast das Recht, dich bei einer Datenschutzaufsicht zu beschweren. Zuständig ist <span class="ph">[bitte die zutreffende Stelle stehen lassen und Anschrift prüfen]</span>:</p>
-  <p><strong>Bei Geltung des KDG:</strong><br>
-    Katholisches Datenschutzzentrum Frankfurt/M. KdöR<br>
-    <span class="ph">[Anschrift]</span><br>
-    <span class="ph">[Website / E-Mail]</span>
-  </p>
-  <p><strong>Bei Geltung der DSGVO:</strong><br>
-    Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz<br>
-    <span class="ph">[Anschrift]</span><br>
-    <span class="ph">[Website / E-Mail]</span>
-  </p>
+  <p><span class="z"><strong>Bei Geltung des KDG:</strong></span>
+    <span class="z">Katholisches Datenschutzzentrum Frankfurt/M. KdöR</span>
+    <span class="z"><span class="ph">[Anschrift]</span></span>
+    <span class="z"><span class="ph">[Website / E-Mail]</span></span></p>
+  <p><span class="z"><strong>Bei Geltung der DSGVO:</strong></span>
+    <span class="z">Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz</span>
+    <span class="z"><span class="ph">[Anschrift]</span></span>
+    <span class="z"><span class="ph">[Website / E-Mail]</span></span></p>
 
   <p class="stand">Stand: <span class="ph">[Monat Jahr]</span></p>
 </div>

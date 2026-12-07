@@ -112,13 +112,13 @@
   // ---- Footer --------------------------------------------------------------------------------------------
   function footer() {
     const extern = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-    const mail = `<a href="mailto:${MAIL}">kjg.mainzgonsenheim@<br>gmail.com</a>`;
+    const mail = `<a href="mailto:${MAIL}">kjg.mainzgonsenheim@<wbr>gmail.com</a>`;
     return vorlage(`<footer class="site-footer">
   <div class="grid">
     <div class="brand"><a href="startseite.html"><img class="footer-logo" src="${BASIS}assets/img/logo-icon.svg" width="192" height="190" alt="${T("KjG Logo – zur Startseite", "KjG logo – to the home page")}"></a></div>
     <div class="col col-adresse">
       <h3>${extern(MAPS, T("Adresse", "Address"))}</h3>
-      <ul><li><a class="adr" href="${MAPS}" target="_blank" rel="noopener">Pfarrer-Grimm-Strasse 1<br>55124 Mainz</a></li></ul>
+      <ul><li><a class="adr" href="${MAPS}" target="_blank" rel="noopener"><span>Pfarrer-Grimm-Strasse 1</span> <span>55124 Mainz</span></a></li></ul>
     </div>
     <div class="col">
       <h3>${T("Kontakt", "Contact")}</h3>

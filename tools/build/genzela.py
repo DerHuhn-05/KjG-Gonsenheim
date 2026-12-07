@@ -24,7 +24,7 @@ MENU = '<span class="bar1"></span><span class="bar2"></span>'   # wird per CSS z
 
 def lines(*ls):
     """Zeilenumbrüche exakt wie im Entwurf (auf dem Handy ausgeblendet)."""
-    return "<br> ".join(ls)
+    return " ".join(ls)
 
 def feature(id_, title, paras, n, reverse=False, cls=""):
     inhalt = f"<h2>{title}</h2>\n" + "\n".join(f"<p>{lines(*p)}</p>" for p in paras)
@@ -104,11 +104,11 @@ html = f'''<!DOCTYPE html>
   <div class="zl">
     <div class="zl-achse" aria-hidden="true"><i></i></div>
     <ol class="zl-liste">
-      <li class="zl-eintrag" data-stichwort="2027"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeitraum.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeitraum: </span>24. Juni bis<br>04. August 2027</p></div><div class="zl-bild">{ZB[0]}</div></li>
-      <li class="zl-eintrag" data-stichwort="Faulbach"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeltplatz.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeltplatz: </span>Faulbach-<br>Breitenbrunn</p><p class="zl-ext"><a class="more-link" href="{URL_ZELTPLATZ}" target="_blank" rel="noopener"><span>{ZELTPLATZ_LABEL}</span><span class="sr-only"> (öffnet in neuem Tab)</span>{RIGHT}</a></p></div><div class="zl-bild">{ZB[1]}</div></li>
-      <li class="zl-eintrag" data-stichwort="9–14"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-alter.svg" width="56" height="56" alt=""><p><span class="sr-only">Alter: </span>Kinder<br>von 9 bis 14 Jahre</p></div><div class="zl-bild">{ZB[2]}</div></li>
-      <li class="zl-eintrag" data-stichwort="ab 8"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-geschwister.svg" width="56" height="56" alt=""><p><span class="sr-only">Besonderheit: </span>ab 8 Jahren<br>mit älteren Geschwistern</p></div><div class="zl-bild">{ZB[3]}</div></li>
-      <li class="zl-eintrag" data-stichwort="01.05."><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-anmeldeschluss.svg" width="56" height="56" alt=""><p>Anmeldeschluss<br>01.05.2027</p></div><div class="zl-bild">{ZB[4]}</div></li>
+      <li class="zl-eintrag" data-stichwort="2027"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeitraum.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeitraum: </span><span class="z">24. Juni bis</span><span class="z">04. August 2027</span></p></div><div class="zl-bild">{ZB[0]}</div></li>
+      <li class="zl-eintrag" data-stichwort="Faulbach"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeltplatz.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeltplatz: </span><span class="z">Faulbach-</span><span class="z">Breitenbrunn</span></p><p class="zl-ext"><a class="more-link" href="{URL_ZELTPLATZ}" target="_blank" rel="noopener"><span>{ZELTPLATZ_LABEL}</span><span class="sr-only"> (öffnet in neuem Tab)</span>{RIGHT}</a></p></div><div class="zl-bild">{ZB[1]}</div></li>
+      <li class="zl-eintrag" data-stichwort="9–14"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-alter.svg" width="56" height="56" alt=""><p><span class="sr-only">Alter: </span><span class="z">Kinder</span><span class="z">von 9 bis 14 Jahre</span></p></div><div class="zl-bild">{ZB[2]}</div></li>
+      <li class="zl-eintrag" data-stichwort="ab 8"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-geschwister.svg" width="56" height="56" alt=""><p><span class="sr-only">Besonderheit: </span><span class="z">ab 8 Jahren</span><span class="z">mit älteren Geschwistern</span></p></div><div class="zl-bild">{ZB[3]}</div></li>
+      <li class="zl-eintrag" data-stichwort="01.05."><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-anmeldeschluss.svg" width="56" height="56" alt=""><p><span class="z">Anmeldeschluss</span><span class="z">01.05.2027</span></p></div><div class="zl-bild">{ZB[4]}</div></li>
     </ol>
   </div>
   <div class="zl-gross" aria-hidden="true"></div>

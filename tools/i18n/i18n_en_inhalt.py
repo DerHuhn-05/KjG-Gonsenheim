@@ -311,7 +311,6 @@ EN_INHALT = {
 "KjG – Katholische junge Gemeinde": "KjG – Catholic Young Community",
 "KjG-Dachverband": "KjG Federation",
 "Klamotten-": "Clothing",
-"Klamotten-<br>spende": "Clothing Donation",
 "Klamottenspende": "Clothing donation",
 "Klamottenspende – KjG Mainz-Gonsenheim": "Clothing Donation – KjG Mainz-Gonsenheim",
 "Kleidungsstücke": "Items of clothing",

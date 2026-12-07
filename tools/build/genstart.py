@@ -34,7 +34,8 @@ JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile
 ]
 jump = tag_sprung([(h, t, x - 100, r) for t, h, x, r in JUMP], "start")
 
-REG.insert(0, ("startseite-video.mp4", "Video im Header (MP4, ohne Ton, möglichst < 10 MB) – Dateiname genau so, inkl. .mp4"))
+REG.insert(0, ("startseite-hero.mp4", "Video im Header, Desktop (MP4, ohne Ton) – Dateiname genau so, inkl. .mp4"))
+REG.insert(1, ("startseite-video.mp4", "Video im Header, Handy (kleinere MP4, ohne Ton, möglichst < 3 MB) – Dateiname genau so, inkl. .mp4"))
 
 faq = faq_html(3)
 
@@ -58,11 +59,13 @@ html = f'''<!DOCTYPE html>
 
 <main>
 <section class="hero">
-  <span class="ph-label">Video: bilder/startseite-video.mp4</span>
+  <span class="ph-label">Video: bilder/startseite-hero.mp4</span>
   <!-- Header-Video: läuft sofort, stumm und dauerhaft in Schleife, ohne Bedienelemente (nicht anhaltbar) -->
   <video class="hero-media" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture disableremoteplayback>
     <source src="bilder/startseite-video.mp4" type="video/mp4">
   </video>
+  <!-- Desktop (ab 861 px): startseite-hero.mp4 (hohe Auflösung); Handy: die kleinere startseite-video.mp4 (steht oben als Quelle). Das Skript wählt, bevor das Video geladen wird. -->
+  <script>(function(){{var v=document.currentScript.previousElementSibling;if(v&&window.matchMedia("(min-width: 861px)").matches){{v.src=v.querySelector("source").getAttribute("src").replace("startseite-video.mp4","startseite-hero.mp4");}}}})()</script>
   <div class="hero-content">
     <h1>KjG-Gonsenheim</h1>
     <a class="hero-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform" target="_blank" rel="noopener">Anmeldung Zela 2027</a>

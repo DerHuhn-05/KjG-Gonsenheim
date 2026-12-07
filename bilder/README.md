@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 10 von 79 Bildern vorhanden** (dazu das Video der Startseite: ✅).
+**Stand beim Bauen: 10 von 79 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -17,7 +17,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 - **Größe:** lieber etwas größer als die Zielgröße liefern (siehe Typen), aber unter **500 KB** pro Bild (JPG, Qualität ca. 80 %).
 - **Fotos von Kindern und Jugendlichen:** nur mit schriftlicher Einwilligung (bei Kindern der Eltern). Keine Namen oder Schilder mit Namen im Bild.
 - **Kopfbild zählt doppelt:** Das Kopfbild einer Seite (`…-1.jpg`) erscheint auch in den Kacheln, Karten und Vorschauen, die auf diese Seite verlinken. Es muss also im Quadrat, im Breitbild *und* als kleines Querformat funktionieren: Motiv mittig, ruhiger Hintergrund.
-- **Header-Video:** `startseite-video.mp4`, MP4 (H.264), ohne Ton, 1920 × 1080, 10–20 Sekunden als Schleife, möglichst unter 10 MB. Es startet sofort, läuft dauerhaft und lässt sich nicht anhalten. Auf dem Handy wird die Mitte gezeigt.
+- **Header-Video:** zwei Dateien: `startseite-hero.mp4` für den Desktop (MP4/H.264, ohne Ton, hohe Auflösung) und `startseite-video.mp4` für das Handy (kleinere Datei, z. B. 1920 × 1080, möglichst unter 3 MB). Es startet sofort, läuft dauerhaft und lässt sich nicht anhalten. Auf dem Handy wird die Mitte gezeigt.
 
 ## Bildtypen
 
@@ -37,7 +37,8 @@ Kacheln, Karten und kleine Vorschauen zeigen das **Kopfbild der Seite, auf die s
 
 | Datei | Da? | Typ | Motiv |
 |---|---|---|---|
-| `startseite-video.mp4` | ✅ | Video | Header-Video, 16:9 (Desktop 1440 × 785, Handy 390 × 293) |
+| `startseite-hero.mp4` | ✅ | Video | Header-Video Desktop, 16:9, läuft immer in Schleife |
+| `startseite-video.mp4` | ✅ | Video | Header-Video Handy (kleinere Datei), 16:9 |
 
 Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die Kopfbilder der Unterseiten.
 

@@ -21,10 +21,17 @@ KJG.beiBereit(() => {
   // Handy: dort ist .text „display: contents“ – dann fliegen Überschrift und Absätze einzeln ein
   const elemente = [...new Set(document.querySelectorAll(EINFLIEGEN.join(",")))].flatMap((el) => (getComputedStyle(el).display === "contents" ? [...el.children] : [el]));
   const vw = window.innerWidth;
-  const richtung = () => "up";   // Texte und Bilder kommen immer von unten, nie von der Seite
+  // Nur die großen Kacheln (section.tile: Text + Bild nebeneinander) fliegen von der Seite herein; alles andere kommt von unten
+  const SCHMALES_FENSTER = 700;      // px – darunter kommt auch in den Kacheln alles von unten
+  const LINKS_BIS = 0.45, RECHTS_AB = 0.55;   // Lage der Elementmitte im Fenster → Einflugrichtung
+  const richtung = (el, rahmen) => {
+    if (!el.parentElement.classList.contains("tile") || window.innerWidth < SCHMALES_FENSTER) return "up";
+    const mitte = rahmen.left + rahmen.width / 2;
+    return mitte < window.innerWidth * LINKS_BIS ? "left" : mitte > window.innerWidth * RECHTS_AB ? "right" : "up";
+  };
   const geschwister = new Map();
   for (const el of elemente) {
-    el.dataset.reveal = richtung();
+    el.dataset.reveal = richtung(el, el.getBoundingClientRect());
     const n = geschwister.get(el.parentElement) || 0;
     geschwister.set(el.parentElement, n + 1);
     el.style.setProperty("--reveal-delay", Math.min(n, MAX_VERSATZ) * VERSATZ_MS + "ms");

@@ -30,7 +30,7 @@ def cards(start, titles, links):
 
 JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile) – Texte = tatsächliche Kapitelüberschriften
     ("Zela 2027", "#zela", 310, 1), ("Unser Angebot für euch", "#events", 503, 1), ("Über uns", "#ueber-uns", 846, 1), ("Unser Team", "#team", 1030, 1),
-    ("Soziale Aktionen", "#soziale-aktionen", 310, 2), ("Material ausleihen", "#ausleihen", 595, 2), ("Häufig gestellte Fragen", "#faq", 905, 2),
+    ("Soziale Aktionen", "#soziale-aktionen", 419, 2), ("Material ausleihen", "#ausleihen", 696, 2), ("Häufig gestellte Fragen", "#faq", 948, 2),
 ]
 jump = tag_sprung([(h, t, x - 100, r) for t, h, x, r in JUMP], "start")
 

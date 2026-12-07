@@ -128,6 +128,9 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 /* ---------- Header mit Video ---------- */
 .hero { position: relative; height: 785px; overflow: hidden; color: var(--white); background: #120d14; }
 .hero picture, .hero .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.hero [hidden] { display: none !important; }
+.hero video { pointer-events: none; }
+.hero video::-webkit-media-controls, .hero video::-webkit-media-controls-start-playback-button, .hero video::-webkit-media-controls-overlay-play-button, .hero video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; }
 .hero .ph-label { place-items: end; padding: 16px 20px; color: rgba(255,255,255,.45); }
 .hero-content { display: contents; }   /* Desktop: Titel und Button behalten ihre Positionen aus dem Entwurf */
 .hero h1, .hero-btn { z-index: 1; }

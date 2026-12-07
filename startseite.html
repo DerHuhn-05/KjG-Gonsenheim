@@ -9,9 +9,9 @@
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="de" href="startseite.html">
   <link rel="alternate" hreflang="en" href="en/startseite.html">
-  <link rel="stylesheet" href="assets/dist/css-b83920.css?v=300940cc">
+  <link rel="stylesheet" href="assets/dist/css-b83920.css?v=5d91f6bd">
   <script src="assets/dist/js-07d0cf.js?v=84d805ea"></script>
-  <script src="assets/dist/js-d3f844.js?v=6b8324e1" defer></script>
+  <script src="assets/dist/js-951c3f.js?v=d96bbfbb" defer></script>
   <script data-goatcounter="https://matte.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "alternateName": "Katholische junge Gemeinde Mainz-Gonsenheim", "url": "https://derhuhn-05.github.io/KjG-Gonsenheim/", "email": "kjg.mainzgonsenheim@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Pfarrer-Grimm-Strasse 1", "postalCode": "55124", "addressLocality": "Mainz", "addressCountry": "DE"}, "parentOrganization": {"@type": "Organization", "name": "KjG Deutschland", "url": "https://www.kjg.de/"}, "sameAs": ["https://www.instagram.com/kjg_gonsenheim"]}]}</script>
 </head>
@@ -20,11 +20,15 @@
 
 <main>
 <section class="hero">
-  <span class="ph-label">Video: bilder/startseite-video.webp</span>
-  <!-- Header-Animation: animiertes WebP (läuft sofort und dauerhaft in Schleife, nicht anhaltbar); am Handy die kleinere Datei -->
-  <picture>
-    <source media="(max-width: 860px)" srcset="bilder/startseite-video-mobil.webp" type="image/webp">
-    <img class="hero-media" src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()">
+  <span class="ph-label">Video: bilder/startseite-video.mp4</span>
+  <!-- Header-Video: läuft sofort, stumm und dauerhaft in Schleife, ohne Bedienelemente (nicht anhaltbar) -->
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture disableremoteplayback>
+    <source src="bilder/startseite-video.mp4" type="video/mp4">
+  </video>
+  <!-- Notlösung: blockiert ein Gerät das Autoplay (z. B. Stromsparmodus), zeigt video.js stattdessen diese animierte WebP-Datei -->
+  <picture class="hero-ersatz" hidden>
+    <source media="(max-width: 860px)" data-srcset="bilder/startseite-video-mobil.webp" type="image/webp">
+    <img class="hero-media" data-src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
   </picture>
   <div class="hero-content">
     <h1>KjG-Gonsenheim</h1>

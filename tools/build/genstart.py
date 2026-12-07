@@ -34,7 +34,7 @@ JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile
 ]
 jump = tag_sprung([(h, t, x - 100, r) for t, h, x, r in JUMP], "start")
 
-REG.insert(0, ("startseite-video.webp", "Animation im Header (animiertes WebP, Schleife) – Dateiname genau so, inkl. .webp; fürs Handy zusätzlich startseite-video-mobil.webp"))
+REG.insert(0, ("startseite-video.mp4", "Video im Header (MP4, ohne Ton, möglichst < 10 MB) – Dateiname genau so, inkl. .mp4"))
 
 faq = faq_html(3)
 
@@ -51,18 +51,22 @@ html = f'''<!DOCTYPE html>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/bilder.js"></script>
   <script src="assets/js/module.js"></script>
-{skripte("slider")}{zaehler_tag()}{jsonld_tag()}
+{skripte("video", "slider")}{zaehler_tag()}{jsonld_tag()}
 </head>
 <body>
 {HEADER}
 
 <main>
 <section class="hero">
-  <span class="ph-label">Video: bilder/startseite-video.webp</span>
-  <!-- Header-Animation: animiertes WebP (läuft sofort und dauerhaft in Schleife, nicht anhaltbar); am Handy die kleinere Datei -->
-  <picture>
-    <source media="(max-width: 860px)" srcset="bilder/startseite-video-mobil.webp" type="image/webp">
-    <img class="hero-media" src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()">
+  <span class="ph-label">Video: bilder/startseite-video.mp4</span>
+  <!-- Header-Video: läuft sofort, stumm und dauerhaft in Schleife, ohne Bedienelemente (nicht anhaltbar) -->
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture disableremoteplayback>
+    <source src="bilder/startseite-video.mp4" type="video/mp4">
+  </video>
+  <!-- Notlösung: blockiert ein Gerät das Autoplay (z. B. Stromsparmodus), zeigt video.js stattdessen diese animierte WebP-Datei -->
+  <picture class="hero-ersatz" hidden>
+    <source media="(max-width: 860px)" data-srcset="bilder/startseite-video-mobil.webp" type="image/webp">
+    <img class="hero-media" data-src="bilder/startseite-video.webp" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
   </picture>
   <div class="hero-content">
     <h1>KjG-Gonsenheim</h1>

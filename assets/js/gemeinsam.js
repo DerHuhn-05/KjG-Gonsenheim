@@ -48,14 +48,14 @@ window.KJG = (function () {
     else document.addEventListener("DOMContentLoaded", start);
   };
 
-  // „Weiter scrollen“ (Scrollytellings): klickt man darauf, scrollt die Seite langsam los und wird immer schneller bis zum Ende des Abschnitts.
+  // „Überspringen“ (Scrollytellings): klickt man darauf, scrollt die Seite langsam los und wird immer schneller bis zum Ende des Abschnitts.
   // Berührung, Mausrad oder Taste brechen das Scrollen ab. Bei „Bewegung reduzieren“ springt die Seite direkt ans Ende.
   let laeuft = false;
   const beschleunigtBis = (ziel) => {
     const start = window.scrollY, weg = ziel - start;
     if (weg <= 0 || laeuft) return;
     if (ruhig) { window.scrollTo(0, ziel); return; }
-    const dauer = 750;   // ms: das ganze Scrollen dauert insgesamt 0,75 Sekunden (langsamer Start, dann immer schneller)
+    const dauer = 1000;   // ms: das ganze Scrollen dauert insgesamt 1 Sekunde (langsamer Start, dann immer schneller)
     const t0 = performance.now();
     laeuft = true;
     const stopp = () => { laeuft = false; };

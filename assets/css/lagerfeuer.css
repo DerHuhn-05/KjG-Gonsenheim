@@ -75,7 +75,7 @@
   .sub .feuer-vor, .sub .feuer-chips, .sub .feuer-lied { display: none; }
   .sub .feuer-name { font-size: 12px; }
   .sub .feuer-dots { gap: 4px; bottom: 104px; }
-  .sub .feuer .scroll-hinweis { top: auto; right: auto; left: 50%; bottom: 40px; transform: translateX(-50%); }   /* Handy: „Weiter scrollen“ mittig unter den Nummern */
+  .sub .feuer .scroll-hinweis { top: auto; right: auto; left: 50%; bottom: 40px; transform: translateX(-50%); }   /* Handy: „Überspringen“ mittig unter den Nummern */
   .sub .feuer-dots button { width: 30px; height: 30px; font-size: 13px; }
   .sub .feuer-dots .feuer-seg, .sub .feuer-dots .feuer-seg.an { width: 28px; height: 28px; }
   .sub .feuer-dots .feuer-pfeil { width: 38px; height: 38px; }

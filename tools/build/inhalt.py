@@ -419,7 +419,7 @@ def zahlen_tag(seite):
     inner = "\n".join(f'  <span icon="{i}" zahl="{z}">{d}</span>' for i, z, d, e in ZAHLEN[seite])
     return f"<kjg-zahlen>\n{inner}\n</kjg-zahlen>"
 
-reg("Weiter scrollen", "Keep scrolling")
+reg("Überspringen", "Skip")
 
 # ============================ Team: Lagerfeuer-Scrollytelling ============================
 # je Person in TEAM-Reihenfolge: (Stichworte DE, Stichworte EN, Lieblingslied)
@@ -441,7 +441,7 @@ FEUER_INTRO = (t("Komm ans Feuer", "Come to the fire"),
                  "Sit down with us. Around the campfire everyone briefly tells what they do at the KjG and what they enjoy most about it. Just keep scrolling to get to know our team."))
 FEUER_ERZAEHLT = t("Erzählt am Feuer", "Told around the fire")
 FEUER_LIED = t("Lieblingslied am Feuer", "Favourite campfire song")
-reg("Weiter scrollen", "Keep scrolling")
+reg("Überspringen", "Skip")
 reg("Lagerfeuer", "Campfire")
 
 # Hilfe für Tansania: Alt-Texte und Seitentitel

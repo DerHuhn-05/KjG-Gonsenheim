@@ -23,7 +23,7 @@
      kjg-hero (klasse, bild, bild-alt)  Seitenkopf mit Bild; Kind: h1
      kjg-zahlen                         Zahlenband mit drei Kennzahlen; Kinder: <span icon="uhr" zahl="72">Beschriftung</span>
      kjg-kontakt                        Kontaktband am Seitenende (Formular, Mail, Instagram); optional Attribut formular="kontakt.html?thema=…" und nur-formular (dann ohne Mail und Instagram), Kinder h2, p für eigenen Titel/Text
-     kjg-scrollhinweis                  „Weiter scrollen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
+     kjg-scrollhinweis                  „Überspringen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
      kjg-hero-split (klasse, bild, bild-alt)   Seitenkopf geteilt (Bild | Petrol); Kinder: h1, p, a.btn
    ===================================================================== */
 (function () {
@@ -303,7 +303,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
 
   // ---- Scroll-Hinweis --------------------------------------------------------------------------------------
   function scrollhinweis() {
-    return vorlage(`<button type="button" class="scroll-hinweis"><span>${T("Weiter scrollen", "Keep scrolling")}</span><img src="${BASIS}icons/pfeil-unten-weiss.svg" width="22" height="25" alt=""></button>`);
+    return vorlage(`<button type="button" class="scroll-hinweis"><span>${T("Überspringen", "Skip")}</span><img src="${BASIS}icons/pfeil-unten-weiss.svg" width="22" height="25" alt=""></button>`);
   }
 
   // ---- Ausführen -----------------------------------------------------------------------------------------

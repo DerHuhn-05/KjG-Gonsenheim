@@ -551,7 +551,7 @@ h1, h2, h3, h4, h5, h6, .faq-item summary { color: var(--teal); }
 .z-feature.solo .text, .z-feature.solo.reverse .text { width: max-content; max-width: 100%; padding-left: 0; }
 @media (max-width: 960px) { .z-feature.solo, .z-feature.solo.reverse { justify-items: start; } .z-feature.solo .text { width: auto; } }
 
-/* ---------- Hinweis „Weiter scrollen“ in den Scrollytellings (Zela-Zeitleiste, Karte); Sichtbarkeit und Lage setzt main.js ---------- */
+/* ---------- Hinweis „Überspringen“ in den Scrollytellings (Zela-Zeitleiste, Karte); Sichtbarkeit und Lage setzt main.js ---------- */
 .scroll-hinweis { position: absolute; right: 24px; padding: 8px 16px 10px; background: var(--teal); top: 20px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 6px;
   color: var(--white); font: 600 20px/1 var(--i); letter-spacing: .02em; border: 0; cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .25s ease, background .2s ease; }
 .scroll-hinweis { padding: 12px 24px 14px; gap: 8px; }

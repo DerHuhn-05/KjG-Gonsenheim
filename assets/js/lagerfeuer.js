@@ -15,7 +15,7 @@ KJG.beiBereit(() => {
   const NAME_ABSTAND = 44;                     // px vom Namen der aktiven Person bis zur Kachel (Handy)
   const KOMPAKT_UNTER = 0.4;                   // Handy: bleibt weniger als 40 % der Höhe für die Szene, entfällt das Zitat
   const FEUER_ANTEIL = 0.55;                   // Handy: das Feuer ist etwa 55 % so hoch wie der Platz über der Kachel
-  const HINWEIS_BIS = 0.97;                    // „Weiter scrollen“ blendet am Ende aus
+  const HINWEIS_BIS = 0.97;                    // „Überspringen“ blendet am Ende aus
   const GRUPPE_START = { lagerleitung: 0, planungsleitung: 3, pfarrleitung: 6 };   // Sprungmarken → erste Person der Gruppe
 
   const ring = feuer.querySelector(".feuer-ring");
@@ -106,7 +106,7 @@ KJG.beiBereit(() => {
     bahn.style.height = 2 * ry + "px";
   };
 
-  let hinweis = null;   // „Weiter scrollen“ erzeugt module.js – erst bei Bedarf suchen
+  let hinweis = null;   // „Überspringen“ erzeugt module.js – erst bei Bedarf suchen
   const bewegen = () => {
     const rahmen = feuer.getBoundingClientRect();
     const p = KJG.klemmen((kopf - rahmen.top) / Math.max(1, rahmen.height - hoehe));

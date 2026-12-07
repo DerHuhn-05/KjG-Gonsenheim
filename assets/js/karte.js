@@ -121,6 +121,6 @@ KJG.beiBereit(() => {
   KJG.beimScrollen(bewegen);
   window.addEventListener("load", () => { messen(); bewegen(); });
   KJG.beiBreitenAenderung(() => { messen(); bewegen(); });
-  const hinweis = sektion.querySelector(".scroll-hinweis");   // „Weiter scrollen“ bleibt bis zum Ende stehen
+  const hinweis = sektion.querySelector(".scroll-hinweis");   // „Überspringen“ bleibt bis zum Ende stehen
   if (hinweis) hinweis.style.opacity = 1;
 });

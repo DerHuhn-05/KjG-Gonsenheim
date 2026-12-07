@@ -9,7 +9,7 @@ def normalize(html):
 def tokens(html):
     return TAG.split(normalize(html))
 def key(text):
-    return re.sub(r'\s+', ' ', text.replace(LS, ' ')).strip()
+    return re.sub(r'\s+', ' ', text.replace(LS, ' ').replace('&shy;', '')).strip()
 def translatable(text):
     k = key(text)
     if not k or SKIP_RE.match(k): return False

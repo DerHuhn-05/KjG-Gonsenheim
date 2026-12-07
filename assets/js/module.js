@@ -112,7 +112,7 @@
   // ---- Footer --------------------------------------------------------------------------------------------
   function footer() {
     const extern = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-    const mail = `<a href="mailto:${MAIL}">kjg.mainzgonsenheim@<wbr>gmail.com</a>`;
+    const mail = `<a href="mailto:${MAIL}"><span class="z">kjg.mainzgonsenheim@</span><span class="z">gmail.com</span></a>`;
     return vorlage(`<footer class="site-footer">
   <div class="grid">
     <div class="brand"><a href="startseite.html"><img class="footer-logo" src="${BASIS}assets/img/logo-icon.svg" width="192" height="190" alt="${T("KjG Logo – zur Startseite", "KjG logo – to the home page")}"></a></div>

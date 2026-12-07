@@ -715,13 +715,17 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 
 /* Zeilenumbrüche setzt der Browser selbst: Überschriften ausgewogen, Fließtext ohne Einzelwort am Ende, lange Wörter trennen sich selbst */
 h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
-p, li, blockquote { text-wrap: pretty; }
 .z, .adr span { display: block; }
-/* Desktop: Textspalten haben jetzt feste Höchstbreiten statt fester Umbrüche */
-.z-hero .intro { max-width: 40%; }
-.z-hero .right p { max-width: 30em; }
-.z-feature .body, .sub .feature .body { max-width: 34em; }
+/* Desktop: Textspalten haben Höchstbreiten statt fester Umbrüche (Werte so gewählt, dass die Zeilen wie im Entwurf fallen) */
+.z-hero .intro { max-width: 30em; }
+.z-hero .right p { max-width: 22em; }
+.z-feature .body { max-width: 27.5em; }
+.sub .feature .body { max-width: 24em; }
 .z-quote blockquote p { max-width: 20em; }
-.sub .hero-split p { max-width: 36em; }
-.sub .event-tile p, .card-text { max-width: 30em; }
-@media (min-width: 861px) { .z-hero .right, .sub .hero-split .content { padding-right: 56px; box-sizing: border-box; } }
+.sub .hero-split p { max-width: 20em; }
+.sub .event-tile p { max-width: 24em; }
+.card-text { max-width: 22em; }
+@media (min-width: 861px) { .about p { width: 880px; }
+  .z-hero .right, .sub .hero-split .content { padding-right: 56px; box-sizing: border-box; } }
+/* Zweizeilige Überschriften wie im Entwurf: schmale Höchstbreite, lange Wörter trennen sich an &shy; */
+.zw { display: inline-block; max-width: var(--zb, 6em); }

@@ -91,7 +91,7 @@ html = f'''<!DOCTYPE html>
   <div class="wrap">
     <h2>Über uns</h2>
     <p>Wer im Mainzer Stadtteil Gonsenheim lebt oder mit ihm verbunden ist, kennt die legendären Sommerzeltlager. Jedes Jahr brechen wir zu einem spannenden Abenteuer auf. Neben zahlreichen Gruppenkinderaktionen findet zudem jährlich unser "Monsterwochenende" statt. Doch das ist lange noch nicht alles! Neugierig?</p>
-    <a class="more-link" href="ueber-uns.html">{RIGHT_W}<span>{LINK_MEHR}</span></a>
+    <a class="more-link" href="ueber-uns.html">{RIGHT_W.replace("pfeil-rechts-weiss.svg", "pfeil-rechts.svg")}<span>{LINK_MEHR}</span></a>
   </div>
 </section>
 

@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inhalt import SEITE_URL
 root = sys.argv[1]
 basis = SEITE_URL if SEITE_URL.endswith("/") else SEITE_URL + "/"
-seiten = sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, "*.html")))
+seiten = sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, "*.html")) if os.path.basename(p) != "404.html")
 # index.html ist die Hauptadresse der Website ohne Dateinamen
 def adresse(sprache, f):
     pfad = ("en/" if sprache == "en" else "") + ("" if f == "index.html" and sprache == "de" else f)

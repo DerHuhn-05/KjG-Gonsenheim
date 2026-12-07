@@ -8,7 +8,7 @@ KJG.beiBereit(() => {
   // Text der Menüpunkte merken – das CSS reserviert damit die Breite der fetten Schrift (aktiver Punkt springt nicht)
   document.querySelectorAll(".main-nav a").forEach((a) => { a.dataset.t = a.textContent; });
 
-  const pruefen = () => header.classList.toggle("scrolled", window.scrollY > SCHWELLE || header.classList.contains("open"));
+  const pruefen = () => header.classList.toggle("scrolled", window.scrollY > SCHWELLE || header.classList.contains("open") || document.body.classList.contains("fehlerseite"));   // 404-Seite: Leiste immer petrolfarben (kein Bild darunter)
   KJG.beimScrollen(pruefen);
 
   const knopf = document.querySelector(".menu-toggle");

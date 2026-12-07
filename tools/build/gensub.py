@@ -30,13 +30,13 @@ def br(*lines):
 
 FOOTER = TAG_FOOTER
 
-def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische junge Gemeinde", extra_css="", extra_js=(), body_cls=""):
+def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische junge Gemeinde", extra_css="", extra_js=(), body_cls="", head_vor=""):
     html = f'''<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} – KjG Mainz-Gonsenheim</title>
+{head_vor}  <title>{title} – KjG Mainz-Gonsenheim</title>
   <meta name="description" content="{desc}">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -493,5 +493,34 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
             assert alt in body, alt
             body = body.replace(alt, neu)
     page(f, t, "", body)
+
+
+import inhalt as _inhalt
+_t = _inhalt.t   # (t wird oben als Schleifenvariable überschrieben)
+_inhalt.reg("Seite nicht gefunden – KjG Mainz-Gonsenheim", "Page not found – KjG Mainz-Gonsenheim")
+_inhalt.reg("Diese Seite gibt es nicht.", "This page does not exist.")
+# ===================== 404-Seite (GitHub Pages zeigt sie bei jeder unbekannten Adresse) =====================
+# Die Seite kann unter beliebig tiefen Pfaden erscheinen, deshalb setzt ein kleines Skript als Erstes <base> auf die Hauptadresse der Website
+# (Projektseite auf github.io: /Projektname/, eigene Domain: /; englische Version: zusätzlich en/). Danach stimmen alle relativen Links.
+BASE_404 = """  <meta name="robots" content="noindex">
+  <script>(function(){var h=location.hostname,r=/\\.github\\.io$/.test(h)?"/"+(location.pathname.split("/")[1]||"")+"/":"/";if(document.documentElement.lang==="en")r+="en/";document.write('<base href="'+r.replace("//","/")+'">')})()</script>
+"""
+F404_LINKS = [("zela-2027.html", _t("Zela 2027", "Zela 2027")), ("events.html", _t("Angebote", "Offers")), ("soziale-aktionen.html", _t("Soziale Aktionen", "Social projects")),
+              ("team.html", _t("Team", "Team")), ("faq.html", _t("FAQ", "FAQ")), ("kontakt.html", _t("Kontakt", "Contact"))]
+page("404.html", "Seite nicht gefunden", "", f'''<main class="fehler">
+  <div class="wrap">
+    <div class="fehler-text">
+      <!-- ÜBERSCHRIFT bearbeiten -->
+      <h1>{_t("Hoppla, falsch abgebogen!", "Oops, wrong turn!")}</h1>
+      <!-- TEXT bearbeiten (Zeilenumbrüche passieren automatisch) -->
+      <p>{_t("Diese Seite gibt es nicht (mehr) oder die Adresse stimmt nicht ganz. Kein Problem – von hier findest du zurück ins Lager.", "This page does not exist (any more) or the address is not quite right. No problem – from here you can find your way back to camp.")}</p>
+      <a class="fehler-btn" href="startseite.html">{_t("Zur Startseite", "Back to the home page")}</a>
+      <ul class="fehler-links" aria-label="{_t("Beliebte Seiten", "Popular pages")}">
+{chr(10).join(f'        <li><a href="{h}">{l}</a></li>' for h, l in F404_LINKS)}
+      </ul>
+    </div>
+    <img class="fehler-bild" src="assets/img/seite-verirrt.svg" width="560" height="330" alt="{_t("Illustration: ein Zelt und ein Wegweiser, der in die falsche Richtung zeigt", "Illustration: a tent and a signpost pointing the wrong way")}">
+  </div>
+</main>''', desc="Diese Seite gibt es nicht.", body_cls=" fehlerseite", head_vor=BASE_404)
 
 print("ok", sum(len(v) for v in REG.values()), "Bildflächen")

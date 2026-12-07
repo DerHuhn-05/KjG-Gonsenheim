@@ -1,7 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img" aria-label="Zelt mit Wegweiser im Nebel">
+  <style>
+    .w1, .w2 { animation: schweben 9s ease-in-out infinite alternate; }
+    .w2 { animation-duration: 12s; animation-delay: -4s; }
+    @keyframes schweben { from { transform: translate(-16px, 0); } 50% { transform: translate(2px, -6px); } to { transform: translate(18px, 2px); } }
+    .schild { transform-origin: 407px 0; animation: drehen 5s ease-in-out infinite; }
+    @keyframes drehen { 0% { transform: scaleX(1); } 10% { transform: scaleX(0); } 20% { transform: scaleX(-1); } 30% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .w1, .w2, .schild { animation: none; } }
+  </style>
   <ellipse cx="280" cy="296" rx="250" ry="16" fill="#007576" opacity=".12"/>
   <!-- Wolken -->
-  <g fill="#007576" opacity=".14"><rect x="60" y="50" width="120" height="22" rx="11"/><rect x="92" y="34" width="70" height="22" rx="11"/><rect x="380" y="78" width="130" height="22" rx="11"/><rect x="412" y="62" width="76" height="22" rx="11"/></g>
+  <g class="w1" fill="#007576" opacity=".14"><rect x="60" y="50" width="120" height="22" rx="11"/><rect x="92" y="34" width="70" height="22" rx="11"/></g>
+  <g class="w2" fill="#007576" opacity=".14"><rect x="380" y="78" width="130" height="22" rx="11"/><rect x="412" y="62" width="76" height="22" rx="11"/></g>
   <!-- Zelt -->
   <path d="M110 288 L215 118 L320 288 Z" fill="#007576"/>
   <path d="M215 118 L320 288 L262 288 L215 190 Z" fill="#005f60"/>
@@ -11,10 +20,10 @@
   <path d="M110 288 H320" stroke="#005f60" stroke-width="5" stroke-linecap="round"/>
   <!-- Wegweiser -->
   <rect x="402" y="104" width="10" height="190" rx="4" fill="#8a6a4a"/>
-  <path d="M346 126 H452 L474 143 L452 160 H346 Z" fill="#F05B83"/>
+  <g class="schild"><path d="M346 126 H452 L474 143 L452 160 H346 Z" fill="#F05B83"/>
   <path d="M468 184 H362 L340 201 L362 218 H468 Z" fill="#fff" stroke="#007576" stroke-width="3"/>
   <text x="400" y="149" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">404</text>
-  <text x="408" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#007576">?</text>
+  <text x="408" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#007576">?</text></g>
   <!-- Fußspuren -->
   <g fill="#007576" opacity=".35"><ellipse cx="352" cy="290" rx="7" ry="4"/><ellipse cx="336" cy="284" rx="7" ry="4"/><ellipse cx="368" cy="296" rx="7" ry="4"/></g>
 </svg>

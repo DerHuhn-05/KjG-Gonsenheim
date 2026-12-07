@@ -505,8 +505,6 @@ _inhalt.reg("Diese Seite gibt es nicht.", "This page does not exist.")
 BASE_404 = """  <meta name="robots" content="noindex">
   <script>(function(){var h=location.hostname,r=/\\.github\\.io$/.test(h)?"/"+(location.pathname.split("/")[1]||"")+"/":"/";if(document.documentElement.lang==="en")r+="en/";document.write('<base href="'+r.replace("//","/")+'">')})()</script>
 """
-F404_LINKS = [("zela-2027.html", _t("Zela 2027", "Zela 2027")), ("events.html", _t("Angebote", "Offers")), ("soziale-aktionen.html", _t("Soziale Aktionen", "Social projects")),
-              ("team.html", _t("Team", "Team")), ("faq.html", _t("FAQ", "FAQ")), ("kontakt.html", _t("Kontakt", "Contact"))]
 page("404.html", "Seite nicht gefunden", "", f'''<main class="fehler">
   <div class="wrap">
     <div class="fehler-text">
@@ -515,9 +513,6 @@ page("404.html", "Seite nicht gefunden", "", f'''<main class="fehler">
       <!-- TEXT bearbeiten (Zeilenumbrüche passieren automatisch) -->
       <p>{_t("Diese Seite gibt es nicht (mehr) oder die Adresse stimmt nicht ganz. Kein Problem – von hier findest du zurück ins Lager.", "This page does not exist (any more) or the address is not quite right. No problem – from here you can find your way back to camp.")}</p>
       <a class="fehler-btn" href="startseite.html">{_t("Zur Startseite", "Back to the home page")}</a>
-      <ul class="fehler-links" aria-label="{_t("Beliebte Seiten", "Popular pages")}">
-{chr(10).join(f'        <li><a href="{h}">{l}</a></li>' for h, l in F404_LINKS)}
-      </ul>
     </div>
     <img class="fehler-bild" src="assets/img/seite-verirrt.svg" width="560" height="330" alt="{_t("Illustration: ein Zelt und ein Wegweiser, der in die falsche Richtung zeigt", "Illustration: a tent and a signpost pointing the wrong way")}">
   </div>

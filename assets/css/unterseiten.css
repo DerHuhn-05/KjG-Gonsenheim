@@ -506,11 +506,7 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .fehler p { margin-top: 20px; font: 400 22px/1.5 var(--i); }
 .fehler-btn { display: inline-block; margin-top: 32px; padding: 16px 36px; border-radius: 999px; background: var(--teal); color: var(--white); font: 600 22px/1 var(--i); transition: background .2s; }
 @media (hover: hover) { .fehler-btn:hover { background: #005f60; text-decoration: underline; text-underline-offset: 5px; } }
-.fehler-btn:focus-visible, .fehler-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.fehler-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 36px; padding: 0; list-style: none; }
-.fehler-links a { font: 600 19px/1.6 var(--i); color: var(--teal); }
-.fehler-links a::before { content: "→ "; color: var(--accent); }
-@media (hover: hover) { .fehler-links a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 2px; } }
+.fehler-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .fehler-bild { flex: 0 1 560px; width: 100%; max-width: 560px; height: auto; }
 @media (max-width: 860px) {
   .fehler { padding: 120px 0 72px; }

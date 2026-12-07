@@ -14,9 +14,6 @@ KJG.beiBereit(() => {
     ".feature > .text", ".feature > .media",
     ".prose > *",
   ];
-  const BREIT = 0.6;                 // Elemente breiter als 60 % des Fensters kommen von unten
-  const SCHMALES_FENSTER = 700;      // px – darunter kommt alles von unten
-  const LINKS_BIS = 0.45, RECHTS_AB = 0.55;   // Lage der Elementmitte im Fenster → Einflugrichtung
   const VERSATZ_MS = 90, MAX_VERSATZ = 5;     // Geschwister starten leicht nacheinander (höchstens 5 Stufen)
   const SICHTBAR_RAND = "0px 0px 18% 0px";   // startet schon, wenn das Element noch 18 % der Fensterhöhe unterhalb des Bildes ist – es fliegt ein, bevor man es erwartet
   const SPRUNG_START_MS = 150, SPRUNG_VERSATZ_MS = 80;
@@ -24,16 +21,10 @@ KJG.beiBereit(() => {
   // Handy: dort ist .text „display: contents“ – dann fliegen Überschrift und Absätze einzeln ein
   const elemente = [...new Set(document.querySelectorAll(EINFLIEGEN.join(",")))].flatMap((el) => (getComputedStyle(el).display === "contents" ? [...el.children] : [el]));
   const vw = window.innerWidth;
-  const richtung = (rahmen) => {
-    const mitte = rahmen.left + rahmen.width / 2;
-    if (rahmen.width > vw * BREIT || vw < SCHMALES_FENSTER) return "up";
-    if (mitte < vw * LINKS_BIS) return "left";
-    if (mitte > vw * RECHTS_AB) return "right";
-    return "up";
-  };
+  const richtung = () => "up";   // Texte und Bilder kommen immer von unten, nie von der Seite
   const geschwister = new Map();
   for (const el of elemente) {
-    el.dataset.reveal = richtung(el.getBoundingClientRect());
+    el.dataset.reveal = richtung();
     const n = geschwister.get(el.parentElement) || 0;
     geschwister.set(el.parentElement, n + 1);
     el.style.setProperty("--reveal-delay", Math.min(n, MAX_VERSATZ) * VERSATZ_MS + "ms");

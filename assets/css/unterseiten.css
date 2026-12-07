@@ -485,12 +485,12 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 @media (max-width: 960px) { .sub .f-schalter span { padding: 11px 6px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .sub .f-schalter span { transition: none; } }
 
-/* Texte der Geschichte gleiten leicht von der Seite herein wie auf der Zela-Seite: der kommende Absatz startet etwas außen (auf der Textseite) und kommt, sobald er aktiv wird */
+/* Texte der Geschichte fliegen von unten herein: der kommende Absatz startet etwas außen (auf der Textseite) und kommt, sobald er aktiv wird */
 .sub .story-schritt { transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .sub .story-schritte { overflow-x: clip; }
-.sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(56px); }
-.sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(-56px); }
-@media (max-width: 960px) { .sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen), .sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateX(32px); } }
+.sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateY(56px); }
+.sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateY(56px); }
+@media (max-width: 960px) { .sub .story.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen), .sub .story.links.aktiv .story-schritt:not(.an):not(.davor):not(.gesehen) { transform: translateY(32px); } }
 @media (prefers-reduced-motion: reduce) { .sub .story-schritt { transition: none; transform: none !important; } }
 
 /* Angebote: Absätze der Geschichte fliegen von unten ein; die übrigen Absätze werden nicht mehr blass */

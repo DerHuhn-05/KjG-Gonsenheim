@@ -102,4 +102,15 @@ unbekannt = sorted(f for f in vorhanden if f not in bekannt)
 if unbekannt:
     L += ["## Dateien im Ordner, die keine Seite verwendet", "", "Falsch geschrieben (Endung klein?) oder nicht mehr gebraucht:", ""] + [f"- `{f}`" for f in unbekannt] + [""]
 open(os.path.join(root, "bilder", "README.md"), "w", encoding="utf-8").write("\n".join(L).rstrip("\n") + "\n")
+# Liste der vorhandenen Bilder in bilder.js eintragen: so fragt der Browser nur Dateien an, die es wirklich gibt (statt acht Endungen zu raten)
+import json
+liste = {}
+for f in sorted(vorhanden):
+    stamm, _, endung = f.rpartition(".")
+    if endung.lower() in ("jpg", "jpeg", "png", "webp") and stamm: liste[stamm] = endung
+bj = os.path.join(root, "assets/js/bilder.js")
+t = open(bj, encoding="utf-8").read()
+zeile = "window.KJG_BILDER = " + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";   // AUTOMATISCH von tools/build/genbilder.py – nicht von Hand ändern\n"
+t = zeile + t.split("\n", 1)[1] if t.startswith("window.KJG_BILDER") else zeile + t
+open(bj, "w", encoding="utf-8").write(t)
 print("ok Bilderliste:", gesamt, "Bilder,", fertig, "vorhanden")

@@ -108,6 +108,19 @@ html.menu-offen { overflow: hidden; }
 /* ---------- Bildflächen ---------- */
 .media { position: relative; overflow: hidden; }
 .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Lazy Loading: solange ein Bild lädt, schimmert eine Skeleton-Fläche; danach blendet das Bild weich ein (nur opacity/transform) */
+[data-bild] img { opacity: 0; transition: opacity .5s ease; }
+[data-bild].geladen img { opacity: 1; }
+[data-bild].geladen .ph-label { display: none; }
+.media[data-bild]:not(.geladen):not(.fehlt)::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.35) 50%, transparent 80%); transform: translateX(-100%); animation: skelett 1.4s ease-in-out infinite; }
+@keyframes skelett { to { transform: translateX(100%); } }
+/* Ladebildschirm: bis module.js die Seite aufgebaut hat (html.bereit); die Animation blendet ihn zur Sicherheit nach 3 s auch ohne aus */
+html.js:not(.bereit)::before { content: ""; position: fixed; inset: 0; z-index: 9999; background: var(--white, #fff); }
+html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 3px solid rgba(0,0,0,.12); border-top-color: var(--accent); border-radius: 50%; animation: lader 0.8s linear infinite; }
+@keyframes lader { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .media[data-bild]:not(.geladen):not(.fehlt)::after, html.js:not(.bereit)::after { animation: none; } [data-bild] img { transition: none; } }
 .ph-label { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center;
   font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgba(0,0,0,.28); pointer-events: none; }
 .tile .ph-label { color: rgba(255,255,255,.35); }

@@ -153,7 +153,11 @@
   function bild(el) {
     const name = attr(el, "name", "");
     const lazy = el.hasAttribute("eager") ? "" : ' loading="lazy"';
-    return vorlage(`<div class="${esc(attr(el, "klasse", "media"))}"><span class="ph-label">bilder/${esc(name)}.jpg</span><img src="${BASIS}bilder/${esc(name)}.jpg" data-base="${BASIS}bilder/${esc(name)}" alt="${esc(attr(el, "alt", ""))}"${lazy} onerror="kjgBild(this)"></div>`);
+    const klasse = esc(attr(el, "klasse", "media"));
+    // bilder.js kennt die vorhandenen Dateien: fehlt das Bild, bleibt nur der Platzhalter (keine unnötige Anfrage)
+    const liste = window.KJG_BILDER, endung = liste ? liste[name] : "jpg";
+    const img = endung ? `<img src="${BASIS}bilder/${esc(name)}.${endung}" data-base="${BASIS}bilder/${esc(name)}" alt="${esc(attr(el, "alt", ""))}"${lazy} decoding="async" onload="this.parentNode.classList.add('geladen')" onerror="kjgBild(this)">` : "";
+    return vorlage(`<div class="${klasse}${endung ? "" : " fehlt"}" data-bild><span class="ph-label">bilder/${esc(name)}.jpg</span>${img}</div>`);
   }
   const bildTag = (el, eager) => `<kjg-bild name="${esc(attr(el, "bild", ""))}" alt="${esc(attr(el, "bild-alt", ""))}"${eager ? " eager" : ""}></kjg-bild>`;
 
@@ -316,6 +320,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
       tags.forEach((el) => { if (el.isConnected) el.replaceWith(MODULE[el.localName](el)); });
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ausfuehren);
-  else ausfuehren();
+  function bereit() { ausfuehren(); document.documentElement.classList.add("bereit"); }   // „bereit“ blendet den Ladebildschirm aus
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bereit);
+  else bereit();
 })();

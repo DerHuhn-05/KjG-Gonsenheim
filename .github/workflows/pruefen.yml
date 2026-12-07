@@ -25,6 +25,9 @@ jobs:
           node-version: "22"
           cache: npm
 
+      - name: Werkzeuge installieren (esbuild bündelt CSS/JS)
+        run: npm ci
+
       - name: Seiten neu bauen (bricht bei fehlender Übersetzung ab)
         run: sh tools/build/bauen.sh
 
@@ -38,7 +41,6 @@ jobs:
 
       - name: Playwright installieren
         run: |
-          npm ci
           npx playwright install --with-deps chromium
 
       - name: Alle Seiten im Browser prüfen

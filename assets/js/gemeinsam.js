@@ -73,7 +73,9 @@ window.KJG = (function () {
     if (!knopf || parseFloat(getComputedStyle(knopf).opacity) < 0.5) return;
     const szene = knopf.closest(".karte-sektion, .feuer");
     if (!szene) return;
-    beschleunigtBis(Math.floor(szene.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));   // Ende des Scrollytellings
+    // Ziel: etwas hinter dem Ende des Scrollytellings (40 % der Fensterhöhe), damit man sieht, dass es danach weitergeht
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    beschleunigtBis(Math.min(maxY, Math.floor(szene.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + window.innerHeight * 0.4)));
   });
 
   return { ruhig, en, basis, T, klemmen, handy, kopfHoehe, beimScrollen, beiBreitenAenderung, beiBereit, beschleunigtBis };

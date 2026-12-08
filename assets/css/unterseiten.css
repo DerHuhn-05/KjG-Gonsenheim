@@ -515,3 +515,6 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
   .fehler h1 { font-size: 38px; }
   .fehler p { font-size: 18px; }
 }
+
+/* 404: Kopfzeile sichtbar, aber nicht anklickbar */
+.fehlerseite .site-header, .fehlerseite .site-header * { pointer-events: none; cursor: default; }

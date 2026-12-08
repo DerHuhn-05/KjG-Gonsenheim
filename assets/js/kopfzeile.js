@@ -4,6 +4,8 @@ KJG.beiBereit(() => {
   const SCHWELLE = 10;   // ab so vielen Pixeln Scrollweg wird die Kopfzeile Petrol
   const header = document.querySelector(".site-header");
   if (!header) return;
+  // 404-Seite: Kopfzeile nur zeigen, nicht bedienbar (kein Klick, kein Tastaturfokus)
+  if (document.body.classList.contains("fehlerseite")) header.setAttribute("inert", "");
 
   // Text der Menüpunkte merken – das CSS reserviert damit die Breite der fetten Schrift (aktiver Punkt springt nicht)
   document.querySelectorAll(".main-nav a").forEach((a) => { a.dataset.t = a.textContent; });

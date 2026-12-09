@@ -4,7 +4,7 @@
 <div class="container prose">
   <div class="notice">
     <strong>Muster mit Platzhaltern</strong>
-    Gelb markierte Angaben <span class="ph">[so]</span> bitte ersetzen. Als katholischer Jugendverband gilt für die KjG in der Regel das <em>Gesetz über den Kirchlichen Datenschutz (KDG)</em> statt der DSGVO. Bitte mit Pfarrei bzw. Diözesanverband klären, welches Recht gilt, und die Erklärung vor der Veröffentlichung von der zuständigen Stelle prüfen lassen. Dieser Hinweis kann danach gelöscht werden.
+    Gelb markierte Angaben <span class="ph">[so]</span> bitte ergänzen und die Erklärung vor der Veröffentlichung von der zuständigen Stelle prüfen lassen (z.&nbsp;B. Pfarrbüro, Diözesanverband oder Datenschutzbeauftragte*r). Dieser Hinweis kann danach gelöscht werden.
   </div>
 
   <ul class="toc">
@@ -25,65 +25,65 @@
 
   <h2 id="verantwortlich">1. Verantwortliche Stelle</h2>
   <address>
-    <span class="z"><span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim / KjG Diözesanverband Mainz e.&nbsp;V.]</span></span>
-    <span class="z">für die KjG Mainz-Gonsenheim</span>
-    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">KjG Gonsenheim e.&nbsp;V.</span>
+    <span class="z">Pfarrer-Grimm-Straße 1</span>
     <span class="z">55124 Mainz</span>
     <span class="z">E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a></span>
   </address>
-  <p>Vertreten durch: <span class="ph">[Vor- und Nachname, Funktion]</span></p>
+  <p>Vertreten durch: Vorstand Samuel Burkhart</p>
 
   <h2 id="dsb">2. Datenschutzbeauftragte*r</h2>
-  <address>
-    <span class="z"><span class="ph">[Name der/des zuständigen Datenschutzbeauftragten, z.&nbsp;B. betriebliche*r Datenschutzbeauftragte*r der Pfarrei bzw. des Bistums Mainz]</span></span>
-    <span class="z"><span class="ph">[Anschrift]</span></span>
-    <span class="z">E-Mail: <span class="ph">[E-Mail-Adresse]</span></span>
-  </address>
+  <p>Für Fragen zum Datenschutz, zu Auskunft oder Widerruf genügt eine E-Mail an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>
+  <p><span class="ph">[Falls eine Datenschutzbeauftragte bzw. ein Datenschutzbeauftragter benannt ist: Name, Anschrift und E-Mail eintragen – sonst diesen Absatz löschen]</span></p>
 
   <h2 id="grundlagen">3. Rechtsgrundlagen</h2>
-  <p>Wir verarbeiten personenbezogene Daten auf Grundlage des <span class="ph">[Gesetzes über den Kirchlichen Datenschutz (KDG) / der Datenschutz-Grundverordnung (DSGVO)]</span>, insbesondere</p>
+  <p>Als katholischer Jugendverband im Bistum Mainz unterliegen wir dem Gesetz über den Kirchlichen Datenschutz (KDG). Wir verarbeiten personenbezogene Daten insbesondere</p>
   <ul>
-    <li>aufgrund deiner Einwilligung (§ 6 Abs. 1 lit. b KDG bzw. Art. 6 Abs. 1 lit. a DSGVO),</li>
-    <li>zur Durchführung einer Veranstaltung, für die du dich angemeldet hast (§ 6 Abs. 1 lit. c KDG bzw. Art. 6 Abs. 1 lit. b DSGVO),</li>
-    <li>zur Erfüllung rechtlicher Pflichten (§ 6 Abs. 1 lit. d KDG bzw. Art. 6 Abs. 1 lit. c DSGVO),</li>
-    <li>aufgrund unseres berechtigten Interesses, z.&nbsp;B. am sicheren Betrieb dieser Website (§ 6 Abs. 1 lit. g KDG bzw. Art. 6 Abs. 1 lit. f DSGVO).</li>
+    <li>aufgrund deiner Einwilligung (§ 6 Abs. 1 lit. b und § 8 KDG),</li>
+    <li>zur Durchführung einer Veranstaltung, für die du dich angemeldet hast (§ 6 Abs. 1 lit. c KDG),</li>
+    <li>zur Erfüllung rechtlicher Pflichten (§ 6 Abs. 1 lit. d KDG),</li>
+    <li>aufgrund unseres berechtigten Interesses, z.&nbsp;B. am sicheren Betrieb dieser Website oder an Zuschüssen, die die Teilnahmebeiträge niedrig halten (§ 6 Abs. 1 lit. g KDG),</li>
+    <li>im Notfall zum Schutz lebenswichtiger Interessen (§ 11 Abs. 2 KDG).</li>
   </ul>
 
   <h2 id="hosting">4. Hosting &amp; Server-Logfiles</h2>
-  <p>Diese Website wird über <span class="ph">[Cloudflare Pages, einen Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA – Anschrift bitte prüfen]</span> bereitgestellt. Beim Aufruf der Seiten werden automatisch technische Daten verarbeitet, die dein Browser übermittelt:</p>
+  <p>Diese Website wird bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, bereitgestellt. Beim Aufruf der Seiten werden automatisch technische Daten verarbeitet, die dein Browser übermittelt:</p>
   <ul>
     <li>IP-Adresse,</li>
     <li>Datum und Uhrzeit des Zugriffs,</li>
     <li>aufgerufene Seite bzw. Datei,</li>
     <li>Browsertyp, Betriebssystem und ggf. Referrer-URL.</li>
   </ul>
-  <p>Diese Daten werden benötigt, um die Website auszuliefern und ihre Sicherheit zu gewährleisten (berechtigtes Interesse). Dabei kann eine Übermittlung in die USA stattfinden. Cloudflare ist unter dem EU-U.S. Data Privacy Framework zertifiziert <span class="ph">[bitte prüfen]</span>. Weitere Informationen: <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>. Wir selbst werten diese Daten nicht aus und führen keine Statistiken oder Nutzungsanalysen durch.</p>
+  <p>Diese Daten werden benötigt, um die Website auszuliefern und ihre Sicherheit zu gewährleisten (berechtigtes Interesse). Wir selbst werten diese Daten nicht aus und führen keine Statistiken oder Nutzungsanalysen durch.</p>
 
   <h2 id="cookies">5. Cookies &amp; Schriftarten</h2>
   <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert; beim Aufruf der Website wird keine Verbindung zu Servern Dritter (z.&nbsp;B. Google Fonts) aufgebaut.</p>
 
   <h2 id="email">6. Kontakt per E-Mail</h2>
-  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und die Angaben aus deiner Nachricht, um deine Anfrage zu beantworten. Unser E-Mail-Postfach wird bei <span class="ph">[Google Gmail, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland]</span> betrieben; dabei kann eine Verarbeitung auch in den USA erfolgen. Deine Nachrichten löschen wir, sobald sie nicht mehr benötigt werden, spätestens jedoch nach <span class="ph">[Zeitraum, z.&nbsp;B. 12 Monaten]</span>, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und die Angaben aus deiner Nachricht, um deine Anfrage zu beantworten. Unser E-Mail-Postfach wird bei Google Gmail (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) betrieben; dabei kann eine Verarbeitung auch in den USA erfolgen. Die Übermittlung ist über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln abgesichert. Deine Nachrichten löschen wir, sobald sie nicht mehr benötigt werden, spätestens jedoch nach <span class="ph">[Zeitraum, z.&nbsp;B. 12 Monaten]</span>, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
   <h2 id="anmeldung">7. Anmeldung zu Veranstaltungen</h2>
-  <p>Für die Anmeldung zu unseren Veranstaltungen (z.&nbsp;B. MoWo, 72h-Aktion, Trainee-Wochenende) nutzen wir <span class="ph">[Anmeldeformular / Tool, z.&nbsp;B. Papierformular, Google Forms, …, inkl. Anbieter und Sitz]</span>. Dabei verarbeiten wir:</p>
+  <p>Für die Anmeldung zu unseren Veranstaltungen (z.&nbsp;B. Zela, MoWo, 72h-Aktion, Trainee-Wochenende) nutzen wir ein digitales Anmeldeformular (Microsoft Forms und OneDrive, Microsoft Ireland Operations Ltd.). Microsoft kann Daten auch in den USA verarbeiten; die Übermittlung ist über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln abgesichert. Dabei verarbeiten wir:</p>
   <ul>
-    <li>Name, Geburtsdatum und Anschrift der teilnehmenden Person,</li>
-    <li>Kontaktdaten der Erziehungsberechtigten (Telefon, E-Mail) für Notfälle,</li>
-    <li>Angaben zu Allergien, Unverträglichkeiten, Medikamenten und sonstige gesundheitliche Hinweise, sofern du sie uns mitteilst,</li>
-    <li>Angaben zur Zahlung des Teilnahmebeitrags,</li>
-    <li><span class="ph">[ggf. weitere Angaben, z.&nbsp;B. Schwimmerlaubnis, Name eines mitgebrachten Freundes]</span>.</li>
+    <li>Name, Geburtsjahr, PLZ und Wohnort der teilnehmenden Person,</li>
+    <li>Name, E-Mail und Telefonnummer der Erziehungsberechtigten sowie einen Notfallkontakt,</li>
+    <li>Angaben zu Gesundheit, Allergien, Unverträglichkeiten, Medikamenten, Krankenkasse und Impfungen, sofern du sie uns mitteilst,</li>
+    <li>die Schwimmerlaubnis und, falls angegeben, den Namen eines mitgebrachten Freundes bzw. einer mitgebrachten Freundin,</li>
+    <li>Angaben zur Zahlung des Teilnahmebeitrags (Name, Betrag, Datum).</li>
   </ul>
-  <p>Diese Daten nutzen wir ausschließlich zur Planung und Durchführung der Veranstaltung sowie zur Sicherheit der Teilnehmenden. Gesundheitsdaten verarbeiten wir nur mit ausdrücklicher Einwilligung der Erziehungsberechtigten und geben sie nur an die verantwortlichen Gruppenleiter*innen weiter. Bei Zuschussanträgen (z.&nbsp;B. an <span class="ph">[Stadt Mainz / Bistum / Land]</span>) geben wir die dafür erforderlichen Daten in Teilnehmendenlisten weiter. Die Anmeldedaten löschen wir <span class="ph">[Zeitraum, z.&nbsp;B. 3 Monate nach der Veranstaltung]</span>, soweit keine Aufbewahrungspflichten (z.&nbsp;B. für Zuschussabrechnungen) entgegenstehen.</p>
+  <p>Diese Daten nutzen wir ausschließlich zur Planung und Durchführung der Veranstaltung sowie zur Sicherheit der Teilnehmenden. Gesundheitsangaben verarbeiten wir nur mit ausdrücklicher Einwilligung der Erziehungsberechtigten. Im Leitungsteam sehen sie nur die Personen, die sie für die Betreuung brauchen (Lagerleitung und zuständige Gruppenleitung). Im Notfall geben wir Gesundheitsangaben und Notfallkontakt an behandelnde Ärztinnen und Ärzte sowie an den Rettungsdienst weiter.</p>
+  <p>Für Zuschussanträge geben wir eine Teilnehmerliste mit Name, PLZ und Geburtsjahr an den Stadtjugendring Mainz und die Stadt Mainz, den Landesjugendring Rheinland-Pfalz und das Land Rheinland-Pfalz, den KjG Diözesanverband Mainz und den KjG Bundesverband weiter. Gesundheitsangaben, Kontaktdaten und Fotos gehören nicht dazu. Darüber hinaus geben wir keine Daten weiter, verkaufen keine Daten und nutzen sie nicht für Werbung.</p>
+  <p>Die Anmeldedaten löschen wir ein Jahr nach Ende der Veranstaltung; Daten von Kindern auf der Warteliste oder nach einer Absage löschen wir nach 6 Monaten. Teilnehmerlisten für Fördermittel löschen wir, sobald die Fördergeber keinen Nachweis mehr verlangen, Zahlungsbelege nach Ablauf der gesetzlichen Aufbewahrungspflicht. Alle Einzelheiten zum Zela 2027 stehen in der <a href="datenschutz-zela-2027.html">Datenschutzerklärung Zela 2027</a>.</p>
 
   <h2 id="fotos">8. Fotos &amp; Veröffentlichungen</h2>
-  <p>Bei unseren Veranstaltungen entstehen Fotos. Diese veröffentlichen wir auf dieser Website und auf unseren Social-Media-Kanälen nur, wenn eine Einwilligung der abgebildeten Person bzw. ihrer Erziehungsberechtigten vorliegt. Die Einwilligung kann jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a> widerrufen werden; wir entfernen die betreffenden Bilder dann zeitnah.</p>
+  <p>Bei unseren Veranstaltungen entstehen Fotos und Videos. Diese veröffentlichen wir nur mit Einwilligung der abgebildeten Person bzw. ihrer Erziehungsberechtigten, und zwar getrennt für unseren Instagram-Account <a href="https://www.instagram.com/kjg_gonsenheim" target="_blank" rel="noopener">@kjg_gonsenheim</a>, für diese Website und für einen Lagerfilm, der nur Teilnehmenden, ihren Eltern und Verwandten gezeigt wird. Wir nennen keine Namen, markieren keine Kinder und nutzen keine Aufnahmen für gedruckte Werbung. Aufnahmen auf Instagram und der Website entfernen wir nach 5 Jahren.</p>
+  <p>Jede Einwilligung kann jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a> widerrufen werden; wir entfernen die betreffenden Bilder dann umgehend. Weitere Einzelheiten stehen in der <a href="datenschutz-zela-2027.html">Datenschutzerklärung Zela 2027</a>.</p>
 
   <h2 id="social">9. Links zu sozialen Netzwerken</h2>
   <p>Auf dieser Website verlinken wir auf unsere Auftritte bei Instagram und Facebook (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland). Es handelt sich um einfache Links – es werden keine Inhalte oder Plugins dieser Dienste in unsere Seite eingebunden und beim bloßen Besuch unserer Website keine Daten an Meta übertragen. Erst wenn du einem Link folgst, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
 
   <h2 id="rechte">10. Deine Rechte</h2>
-  <p>Du hast im Rahmen der gesetzlichen Vorgaben das Recht auf</p>
+  <p>Nach den §§ 17 bis 23 KDG hast du das Recht auf</p>
   <ul>
     <li>Auskunft über die zu deiner Person gespeicherten Daten,</li>
     <li>Berichtigung unrichtiger Daten,</li>
@@ -91,21 +91,16 @@
     <li>Einschränkung der Verarbeitung,</li>
     <li>Datenübertragbarkeit,</li>
     <li>Widerspruch gegen die Verarbeitung, die auf unserem berechtigten Interesse beruht,</li>
-    <li>Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft.</li>
+    <li>Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft. Was bis dahin geschehen ist, bleibt rechtmäßig.</li>
   </ul>
-  <p>Wende dich dazu einfach an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a> oder an die oben genannte Datenschutzbeauftragte bzw. den oben genannten Datenschutzbeauftragten.</p>
+  <p>Wende dich dazu einfach an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>
 
   <h2 id="beschwerde">11. Beschwerderecht</h2>
-  <p>Du hast das Recht, dich bei einer Datenschutzaufsicht zu beschweren. Zuständig ist <span class="ph">[bitte die zutreffende Stelle stehen lassen und Anschrift prüfen]</span>:</p>
-  <p><span class="z"><strong>Bei Geltung des KDG:</strong></span>
-    <span class="z">Katholisches Datenschutzzentrum Frankfurt/M. KdöR</span>
-    <span class="z"><span class="ph">[Anschrift]</span></span>
-    <span class="z"><span class="ph">[Website / E-Mail]</span></span></p>
-  <p><span class="z"><strong>Bei Geltung der DSGVO:</strong></span>
-    <span class="z">Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz</span>
-    <span class="z"><span class="ph">[Anschrift]</span></span>
-    <span class="z"><span class="ph">[Website / E-Mail]</span></span></p>
+  <p>Du hast das Recht, dich bei der kirchlichen Datenschutzaufsicht zu beschweren (§ 48 KDG). Zuständig für das Bistum Mainz ist:</p>
+  <p><span class="z">Katholisches Datenschutzzentrum Frankfurt/M.</span>
+    <span class="z">E-Mail: <a href="mailto:info@kdsz-ffm.de">info@kdsz-ffm.de</a></span>
+    <span class="z"><a href="https://www.kath-datenschutzzentrum-ffm.de" target="_blank" rel="noopener">www.kath-datenschutzzentrum-ffm.de</a></span></p>
 
-  <p class="stand">Stand: <span class="ph">[Monat Jahr]</span></p>
+  <p class="stand">Stand: Dezember 2026</p>
 </div>
 </main>

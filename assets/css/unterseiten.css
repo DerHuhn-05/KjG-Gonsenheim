@@ -518,3 +518,11 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 
 /* 404: Kopfzeile sichtbar, aber nicht anklickbar */
 .fehlerseite .site-header, .fehlerseite .site-header * { pointer-events: none; cursor: default; }
+
+/* Impressum: Telefonnummer mit Bot-Prüfung */
+.tel-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 8px; }
+.tel-unscharf { filter: blur(5px); user-select: none; opacity: .7; }
+.tel-pruefung { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(0,0,0,.2); border-radius: 8px; font-size: 16px; cursor: pointer; }
+.tel-pruefung input { width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
+.tel-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tel-hinweis { font-size: 15px; opacity: .8; }

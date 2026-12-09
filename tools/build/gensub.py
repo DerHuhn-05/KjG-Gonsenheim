@@ -492,7 +492,7 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
         for alt, neu in DS_ZAEHLER:
             assert alt in body, alt
             body = body.replace(alt, neu)
-    page(f, t, "", body)
+    page(f, t, "", body, extra_js=("telefon",) if f == "impressum.html" else ())
 
 
 import inhalt as _inhalt

@@ -9,47 +9,52 @@
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
-    <span class="z">KjG Mainz-Gonsenheim</span>
-    <span class="z"><span class="ph">[Pfarrgruppe / Ortsgruppe]</span> der Katholischen jungen Gemeinde im Bistum Mainz</span>
-    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">KjG Gonsenheim e.&nbsp;V.</span>
+    <span class="z">Pfarrer-Grimm-Straße 1</span>
     <span class="z">55124 Mainz</span>
-  </address>
-
-  <h3>Rechtsträger</h3>
-  <address>
-    <span class="z"><span class="ph">[Name des Rechtsträgers, z.&nbsp;B. Katholische Pfarrei … Mainz-Gonsenheim oder KjG Diözesanverband Mainz e.&nbsp;V.]</span></span>
-    <span class="z"><span class="ph">[Straße Hausnummer]</span></span>
-    <span class="z"><span class="ph">[PLZ Ort]</span></span>
   </address>
 
   <h3>Vertreten durch</h3>
-  <p><span class="ph">[Vor- und Nachname, Funktion – z.&nbsp;B. Pfarrer / Vorstand / Pfarrleitung]</span></p>
+  <p>Vorstand: Samuel Burkhart</p>
 
   <h3>Kontakt</h3>
-  <p><span class="z">E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a></span>
-    <span class="z">Telefon: <span class="ph">[optional: Telefonnummer]</span></span></p>
+  <p><span class="z">E-Mail: <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a></span></p>
+  <!-- Telefonnummer: steht nicht im Klartext im Quelltext, erscheint erst nach Klick auf „Ich bin kein Bot“ (Skript unten, Zahlenteile rückwärts) -->
+  <div class="tel-zeile">
+    <span>Telefon:</span>
+    <span id="tel-nummer" class="tel-unscharf" aria-hidden="true">+49 162 0000000</span>
+    <label class="tel-pruefung" id="tel-pruefung"><input type="checkbox" id="tel-mensch"> Ich bin kein Bot – Nummer anzeigen</label>
+    <!-- Honigtopf: für Menschen unsichtbar, Bots füllen es oft aus -->
+    <input type="text" class="tel-falle" id="tel-falle" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </div>
+  <noscript><p class="tel-hinweis">Die Telefonnummer wird nur mit aktiviertem JavaScript angezeigt. Ihr erreicht uns jederzeit per E-Mail.</p></noscript>
 
   <h3>Registereintrag</h3>
-  <p><span class="ph">[Nur falls vorhanden: Eingetragen im Vereinsregister, Registergericht: Amtsgericht …, Registernummer: VR …]</span></p>
+  <p><span class="z">Eingetragen im Vereinsregister</span>
+    <span class="z">Registergericht: Amtsgericht Mainz</span>
+    <span class="z">Registernummer: VR <span class="ph">[Registernummer eintragen]</span></span></p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <address>
-    <span class="z"><span class="ph">[Vor- und Nachname, z.&nbsp;B. Pfarrleitung der KjG Mainz-Gonsenheim]</span></span>
-    <span class="z">Pfarrer-Grimm-Strasse 1</span>
+    <span class="z">Matteo Wricke</span>
+    <span class="z">Pfarrer-Grimm-Straße 1</span>
     <span class="z">55124 Mainz</span>
   </address>
+
+  <h2>Hosting</h2>
+  <p>netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe</p>
 
   <h2>Haftung für Inhalte</h2>
   <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Sobald uns Rechtsverletzungen bekannt werden, entfernen wir die betreffenden Inhalte umgehend.</p>
 
   <h2>Haftung für Links</h2>
-  <p>Diese Website enthält Links zu externen Websites Dritter (z.&nbsp;B. Instagram und Facebook), auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden uns Rechtsverletzungen bekannt, entfernen wir derartige Links umgehend.</p>
+  <p>Unsere Webseite enthält Links zu externen Seiten, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.</p>
 
-  <h2>Urheberrecht</h2>
-  <p>Die auf dieser Website veröffentlichten Texte, Fotos und Grafiken unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung der jeweiligen Urheber*innen. Das KjG-Logo ist Eigentum der Katholischen jungen Gemeinde.</p>
+  <h2>Urheberrecht und Bildrechte</h2>
+  <p>Texte, Fotos und Videos auf dieser Seite sind urheberrechtlich geschützt. Eine Nutzung außerhalb dieser Seite ist nur mit unserer Zustimmung erlaubt. Fotos von Kindern veröffentlichen wir nur mit Einwilligung der Erziehungsberechtigten und ohne Namensnennung.</p>
 
-  <h3>Bildnachweise</h3>
-  <p><span class="ph">[z.&nbsp;B. Fotos: KjG Mainz-Gonsenheim / Name der Fotografin bzw. des Fotografen]</span></p>
+  <h2>Datenschutz</h2>
+  <p>Informationen zum Umgang mit euren Daten findet ihr in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 
   <p class="stand">Stand: <span class="ph">[Monat Jahr]</span></p>
 </div>

@@ -12,6 +12,9 @@ TEXT = t("Wir machen gerade eine Wartungspause und bauen unsere Website komplett
          "We are taking a maintenance break and rebuilding our website from scratch. The new KjG Mainz-Gonsenheim website will be online soon.")
 ZELT_ALT = t("Ein Zelt wird aufgebaut", "A tent being pitched")
 KONTAKT = t("Bis dahin erreicht ihr uns per E-Mail oder auf Instagram.", "Until then you can reach us by email or on Instagram.")
+ZELA_TEXT = t("Für das Zela 2027 könnt ihr euch trotzdem anmelden:", "You can still register for Zela 2027:")
+ZELA_BTN = t("Anmeldung Zela 2027", "Register for Zela 2027")
+ZELA_FORMULAR = "https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform"   # Google-Formular, gleicher Link wie auf der Zela-Seite
 SEITENTITEL = t("Wartungsarbeiten – KjG Mainz-Gonsenheim", "Maintenance – KjG Mainz-Gonsenheim")
 reg("KjG – Katholische junge Gemeinde", "KjG – Catholic Young Community")
 reg("KjG Mainz-Gonsenheim – Website im Umbau", "KjG Mainz-Gonsenheim – website under construction")
@@ -48,6 +51,11 @@ html = f'''<!DOCTYPE html>
   </svg>
   <h1>{TITEL}</h1>
   <p>{TEXT}</p>
+  <!-- Zela-Anmeldung bleibt trotz Wartung möglich (Google-Formular, öffnet in neuem Tab) -->
+  <p class="wartung-zela">{ZELA_TEXT}</p>
+  <div class="wartung-links wartung-anmeldung">
+    <a class="btn" href="{ZELA_FORMULAR}" target="_blank" rel="noopener">{ZELA_BTN}</a>
+  </div>
   <p class="wartung-kontakt">{KONTAKT}</p>
   <div class="wartung-links">
     <a class="btn" href="mailto:kjg.mainzgonsenheim@gmail.com">E-Mail</a>

@@ -122,6 +122,9 @@ html = f'''<!DOCTYPE html>
 {quote("circle-left", 6, QUOTE_ZELA[1])}
 
 {feature("vierzehn", "Du bist schon 14 Jahre?", VIERZEHN, 7, reverse=False, cls="h157")}
+
+<!-- Kosten: Preise in tools/build/inhalt.py unter ZELA_PREISE bearbeiten -->
+{tag_abschnitt('<h2>Was kostet das Zela?</h2>' + chr(10) + ZELA_PREISE, "z-feature solo kosten", id="kosten")}
 </div>
 
 {angebot_faq("zela-2027")}

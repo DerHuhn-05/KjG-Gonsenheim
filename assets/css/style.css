@@ -735,11 +735,16 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 /* Links in FAQ-Antworten als Link erkennbar (pink unterstrichen) */
 .faq-list p a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-/* FAQ-Antwort mit Preistabelle (Zela) */
+/* Preistabelle (Zela-Kosten) */
 .faq-item .answer p + p, .faq-item .answer table + p { margin-top: 14px; }
-.faq-item .answer .preise { margin-top: 12px; border-collapse: collapse; font: 400 18px/1.4 var(--o); }
-.faq-item .answer .preise th, .faq-item .answer .preise td { padding: 8px 22px 8px 0; text-align: left; white-space: nowrap; }
-.faq-item .answer .preise th { font-weight: 700; color: var(--teal); border-bottom: 2px solid var(--teal); }
-.faq-item .answer .preise td { border-bottom: 1px solid rgba(0,0,0,.12); }
-.faq-item .answer .preise td:last-child, .faq-item .answer .preise th:last-child { font-weight: 700; padding-right: 0; }
-@media (max-width: 600px) { .faq-item .answer .preise { font-size: 15px; } .faq-item .answer .preise th, .faq-item .answer .preise td { padding-right: 12px; } }
+/* Zela: Modul „Was kostet das Zela?“ (ohne Bild, unter „Du bist schon 14 Jahre?“) */
+.z-feature.kosten { height: auto; }
+.z-feature.kosten .body p + p, .z-feature.kosten .body table + p { margin-top: 24px; }
+.z-feature.kosten .preise { margin-top: 20px; font-size: 22px; letter-spacing: .5px; }
+@media (max-width: 600px) { .z-feature.kosten .preise { font-size: 16px; } }
+.preise { margin-top: 12px; border-collapse: collapse; font: 400 18px/1.4 var(--o); }
+.preise th, .preise td { padding: 8px 22px 8px 0; text-align: left; white-space: nowrap; }
+.preise th { font-weight: 700; color: var(--teal); border-bottom: 2px solid var(--teal); }
+.preise td { border-bottom: 1px solid rgba(0,0,0,.12); }
+.preise td:last-child, .preise th:last-child { font-weight: 700; padding-right: 0; }
+@media (max-width: 600px) { .preise { font-size: 15px; } .preise th, .preise td { padding-right: 12px; } }

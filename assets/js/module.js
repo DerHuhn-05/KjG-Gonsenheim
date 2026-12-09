@@ -226,7 +226,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
 
   function abschnitt(el) {   // Text mit Bild (Zela, Detailseiten, Über uns)
     const h2 = el.querySelector(":scope > h2");
-    const absaetze = [...el.querySelectorAll(":scope > p")];
+    const absaetze = [...el.children].filter((c) => c.matches("p, table"));   // Absätze, ggf. Tabelle (Zela: Kosten)
     const f = vorlage(`<section class="${esc(attr(el, "klasse", "feature"))}"${idAttr(el)}><div class="text"><div class="body"></div></div>${el.hasAttribute("bild") ? bildTag(el) : ""}</section>`);
     f.querySelector(".body").append(...absaetze);
     f.querySelector(".text").prepend(h2);

@@ -210,14 +210,14 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
 .faq-more span { margin-left: 9px; font: 400 24.5px/24.5px var(--i); letter-spacing: -.2px; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--teal); color: var(--white); height: 349px; }
+.site-footer { background: var(--teal); color: var(--white); min-height: 349px; }
 .site-footer .grid { display: grid; grid-template-columns: 272px 269.67px 269.67px 269.67px 1fr;
   width: 1440px; max-width: 100%; margin-inline: auto; padding-left: 80px; }
 .footer-logo { width: 192px; height: 190px; margin-top: 80px; }
 .site-footer h3 { margin-top: 104.25px; font: 800 31px/31px var(--o); letter-spacing: 1.3px; }
 .site-footer ul { margin-top: 22.75px; }
 .site-footer .col-faq ul { margin-top: 17.75px; }
-.site-footer li { margin-bottom: 10px; font: 700 16px/19px var(--o); letter-spacing: .8px; white-space: nowrap; }
+.site-footer li { margin-bottom: 20px; font: 700 16px/19px var(--o); letter-spacing: .8px; white-space: nowrap; }
 .site-footer a { text-decoration: none; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (hover: hover) { .site-footer a:hover { text-decoration-line: underline; } }   /* nur mit Maus: auf dem Handy bleibt der Unterstrich nach dem Tippen nicht hängen */
 .site-footer li a.adr { display: inline-block; }   /* Straße und Ort sind ein Link und werden zusammen unterstrichen */
@@ -300,7 +300,7 @@ html.js:not(.bereit)::after { content: ""; position: fixed; z-index: 10000; top:
    Kleinere Bildschirme
    ===================================================================== */
 @media (max-width: 1380px) {
-  .site-footer { height: auto; padding-bottom: 60px; }
+  .site-footer { padding-bottom: 60px; }
   .site-footer .grid { grid-template-columns: 200px repeat(4, 1fr); padding: 0 24px; gap: 24px; }
   .footer-logo { width: 150px; height: auto; }
   .site-footer li { white-space: normal; }

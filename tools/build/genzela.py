@@ -37,22 +37,17 @@ def feature(id_, title, paras, n, reverse=False, cls=""):
 def quote(side, n, q):
     d, nm, r = q[0], q[1], q[2]
     alt = "Foto " + nm.rstrip(",")
+    reg(alt, "Photo of " + nm.rstrip(","))
     return tag_zitat(f"<p>{quote_p(d)}</p>\n<strong>{nm}</strong><span>{r}</span>", side, bildname(n, alt), alt)
 
-PROGRAMM = [["Außerdem wird es im Vorfeld des Zeltlagers ein", "Vortreffen geben. Hier haben die Kinder die Möglichkeit,",
-             "ihre Gruppenleiter kennenzulernen und erste Kontakte", "zu knüpfen. Eine separate Einladung mit allen weiteren",
-             "Informationen zum Vortreffen wird rechtzeitig folgen."],
-            ["Wir freuen uns auf viele bekannte und neue Gesichter", "und auf ein unvergessliches Zeltlager 2027 mit jeder",
-             "Menge guter Laune, tollen Aktionen und schönen", "gemeinsamen Erinnerungen!"]]
-ZUSAMMEN = [["Freunde mitbringen das lohnt sich! Dieses Jahr gibt es", "eine besondere Aktion. Wer einen Freund oder eine",
-             "Freundin mitbringt, der oder die bisher noch nie bei", "einem unserr Zeltlager dabei war, der kann sich sparrt",
-             "sich 20&nbsp;€ auf den Teilnahmebeitrag!"],
+PROGRAMM = [["Neben Lagerfeuern am Abend, gibt es tagsüber jede Menge geplante Aktivitäten. Von Wasserspielen über Völkerball, bis hin zu Wanderungen erwartet die Kinder viel Spaß und Abwechslung. Langweilig wird es bei uns nie!"], [""]]
+VORTREFFEN = [["Im Vorfeld des Zeltlagers wird es ein Vortreffen geben. Hier haben die Kinder die Möglichkeit, ihre Gruppenleiter kennenzulernen und erste Kontakte zu knüpfen. Eine separate Einladung mit allen weiteren Informationen hierzu wird rechtzeitig nach eurer Anmeldung folgen."],
+              ["Wir freuen uns auf viele bekannte und neue Gesichter", "und auf ein unvergessliches Zeltlager 2027 mit jeder",
+               "Menge guter Laune, tollen Aktionen und schönen", "gemeinsamen Erinnerungen!"]]
+ZUSAMMEN = [["Freunde mitbringen lohnt sich! Dieses Jahr gibt es eine besondere Aktion: Wer einen Freund oder eine Freundin mitbringt, der/die bisher noch nie bei einem unserer Zeltlager dabei war spart 20 € auf den Teilnahmebeitrag!"],
             ["In der digitalen Anmeldung gibt es dafür ein", "entsprechendes Feld, in dem der Name des",
              "mitgebrachten Freundes bzw. der Freundin angegeben", "werden kann."]]
-VIERZEHN = [["Alle Kinder, die zum Zeitpunkt des Zeltlagers bereits 14", "Jahre alt sind, haben die Möglichkeit, als sogenannte",
-             "„Latees“ mitzufahren. Das bedeutet, dass sie", "gemeinsam mit dem Fahrrad zum Zeltplatz fahren und",
-             "so auf eine etwas andere Art ins Zeltlager starten.", "Genauere Informationen und weitere Details dazu",
-             "werden wir zu einem späteren Zeitpunkt bekannt", "geben."]]
+VIERZEHN = [["Alle Kinder, die zum Zeitpunkt des Zeltlagers bereits 14 Jahre alt sind, haben die Möglichkeit, als sogenannte „Latees“ mitzufahren. Das bedeutet, dass sie gemeinsam mit dem Fahrrad zum Zeltplatz fahren und so auf eine etwas andere Art ins Zeltlager starten. Genauere Informationen und Details dazu erfahrt ihr beim Vortreffen."]]
 
 JUMP = [("Alle Infos", "#termine"), ("Programm", "#programm"), ("Zusammen lohnt’s sich", "#zusammen"), ("Vortreffen", "#vortreffen"), ("Schon 14 Jahre alt?", "#vierzehn")]
 jump = tag_sprung([(h, t) for t, h in JUMP], "zela")
@@ -72,7 +67,7 @@ html = f'''<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zela 2027 – KjG Mainz-Gonsenheim</title>
-  <meta name="description" content="Zeltlager 2027 der KjG Mainz-Gonsenheim: 24. Juni bis 04. August 2027 in Faulbach-Breitenbrunn, für Kinder von 9 bis 14 Jahren. Anmeldeschluss 01.05.2027.">
+  <meta name="description" content="Zeltlager 2027 der KjG Mainz-Gonsenheim: 24. Juli bis 04. August 2027 in Faulbach-Breitenbrunn, für Kinder von 9 bis 14 Jahren. Anmeldeschluss 01.05.2027.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -91,7 +86,8 @@ html = f'''<!DOCTYPE html>
   <div class="right">
     <h1>Zela 2027</h1>
     <p>{lines("Wir freuen uns schon jetzt auf coole", "Zela-Tage voller Spiel, Spaß und", "gemeinsamer Erlebnisse in der Natur", "und tollen Lagerfeuer-Abenden mit", "Gitarre!")}</p>
-    <!-- Anmeldung Zela 2027: Google-Formular (gleicher Link wie auf der Startseite), öffnet in neuem Tab -->
+    <!-- hallo ella so sieht ein kommentar aus
+	  Anmeldung Zela 2027: Google-Formular (gleicher Link wie auf der Startseite), öffnet in neuem Tab -->
     {chips_html("zela-2027")}
     <a class="btn" id="anmeldung" href="https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform" target="_blank" rel="noopener">Anmeldung</a>
   </div>
@@ -104,7 +100,7 @@ html = f'''<!DOCTYPE html>
   <div class="zl">
     <div class="zl-achse" aria-hidden="true"><i></i></div>
     <ol class="zl-liste">
-      <li class="zl-eintrag" data-stichwort="2027"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeitraum.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeitraum: </span><span class="z">24. Juni bis</span><span class="z">04. August 2027</span></p></div><div class="zl-bild">{ZB[0]}</div></li>
+      <li class="zl-eintrag" data-stichwort="2027"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeitraum.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeitraum: </span><span class="z">24. Juli bis</span><span class="z">04. August 2027</span></p></div><div class="zl-bild">{ZB[0]}</div></li>
       <li class="zl-eintrag" data-stichwort="Faulbach"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-zeltplatz.svg" width="56" height="56" alt=""><p><span class="sr-only">Zeltplatz: </span><span class="z">Faulbach-</span><span class="z">Breitenbrunn</span></p><p class="zl-ext"><a class="more-link" href="{URL_ZELTPLATZ}" target="_blank" rel="noopener"><span>{ZELTPLATZ_LABEL}</span><span class="sr-only"> (öffnet in neuem Tab)</span>{RIGHT}</a></p></div><div class="zl-bild">{ZB[1]}</div></li>
       <li class="zl-eintrag" data-stichwort="9–14"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-alter.svg" width="56" height="56" alt=""><p><span class="sr-only">Alter: </span><span class="z">Kinder</span><span class="z">von 9 bis 14 Jahre</span></p></div><div class="zl-bild">{ZB[2]}</div></li>
       <li class="zl-eintrag" data-stichwort="ab 8"><span class="zl-punkt"></span><div class="zl-text"><img src="icons/zela-geschwister.svg" width="56" height="56" alt=""><p><span class="sr-only">Besonderheit: </span><span class="z">ab 8 Jahren</span><span class="z">mit älteren Geschwistern</span></p></div><div class="zl-bild">{ZB[3]}</div></li>
@@ -121,7 +117,7 @@ html = f'''<!DOCTYPE html>
 
 {feature("zusammen", "Zusammen lohnt’s sich!", ZUSAMMEN, 4, reverse=True, cls="h128")}
 
-{feature("vortreffen", "Vortreffen", PROGRAMM, 5, reverse=False, cls="tight h143")}
+{feature("vortreffen", "Vortreffen", VORTREFFEN, 5, reverse=False, cls="tight h143")}
 
 {quote("circle-left", 6, QUOTE_ZELA[1])}
 

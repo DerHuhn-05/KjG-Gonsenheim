@@ -312,9 +312,9 @@ reg("Lena", "Lena"); reg("Jonas", "Jonas"); reg("Sophie", "Sophie"); reg("Max", 
 
 # ============================ Zitate ============================
 QUOTE_ZELA = [
- ("Wenn abends das Lagerfeuer brennt und alle gemeinsam singen, weiß ich, warum ich jedes Jahr wieder dabei bin.", "Jonas,", "Gruppenleiter",
+ ("Wenn abends das Lagerfeuer brennt und alle gemeinsam singen, weiß ich, warum ich jedes Jahr wieder dabei bin.", "Felix,", "Gruppenleiter",
   "When the campfire is burning in the evening and everyone sings together, I know why I come back every year.", "Group leader"),
- ("Eltern dürfen sicher sein: Wir passen auf eure Kinder auf, als wären es unsere eigenen Geschwister.", "Sophie,", "Gruppenleiterin",
+ ("Eltern dürfen sicher sein: Wir passen auf eure Kinder auf, als wären es unsere eigenen Geschwister.", "Novemver,", "Gruppenleiterin",
   "Parents can rest assured: we look after your children as if they were our own siblings.", "Group leader"),
 ]
 def quote_p(d):
@@ -501,7 +501,7 @@ CHIPS_ANGEBOTE = {
  "gruppenstunde": [("Ab 7 Jahren", "From age 7"), ("Einmal pro Woche", "Once a week"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
  "mowo": [("Ab 8 Jahren", "From age 8"), ("Im Herbst", "In autumn"), ("Jugendhaus", "Youth hostel")],
  "trainee-wochenende": [("Ab 15 Jahren", "From age 15"), ("Einmal im Jahr", "Once a year"), ("Jugendhaus", "Youth hostel")],
- "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.06.– 04.08.2027", "24 June – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
+ "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.07.– 04.08.2027", "24 July – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
 }
 for _l in CHIPS_ANGEBOTE.values():
     for _de, _en in _l:
@@ -901,7 +901,7 @@ ANGEBOT_FAQ = {
   ("Bis wann kann ich mein Kind anmelden?", "Until when can I register my child?",
    "Anmeldeschluss ist der 01.05.2027.", "The registration deadline is 1 May 2027."),
   ("Was ist bei Allergien oder Medikamenten?", "What about allergies or medication?",
-   "Bitte tragt Allergien und Unverträglichkeiten bei der Anmeldung ein. Wir stimmen alles vorab mit euch ab, damit euer Kind gut versorgt ist.",
+   "Bitte tragt Allergien und Unverträglichkeiten bei der Anmeldung ein. Wir stimmen alles vorher mit euch ab, damit euer Kind gut versorgt ist.",
    "Please enter allergies and intolerances when you register. We will agree everything with you beforehand so your child is well looked after."),
  ]),
 }

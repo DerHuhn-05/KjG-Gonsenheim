@@ -136,15 +136,17 @@ EN = {
 "Vorbereitungen": "Preparations",
 "Finanzen": "Finances",
 "Was wird gemacht": "What we do",
-"Freunde mitbringen das lohnt sich! Dieses Jahr gibt es eine besondere Aktion. Wer einen Freund oder eine Freundin mitbringt, der oder die bisher noch nie bei einem unserr Zeltlager dabei war, der kann sich sparrt sich 20&nbsp;€ auf den Teilnahmebeitrag!":
+"Freunde mitbringen lohnt sich! Dieses Jahr gibt es eine besondere Aktion: Wer einen Freund oder eine Freundin mitbringt, der/die bisher noch nie bei einem unserer Zeltlager dabei war spart 20 € auf den Teilnahmebeitrag!":
     "Bringing friends pays off! This year there is a special offer: anyone who brings along a friend who has never been to one of our camps before saves €20 on the participation fee!",
 "In der digitalen Anmeldung gibt es dafür ein entsprechendes Feld, in dem der Name des mitgebrachten Freundes bzw. der Freundin angegeben werden kann.":
     "The online registration form has a field where you can enter the name of the friend you are bringing along.",
 "KjG-Dachverband": "KjG umbrella organisation",
-"Außerdem wird es im Vorfeld des Zeltlagers ein Vortreffen geben. Hier haben die Kinder die Möglichkeit, ihre Gruppenleiter kennenzulernen und erste Kontakte zu knüpfen. Eine separate Einladung mit allen weiteren Informationen zum Vortreffen wird rechtzeitig folgen.":
-    "There will also be a meeting before the camp, where the children can get to know their group leaders and make first friends. A separate invitation with all further details about the meeting will follow in good time.",
 "Wir freuen uns auf viele bekannte und neue Gesichter und auf ein unvergessliches Zeltlager 2027 mit jeder Menge guter Laune, tollen Aktionen und schönen gemeinsamen Erinnerungen!":
     "We look forward to seeing many familiar and new faces and to an unforgettable summer camp 2027 full of good spirits, great activities and wonderful shared memories!",
+"Im Vorfeld des Zeltlagers wird es ein Vortreffen geben. Hier haben die Kinder die Möglichkeit, ihre Gruppenleiter kennenzulernen und erste Kontakte zu knüpfen. Eine separate Einladung mit allen weiteren Informationen hierzu wird rechtzeitig nach eurer Anmeldung folgen.":
+    "There will be a meeting before the camp, where the children can get to know their group leaders and make first friends. A separate invitation with all further information will follow in good time after you have registered.",
+"Neben Lagerfeuern am Abend, gibt es tagsüber jede Menge geplante Aktivitäten. Von Wasserspielen über Völkerball, bis hin zu Wanderungen erwartet die Kinder viel Spaß und Abwechslung. Langweilig wird es bei uns nie!":
+    "Besides campfires in the evening, there are plenty of planned activities during the day. From water games to dodgeball to hikes, the children can look forward to lots of fun and variety. It is never boring with us!",
 
 # ---------- Zela 2027 ----------
 "Vor dem Zela ist nach Zela – aktuell beginnen wir mit Vorbereitung und der Planung für das Zela 2027. Und deshalb möchten wir als KjG-Gonsenheim, euch schon einladen, euch bei uns anzumelden!":
@@ -173,8 +175,8 @@ EN = {
 "Gruppenleiter:in": "Group leader",
 "Zusammen lohnt’s sich!": "Better together!",
 "Du bist schon 14 Jahre?": "Already 14 years old?",
-"Alle Kinder, die zum Zeitpunkt des Zeltlagers bereits 14 Jahre alt sind, haben die Möglichkeit, als sogenannte „Latees“ mitzufahren. Das bedeutet, dass sie gemeinsam mit dem Fahrrad zum Zeltplatz fahren und so auf eine etwas andere Art ins Zeltlager starten. Genauere Informationen und weitere Details dazu werden wir zu einem späteren Zeitpunkt bekannt geben.":
-    "All children who are already 14 at the time of the camp can come along as so-called “Latees”. This means they cycle to the campsite together and start the camp in a slightly different way. We will announce more information and details at a later date.",
+"Alle Kinder, die zum Zeitpunkt des Zeltlagers bereits 14 Jahre alt sind, haben die Möglichkeit, als sogenannte „Latees“ mitzufahren. Das bedeutet, dass sie gemeinsam mit dem Fahrrad zum Zeltplatz fahren und so auf eine etwas andere Art ins Zeltlager starten. Genauere Informationen und Details dazu erfahrt ihr beim Vortreffen.":
+    "All children who are already 14 years old at the time of the camp can join as so-called “Latees”. This means that they cycle to the campsite together and start camp in a slightly different way. You will learn more details at the meeting before the camp.",
 
 # ---------- Unser Team ----------
 "Gruppenleiter": "Group leaders",
@@ -322,7 +324,7 @@ EN = {
 
 # ---------- Zela 2027: Zeitleiste ----------
 "Alle Infos auf einen Blick": "All the info at a glance",
-"24. Juni bis": "24 June to",
+"24. Juli bis": "24 July to",
 "04. August 2027": "4 August 2027",
 "Faulbach-": "Faulbach-",
 "Breitenbrunn": "Breitenbrunn",
@@ -331,8 +333,8 @@ EN = {
 "ab 8 Jahren": "from age 8",
 "mit älteren Geschwistern": "with older siblings",
 "Anmeldeschluss": "Registration deadline",
-"Zeltlager 2027 der KjG Mainz-Gonsenheim: 24. Juni bis 04. August 2027 in Faulbach-Breitenbrunn, für Kinder von 9 bis 14 Jahren. Anmeldeschluss 01.05.2027.":
-    "KjG Mainz-Gonsenheim summer camp 2027: 24 June to 4 August 2027 in Faulbach-Breitenbrunn, for children aged 9 to 14. Registration deadline: 1 May 2027.",
+"Zeltlager 2027 der KjG Mainz-Gonsenheim: 24. Juli bis 04. August 2027 in Faulbach-Breitenbrunn, für Kinder von 9 bis 14 Jahren. Anmeldeschluss 01.05.2027.":
+    "KjG Mainz-Gonsenheim summer camp 2027: 24 July to 4 August 2027 in Faulbach-Breitenbrunn, for children aged 9 to 14. Registration deadline: 1 May 2027.",
 "Soziales": "Social",
 "Zelte": "Tents",
 "Diözesanverbänden": "Diocesan associations",

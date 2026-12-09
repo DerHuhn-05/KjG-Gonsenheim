@@ -75,7 +75,7 @@ def jsonld_tag(zela=False):
            "sameAs": [URL_INSTAGRAM]}
     graph = [org]
     if zela:
-        graph.append({"@type": "Event", "name": "Zela 2027 – Zeltlager der KjG Mainz-Gonsenheim", "startDate": "2027-06-24", "endDate": "2027-08-04",
+        graph.append({"@type": "Event", "name": "Zela 2027 – Zeltlager der KjG Mainz-Gonsenheim", "startDate": "2027-07-24", "endDate": "2027-08-04",
                       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "typicalAgeRange": "9-14",
                       "location": {"@type": "Place", "name": "Faulbach-Breitenbrunn", "address": "Faulbach-Breitenbrunn"},
                       "organizer": {"@type": "Organization", "name": "KjG Mainz-Gonsenheim", "url": SEITE_URL}})

@@ -314,7 +314,7 @@ reg("Lena", "Lena"); reg("Jonas", "Jonas"); reg("Sophie", "Sophie"); reg("Max", 
 QUOTE_ZELA = [
  ("Wenn abends das Lagerfeuer brennt und alle gemeinsam singen, weiß ich, warum ich jedes Jahr wieder dabei bin.", "Felix,", "Gruppenleiter",
   "When the campfire is burning in the evening and everyone sings together, I know why I come back every year.", "Group leader"),
- ("Eltern dürfen sicher sein: Wir passen auf eure Kinder auf, als wären es unsere eigenen Geschwister.", "Novemver,", "Gruppenleiterin",
+ ("Eltern dürfen sicher sein: Wir passen auf eure Kinder auf, als wären es unsere eigenen Geschwister.", "November,", "Gruppenleiterin",
   "Parents can rest assured: we look after your children as if they were our own siblings.", "Group leader"),
 ]
 def quote_p(d):

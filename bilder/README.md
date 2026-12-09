@@ -51,7 +51,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | `zela-3.jpg` | ✅ | Rund | Foto der Person im Zitat (Felix) | – |
 | `zela-4.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Zusammen lohnt’s sich!“ | – |
 | `zela-5.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Vortreffen“ | – |
-| `zela-6.jpg` | ✅ | Rund | Foto der Person im Zitat (Novemver) | – |
+| `zela-6.jpg` | ✅ | Rund | Foto der Person im Zitat (November) | – |
 | `zela-7.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Du bist schon 14 Jahre?“ | – |
 | `zela-zeit-1.jpg` | ✅ | Zeitleiste | Bild zum Abschnitt „Zeitraum“ | – |
 | `zela-zeit-2.jpg` | ✅ | Zeitleiste | Bild zum Abschnitt „Zeltplatz“ | – |

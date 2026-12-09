@@ -90,7 +90,6 @@ html = f'''<!DOCTYPE html>
 	  Anmeldung Zela 2027: Google-Formular (gleicher Link wie auf der Startseite), öffnet in neuem Tab -->
     {chips_html("zela-2027")}
     <a class="btn" id="anmeldung" href="https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform" target="_blank" rel="noopener">Anmeldung</a>
-    <a class="hero-ds" href="datenschutz-zela-2027.html">Datenschutzerklärung Zela 2027</a>
   </div>
 </section>
 

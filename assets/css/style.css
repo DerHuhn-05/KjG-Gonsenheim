@@ -739,6 +739,12 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 .faq-item .answer p + p, .faq-item .answer table + p { margin-top: 14px; }
 /* Zela: Modul „Was kostet das Zela?“ (ohne Bild, unter „Du bist schon 14 Jahre?“) */
 .z-feature.kosten { height: auto; }
+.z-feature.kosten .text, .z-feature.solo.kosten .text { width: 100%; }   /* volle Modulbreite (1030 px) statt schmaler Spalte */
+.z-feature.kosten .body, html[lang="en"] .z-feature.kosten .body { max-width: none; }   /* Text und Tabelle über die ganze Breite */
+.z-feature.kosten .preise { width: 100%; table-layout: fixed; }
+.z-feature.kosten .preise th, .z-feature.kosten .preise td { padding: 12px 16px 12px 0; }
+.z-feature.kosten .preise-hinweis { padding: 18px 22px; background: #eef6f6; border-left: 4px solid var(--accent); }
+.z-feature.kosten .preise-hinweis a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .z-feature.kosten .body p + p, .z-feature.kosten .body table + p { margin-top: 24px; }
 .z-feature.kosten .preise { margin-top: 20px; font-size: 22px; letter-spacing: .5px; }
 @media (max-width: 600px) { .z-feature.kosten .preise { font-size: 16px; } }

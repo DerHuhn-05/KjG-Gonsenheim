@@ -839,8 +839,12 @@ ZELA_PREISE = ('<p>Der Teilnahmebeitrag hängt davon ab, wie viele Kinder ihr an
   '<tr><td>260 €</td><td>250 €</td><td></td><td>510 €</td></tr>'
   '<tr><td>260 €</td><td>250 €</td><td>240 €</td><td>750 €</td></tr>'
   '</tbody></table>'
-  '<p>KjG-Mitglieder zahlen pro Kind 25 € weniger. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.</p>')
+  '<p>KjG-Mitglieder zahlen pro Kind 25 € weniger. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.</p>'
+  '<p class="preise-hinweis">Wir möchten alle mitnehmen – am Geld soll es nicht scheitern. Wenn der Beitrag für eure Familie zu hoch ist, könnt ihr nach Rücksprache mit uns auch weniger zahlen. Schreibt uns einfach an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>, das bleibt selbstverständlich vertraulich.</p>')
 reg("Was kostet das Zela?", "How much does Zela cost?")
+reg("Wir möchten alle mitnehmen – am Geld soll es nicht scheitern. Wenn der Beitrag für eure Familie zu hoch ist, könnt ihr nach Rücksprache mit uns auch weniger zahlen. Schreibt uns einfach an",
+    "We want to take everyone along – money should never be the reason a child stays at home. If the fee is too high for your family, you can pay less after talking to us. Just write to us at")
+reg(", das bleibt selbstverständlich vertraulich.", " – of course this stays confidential.")
 for _de, _en in [("Der Teilnahmebeitrag hängt davon ab, wie viele Kinder ihr anmeldet:", "The participation fee depends on how many children you register:"),
                  ("1. Kind", "1st child"), ("2. Kind", "2nd child"), ("3. Kind", "3rd child"), ("Gesamt", "Total"),
                  ("KjG-Mitglieder zahlen pro Kind 25 € weniger. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.",

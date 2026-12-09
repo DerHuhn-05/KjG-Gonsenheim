@@ -2,6 +2,7 @@
 EN_INHALT = {
 "(öffnet in neuem Tab)": "(opens in a new tab)",
 "*": "*",
+", das bleibt selbstverständlich vertraulich.": " – of course this stays confidential.",
 ", einem der großen katholischen Kinder- und Jugendverbände mit Gruppen in ganz Deutschland. Gemeinsame Werte sind Mitbestimmung, Solidarität und Verantwortung.": ", one of the large Catholic children’s and youth associations with groups across the country. Shared values are participation, solidarity and responsibility.",
 ".": ".",
 ". Diese Server-Logfiles werten wir selbst nicht aus; eine Reichweitenmessung findet nur wie in Abschnitt 5 beschrieben statt.": ". We do not evaluate these server log files ourselves; reach measurement only takes place as described in section 5.",
@@ -500,6 +501,7 @@ EN_INHALT = {
 "Wir bauen die Zelte auf": "We are pitching the tents",
 "Wir klären, ob die Bubble Balls frei sind, und besprechen Abholung, Preis und Kaution mit euch.": "We check whether the bubble balls are available and discuss pick-up, price and deposit with you.",
 "Wir machen gerade eine Wartungspause und bauen unsere Website komplett neu auf. Schon bald ist die neue Seite der KjG Mainz-Gonsenheim online.": "We are taking a maintenance break and rebuilding our website from scratch. The new KjG Mainz-Gonsenheim website will be online soon.",
+"Wir möchten alle mitnehmen – am Geld soll es nicht scheitern. Wenn der Beitrag für eure Familie zu hoch ist, könnt ihr nach Rücksprache mit uns auch weniger zahlen. Schreibt uns einfach an": "We want to take everyone along – money should never be the reason a child stays at home. If the fee is too high for your family, you can pay less after talking to us. Just write to us at",
 "Wir prüfen, ob die Zelte frei sind, und besprechen Abholung, Preis und Kaution mit euch.": "We check whether the tents are free and discuss pick-up, price and deposit with you.",
 "Wir sammeln gut erhaltene Kleidung und geben sie an Menschen in Not weiter.": "We collect clothes in good condition and pass them on to people in need.",
 "Wir sammeln gut erhaltene Kleidung und geben sie an Menschen weiter, die sie dringend brauchen.": "We collect clothes in good condition and pass them on to people who urgently need them.",

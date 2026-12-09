@@ -911,7 +911,7 @@ ANGEBOT_FAQ = {
   ("Was ist bei Allergien oder Medikamenten?", "What about allergies or medication?",
    "Bitte tragt Allergien und Unverträglichkeiten bei der Anmeldung ein. Wir stimmen alles vorher mit euch ab, damit euer Kind gut versorgt ist.",
    "Please enter allergies and intolerances when you register. We will agree everything with you beforehand so your child is well looked after."),
-  ("Was passiert mit unseren Daten?", "What happens to our data?",
+  ("Wo finde ich die Datenschutzerklärung?", "Where can I find the privacy policy?",
    'Welche Daten wir beim Zela 2027 verarbeiten, wer sie bekommt und wie lange wir sie speichern, steht in der <a href="datenschutz-zela-2027.html">Datenschutzerklärung Zela 2027</a>.',
    'Which data we process for Zela 2027, who receives it and how long we keep it is set out in the <a href="datenschutz-zela-2027.html">Zela 2027 privacy policy</a>.'),
  ]),

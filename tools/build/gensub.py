@@ -512,7 +512,7 @@ page("404.html", "Seite nicht gefunden", "", f'''<main class="fehler">
       <h1>{_t("Hoppla, falsch abgebogen!", "Oops, wrong turn!")}</h1>
       <!-- TEXT bearbeiten (Zeilenumbrüche passieren automatisch) -->
       <p>{_t("Diese Seite gibt es nicht (mehr) oder die Adresse stimmt nicht ganz. Kein Problem – von hier findest du zurück ins Lager.", "This page does not exist (any more) or the address is not quite right. No problem – from here you can find your way back to camp.")}</p>
-      <a class="fehler-btn" href="startseite.html">{_t("Zur Startseite", "Back to the home page")}</a>
+      <a class="fehler-btn" href="index.html">{_t("Zur Startseite", "Back to the home page")}</a>
     </div>
     <img class="fehler-bild" src="assets/img/seite-verirrt.svg" width="560" height="330" alt="{_t("Illustration: ein Zelt und ein Wegweiser, der in die falsche Richtung zeigt", "Illustration: a tent and a signpost pointing the wrong way")}">
   </div>

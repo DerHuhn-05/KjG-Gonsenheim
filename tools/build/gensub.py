@@ -503,7 +503,7 @@ _inhalt.reg("Diese Seite gibt es nicht.", "This page does not exist.")
 # Die Seite kann unter beliebig tiefen Pfaden erscheinen, deshalb setzt ein kleines Skript als Erstes <base> auf die Hauptadresse der Website
 # (Projektseite auf github.io: /Projektname/, eigene Domain: /; englische Version: zusätzlich en/). Danach stimmen alle relativen Links.
 BASE_404 = """  <meta name="robots" content="noindex">
-  <script>(function(){var h=location.hostname,r=/\\.github\\.io$/.test(h)?"/"+(location.pathname.split("/")[1]||"")+"/":"/";if(document.documentElement.lang==="en")r+="en/";document.write('<base href="'+r.replace("//","/")+'">')})()</script>
+  <script>(function(){var h=location.hostname,r=/\\.github\\.io$/.test(h)?"/"+(location.pathname.split("/")[1]||"")+"/":"/";if(document.documentElement.lang==="en")r+="en/";var b=document.createElement("base");b.setAttribute("href",r.replace("//","/"));document.head.appendChild(b)})()</script>
 """
 page("404.html", "Seite nicht gefunden", "", f'''<main class="fehler">
   <div class="wrap">

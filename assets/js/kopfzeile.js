@@ -5,7 +5,12 @@ KJG.beiBereit(() => {
   const header = document.querySelector(".site-header");
   if (!header) return;
   // 404-Seite: Kopfzeile nur zeigen, nicht bedienbar (kein Klick, kein Tastaturfokus)
-  if (document.body.classList.contains("fehlerseite")) header.setAttribute("inert", "");
+  if (document.body.classList.contains("fehlerseite")) {
+    header.setAttribute("inert", "");
+    // 404-Seite: jeder Link (Kopf, Fuß, Schaltflächen) führt auf die Startseite (index.html, bei EN en/index.html)
+    const ziel = document.querySelector(".fehler-btn")?.getAttribute("href") || "index.html";
+    document.querySelectorAll("a[href]").forEach((a) => { a.setAttribute("href", ziel); a.removeAttribute("hreflang"); a.removeAttribute("target"); });
+  }
 
   // Text der Menüpunkte merken – das CSS reserviert damit die Breite der fetten Schrift (aktiver Punkt springt nicht)
   document.querySelectorAll(".main-nav a").forEach((a) => { a.dataset.t = a.textContent; });

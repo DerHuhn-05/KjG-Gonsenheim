@@ -11,6 +11,14 @@ KJG.beiBereit(() => {
     const ziel = document.querySelector(".fehler-btn")?.getAttribute("href") || "index.html";
     document.querySelectorAll("a[href]").forEach((a) => { a.setAttribute("href", ziel); a.removeAttribute("hreflang"); a.removeAttribute("target"); });
   }
+  // Datenschutzseiten: jeder interne Link (Kopf, Fuß, Inhaltsverzeichnis, Verweise) führt auf index.html (bei EN en/index.html);
+  // externe Links, E-Mail- und Telefonlinks bleiben unverändert
+  if (document.body.classList.contains("nur-startseite")) {
+    document.querySelectorAll("a[href]").forEach((a) => {
+      if (/^(https?:|mailto:|tel:)/i.test(a.getAttribute("href"))) return;
+      a.setAttribute("href", "index.html"); a.removeAttribute("hreflang"); a.removeAttribute("target");
+    });
+  }
 
   // Text der Menüpunkte merken – das CSS reserviert damit die Breite der fetten Schrift (aktiver Punkt springt nicht)
   document.querySelectorAll(".main-nav a").forEach((a) => { a.dataset.t = a.textContent; });

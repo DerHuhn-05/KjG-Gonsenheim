@@ -11,8 +11,7 @@ TITEL = t("Wir bauen die Zelte auf", "We are pitching the tents")
 TEXT = t("Wir machen gerade eine Wartungspause und bauen unsere Website komplett neu auf. Schon bald ist die neue Seite der KjG Mainz-Gonsenheim online.",
          "We are taking a maintenance break and rebuilding our website from scratch. The new KjG Mainz-Gonsenheim website will be online soon.")
 ZELT_ALT = t("Ein Zelt wird aufgebaut", "A tent being pitched")
-KONTAKT = t("Bis dahin erreicht ihr uns per E-Mail oder auf Instagram.", "Until then you can reach us by email or on Instagram.")
-ZELA_TEXT = t("Für das Zela 2027 könnt ihr euch trotzdem anmelden:", "You can still register for Zela 2027:")
+ZELA_TEXT = t("Hier geht es zu unserem Kontakt. Wenn ihr euch für das Zela 2027 anmelden möchtet, geht das dort.", "This way to our contact details. If you would like to register for Zela 2027, you can do so here.")
 ZELA_BTN = t("Anmeldung Zela 2027", "Register for Zela 2027")
 ZELA_FORMULAR = "https://docs.google.com/forms/d/e/1FAIpQLSejTLefFFM-BG9ZFrGpo5q8XqPuarYLBDbKB7oETzbo2v_AqQ/viewform"   # Google-Formular, gleicher Link wie auf der Zela-Seite
 SEITENTITEL = t("Wartungsarbeiten – KjG Mainz-Gonsenheim", "Maintenance – KjG Mainz-Gonsenheim")
@@ -51,15 +50,11 @@ html = f'''<!DOCTYPE html>
   </svg>
   <h1>{TITEL}</h1>
   <p>{TEXT}</p>
-  <!-- Zela-Anmeldung bleibt trotz Wartung möglich (Google-Formular, öffnet in neuem Tab) -->
-  <p class="wartung-zela">{ZELA_TEXT}</p>
-  <div class="wartung-links wartung-anmeldung">
-    <a class="btn" href="{ZELA_FORMULAR}" target="_blank" rel="noopener">{ZELA_BTN}</a>
-  </div>
-  <p class="wartung-kontakt">{KONTAKT}</p>
+  <!-- TEXT bearbeiten: Kontakt und Zela-Anmeldung (Google-Formular, öffnet in neuem Tab) -->
+  <p class="wartung-kontakt">{ZELA_TEXT}</p>
   <div class="wartung-links">
     <a class="btn" href="mailto:kjg.mainzgonsenheim@gmail.com">E-Mail</a>
-    <a class="btn" href="https://www.instagram.com/kjg_gonsenheim" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn btn-anmeldung" href="{ZELA_FORMULAR}" target="_blank" rel="noopener">{ZELA_BTN}</a>
   </div>
 </main>
 </body>

@@ -653,10 +653,8 @@ body.wartung { min-height: 100vh; min-height: 100svh; margin: 0; display: grid; 
 .wartung-links .btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px; border-radius: 999px; background: var(--white); color: var(--teal); font: 600 18px/1 var(--i); transition: background .15s; }
 .wartung-links .btn:hover { background: #e9f3f3; }
 .wartung-links .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.wartung-in .wartung-zela { margin-top: 32px; }
-.wartung-anmeldung { margin-top: 16px; }
-.wartung-anmeldung .btn { background: var(--accent); color: var(--white); }
-.wartung-anmeldung .btn:hover { background: var(--accent); filter: brightness(1.08); }
+.wartung-links .btn-anmeldung { background: var(--accent); color: var(--white); }
+.wartung-links .btn-anmeldung:hover { background: var(--accent); filter: brightness(1.08); }
 @media (max-width: 600px) { .wartung h1 { font-size: 34px; } .wartung-in p { font-size: 17px; } .wartung-schrift { width: 260px; margin-bottom: 36px; } }
 .wartung .lang a, .wartung .lang .sep { position: static; left: auto; top: auto; }   /* nicht die Positionen aus der Kopfzeile übernehmen */
 

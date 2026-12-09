@@ -9,7 +9,7 @@
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
-    <span class="z">KjG Gonsenheim e.&nbsp;V.</span>
+    <span class="z">KjG Gonsenheim n.e.V.</span>
     <span class="z">Pfarrer-Grimm-Straße 1</span>
     <span class="z">55124 Mainz</span>
   </address>
@@ -28,11 +28,6 @@
     <input type="text" class="tel-falle" id="tel-falle" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
   <noscript><p class="tel-hinweis">Die Telefonnummer wird nur mit aktiviertem JavaScript angezeigt. Sie erreichen uns jederzeit per E-Mail.</p></noscript>
-
-  <h3>Registereintrag</h3>
-  <p><span class="z">Eingetragen im Vereinsregister</span>
-    <span class="z">Registergericht: Amtsgericht Mainz</span>
-    <span class="z">Registernummer: VR <span class="ph">[Registernummer eintragen]</span></span></p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <address>

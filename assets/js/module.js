@@ -244,10 +244,10 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
   }
 
   function frage(el) {       // FAQ-Eintrag
-    const q = el.querySelector(":scope > span"), a = el.querySelector(":scope > p");
+    const q = el.querySelector(":scope > span"), rest = [...el.children].filter((c) => c !== q);   // Antwort: Absatz, ggf. mit Tabelle
     const f = vorlage(`<details class="faq-item"><summary>${ICON.chevron}</summary><div class="answer"></div></details>`);
     f.querySelector("summary").prepend(q);
-    f.querySelector(".answer").append(a);
+    f.querySelector(".answer").append(...rest);
     return f;
   }
 

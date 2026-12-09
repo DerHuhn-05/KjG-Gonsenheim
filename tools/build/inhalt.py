@@ -832,6 +832,21 @@ EXT_LINKS = {
 # Je fünf Fragen: Preis, Alter, Aufsichtspflicht/Gruppenleiter und zwei weitere. Beträge stehen als ??? da, bis sie bekannt sind.
 _GL = "Sie sind geschult und haben ein erweitertes Führungszeugnis vorgelegt."
 _GL_EN = "They are trained and have presented an extended police clearance certificate."
+# Zela 2027: Teilnahmebeiträge (Preis pro Kind sinkt mit jedem weiteren Geschwisterkind) – PREISE hier bearbeiten
+ZELA_PREISE = ('<p>Der Teilnahmebeitrag hängt davon ab, wie viele Kinder ihr anmeldet:</p>'
+  '<table class="preise"><thead><tr><th>1. Kind</th><th>2. Kind</th><th>3. Kind</th><th>Gesamt</th></tr></thead><tbody>'
+  '<tr><td>260 €</td><td></td><td></td><td>260 €</td></tr>'
+  '<tr><td>260 €</td><td>250 €</td><td></td><td>510 €</td></tr>'
+  '<tr><td>260 €</td><td>250 €</td><td>240 €</td><td>750 €</td></tr>'
+  '</tbody></table>'
+  '<p>KjG-Mitglieder zahlen pro Kind 25 € weniger. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.</p>')
+for _de, _en in [("Der Teilnahmebeitrag hängt davon ab, wie viele Kinder ihr anmeldet:", "The participation fee depends on how many children you register:"),
+                 ("1. Kind", "1st child"), ("2. Kind", "2nd child"), ("3. Kind", "3rd child"), ("Gesamt", "Total"),
+                 ("KjG-Mitglieder zahlen pro Kind 25 € weniger. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.",
+                  "KjG members pay 25 € less per child. If you bring a child who has never been to one of our camps, you save 20 €. Registration is done via the online form.")]:
+    reg(_de, _en)
+for _b in ("260 €", "250 €", "240 €", "510 €", "750 €"):
+    reg(_b, _b)
 ANGEBOT_FAQ = {
  "gruppenstunde": (("Häufige Fragen zur Gruppenstunde", "Frequently asked questions about group meetings"), [
   ("Was kostet die Gruppenstunde?", "How much do group meetings cost?",
@@ -884,8 +899,7 @@ ANGEBOT_FAQ = {
  ]),
  "zela-2027": (("Häufige Fragen zum Zela", "Frequently asked questions about Zela"), [
   ("Was kostet das Zeltlager?", "How much does the summer camp cost?",
-   "Der Teilnahmebeitrag beträgt ??? €. Wer ein Kind mitbringt, das noch nie bei einem unserer Zeltlager dabei war, spart 20 €. Die Anmeldung läuft über das digitale Formular.",
-   "The participation fee is ??? €. If you bring a child who has never been to one of our camps, you save 20 €. Registration is done via the online form."),
+   ZELA_PREISE, ZELA_PREISE),
   ("Wie alt müssen die Kinder sein?", "How old do the children have to be?",
    "Das Zeltlager ist für Kinder von 9 bis 14 Jahren. Kinder ab 8 Jahren können mit älteren Geschwistern mitkommen.",
    "The camp is for children aged 9 to 14. Children from age 8 can come along with older siblings."),
@@ -912,7 +926,7 @@ for _titel, _liste in ANGEBOT_FAQ.values():
 def angebot_faq(pg):
     """kleines FAQ am Ende einer Angebotsseite: 5 Fragen und Link zum ganzen FAQ"""
     titel, liste = ANGEBOT_FAQ[pg]
-    fragen = "\n".join(f"      <kjg-frage><span>{q}</span><p>{a}</p></kjg-frage>" for q, qe, a, ae in liste)
+    fragen = "\n".join(f"      <kjg-frage><span>{q}</span>{a if a.startswith('<') else f'<p>{a}</p>'}</kjg-frage>" for q, qe, a, ae in liste)   # Antwort mit eigenem HTML (z. B. Preistabelle) wird nicht in <p> gepackt
     return f'''<section class="faq faq-klein" id="faq-angebot" aria-label="{titel[0]}">
   <div class="faq-wrap">
     <h2>{titel[0]}</h2>

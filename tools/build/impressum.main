@@ -27,7 +27,7 @@
     <!-- Honigtopf: für Menschen unsichtbar, Bots füllen es oft aus -->
     <input type="text" class="tel-falle" id="tel-falle" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
-  <noscript><p class="tel-hinweis">Die Telefonnummer wird nur mit aktiviertem JavaScript angezeigt. Ihr erreicht uns jederzeit per E-Mail.</p></noscript>
+  <noscript><p class="tel-hinweis">Die Telefonnummer wird nur mit aktiviertem JavaScript angezeigt. Sie erreichen uns jederzeit per E-Mail.</p></noscript>
 
   <h3>Registereintrag</h3>
   <p><span class="z">Eingetragen im Vereinsregister</span>
@@ -54,7 +54,7 @@
   <p>Texte, Fotos und Videos auf dieser Seite sind urheberrechtlich geschützt. Eine Nutzung außerhalb dieser Seite ist nur mit unserer Zustimmung erlaubt. Fotos von Kindern veröffentlichen wir nur mit Einwilligung der Erziehungsberechtigten und ohne Namensnennung.</p>
 
   <h2>Datenschutz</h2>
-  <p>Informationen zum Umgang mit euren Daten findet ihr in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Informationen zum Umgang mit Ihren Daten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>. Als katholischer Jugendverband im Bistum Mainz unterliegen wir dem Gesetz über den Kirchlichen Datenschutz (KDG). Zuständige Aufsicht ist das Katholische Datenschutzzentrum Frankfurt/M. (<a href="https://www.kath-datenschutzzentrum-ffm.de" target="_blank" rel="noopener">www.kath-datenschutzzentrum-ffm.de</a>).</p>
 
   <p class="stand">Stand: <span class="ph">[Monat Jahr]</span></p>
 </div>

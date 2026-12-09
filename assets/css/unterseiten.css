@@ -526,3 +526,12 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .tel-pruefung input { width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
 .tel-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .tel-hinweis { font-size: 15px; opacity: .8; }
+
+/* Datenschutzerklärung Zela 2027: Tabellen und nummerierte Liste */
+.sub .prose .untertitel { margin-top: -.4em; font-size: 16px; opacity: .8; }
+.sub .prose ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 1em; }
+.sub .prose .tabelle { margin: 0 0 1.4em; overflow-x: auto; }
+.sub .prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.sub .prose th, .sub .prose td { padding: 10px 14px; text-align: left; vertical-align: top; border: 1px solid rgba(0,0,0,.18); }
+.sub .prose th { background: var(--teal); color: var(--white); font-weight: 700; }
+@media (max-width: 700px) { .sub .prose table { font-size: 15px; } .sub .prose th, .sub .prose td { padding: 8px 10px; } }

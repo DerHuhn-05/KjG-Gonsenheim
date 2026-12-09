@@ -4,7 +4,7 @@ import os, re, sys, glob, html as H
 
 root = sys.argv[1]
 ORDER = ["startseite", "zela-2027", "events", "gruppenstunde", "mowo", "trainee-wochenende", "soziale-aktionen", "72h-aktion", "aktion",
-         "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "ueber-uns", "team", "faq", "kontakt", "impressum", "datenschutz"]
+         "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "ueber-uns", "team", "faq", "kontakt", "impressum", "datenschutz", "datenschutz-zela-2027"]
 
 # Bildtypen: Name → (Seitenverhältnis, empfohlene Größe, Hinweis)
 TYPEN = {

@@ -143,6 +143,7 @@
         <li><a href="faq.html">${T("Häufig gestellte Fragen", "Frequently asked questions")}</a></li>
         <li><a href="impressum.html">${T("Impressum", "Legal notice")}</a></li>
         <li><a href="datenschutz.html">${T("Datenschutz", "Privacy policy")}</a></li>
+        <li><a href="datenschutz-zela-2027.html">${T("Datenschutzerklärung Zela 2027", "Privacy policy Zela 2027")}</a></li>
       </ul>
     </div>
   </div>

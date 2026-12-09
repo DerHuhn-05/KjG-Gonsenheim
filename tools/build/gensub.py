@@ -481,7 +481,7 @@ page("team.html", "Unser Team", "team.html", desc=BESCHREIBUNG["team"], main=f''
 ''', extra_css='  <link rel="stylesheet" href="assets/css/lagerfeuer.css">\n', extra_js=("lagerfeuer",))
 
 # ===================== Impressum & Datenschutz =====================
-for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz")]:
+for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"), ("datenschutz-zela-2027.html", "Datenschutzerklärung Zela 2027")]:
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f[:-5] + ".main")).read().strip()
     body = body.removeprefix("<main>").removesuffix("</main>").strip()
     body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))

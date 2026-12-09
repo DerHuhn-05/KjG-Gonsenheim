@@ -2,11 +2,6 @@
 <section class="hero-simple"><h1>Impressum</h1></section>
 
 <div class="container prose">
-  <div class="notice">
-    <strong>Muster mit Platzhaltern</strong>
-    Gelb markierte Angaben <span class="ph">[so]</span> bitte ersetzen und das Impressum vor der Veröffentlichung prüfen lassen (z.&nbsp;B. durch Pfarrbüro, Diözesanverband oder Datenschutzbeauftragte*n). Dieser Hinweis kann danach gelöscht werden.
-  </div>
-
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
     <span class="z">KjG Gonsenheim n.e.V.</span>
@@ -51,6 +46,6 @@
   <h2>Datenschutz</h2>
   <p>Informationen zum Umgang mit Ihren Daten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>. Als katholischer Jugendverband im Bistum Mainz unterliegen wir dem Gesetz über den Kirchlichen Datenschutz (KDG). Zuständige Aufsicht ist das Katholische Datenschutzzentrum Frankfurt/M. (<a href="https://www.kath-datenschutzzentrum-ffm.de" target="_blank" rel="noopener">www.kath-datenschutzzentrum-ffm.de</a>).</p>
 
-  <p class="stand">Stand: <span class="ph">[Monat Jahr]</span></p>
+  <p class="stand">Stand: Dezember 2026</p>
 </div>
 </main>

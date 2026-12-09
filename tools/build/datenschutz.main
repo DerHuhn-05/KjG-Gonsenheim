@@ -2,14 +2,9 @@
 <section class="hero-simple"><h1>Datenschutz</h1></section>
 
 <div class="container prose">
-  <div class="notice">
-    <strong>Muster mit Platzhaltern</strong>
-    Gelb markierte Angaben <span class="ph">[so]</span> bitte ergänzen und die Erklärung vor der Veröffentlichung von der zuständigen Stelle prüfen lassen (z.&nbsp;B. Pfarrbüro, Diözesanverband oder Datenschutzbeauftragte*r). Dieser Hinweis kann danach gelöscht werden.
-  </div>
-
   <ul class="toc">
     <li><a href="#verantwortlich">1. Verantwortliche Stelle</a></li>
-    <li><a href="#dsb">2. Datenschutzbeauftragte*r</a></li>
+    <li><a href="#dsb">2. Fragen zum Datenschutz</a></li>
     <li><a href="#grundlagen">3. Rechtsgrundlagen</a></li>
     <li><a href="#hosting">4. Hosting &amp; Server-Logfiles</a></li>
     <li><a href="#cookies">5. Cookies &amp; Schriftarten</a></li>
@@ -32,9 +27,8 @@
   </address>
   <p>Vertreten durch: Vorstand Samuel Burkhart</p>
 
-  <h2 id="dsb">2. Datenschutzbeauftragte*r</h2>
+  <h2 id="dsb">2. Fragen zum Datenschutz</h2>
   <p>Für Fragen zum Datenschutz, zu Auskunft oder Widerruf genügt eine E-Mail an <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>
-  <p><span class="ph">[Falls eine Datenschutzbeauftragte bzw. ein Datenschutzbeauftragter benannt ist: Name, Anschrift und E-Mail eintragen – sonst diesen Absatz löschen]</span></p>
 
   <h2 id="grundlagen">3. Rechtsgrundlagen</h2>
   <p>Als katholischer Jugendverband im Bistum Mainz unterliegen wir dem Gesetz über den Kirchlichen Datenschutz (KDG). Wir verarbeiten personenbezogene Daten insbesondere</p>
@@ -60,7 +54,7 @@
   <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert; beim Aufruf der Website wird keine Verbindung zu Servern Dritter (z.&nbsp;B. Google Fonts) aufgebaut.</p>
 
   <h2 id="email">6. Kontakt per E-Mail</h2>
-  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und die Angaben aus deiner Nachricht, um deine Anfrage zu beantworten. Unser E-Mail-Postfach wird bei Google Gmail (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) betrieben; dabei kann eine Verarbeitung auch in den USA erfolgen. Die Übermittlung ist über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln abgesichert. Deine Nachrichten löschen wir, sobald sie nicht mehr benötigt werden, spätestens jedoch nach <span class="ph">[Zeitraum, z.&nbsp;B. 12 Monaten]</span>, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und die Angaben aus deiner Nachricht, um deine Anfrage zu beantworten. Unser E-Mail-Postfach wird bei Google Gmail (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) betrieben; dabei kann eine Verarbeitung auch in den USA erfolgen. Die Übermittlung ist über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln abgesichert. Deine Nachrichten löschen wir, sobald sie nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
   <h2 id="anmeldung">7. Anmeldung zu Veranstaltungen</h2>
   <p>Für die Anmeldung zu unseren Veranstaltungen (z.&nbsp;B. Zela, MoWo, 72h-Aktion, Trainee-Wochenende) nutzen wir ein digitales Anmeldeformular (Microsoft Forms und OneDrive, Microsoft Ireland Operations Ltd.). Microsoft kann Daten auch in den USA verarbeiten; die Übermittlung ist über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln abgesichert. Dabei verarbeiten wir:</p>

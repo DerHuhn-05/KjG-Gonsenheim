@@ -485,6 +485,8 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f[:-5] + ".main")).read().strip()
     body = body.removeprefix("<main>").removesuffix("</main>").strip()
     body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))
+    if f == "datenschutz-zela-2027.html":   # Titel im Kopfbild zweizeilig: „Datenschutzerklärung“ / „Zela 2027“
+        body = body.replace(f">{t}</h1>", '><span class="z">Datenschutzerklärung</span><span class="z">Zela 2027</span></h1>', 1)
     if f == "datenschutz.html" and FORMULAR_URL:
         assert DS_FORMULAR_ALT in body
         body = body.replace(DS_FORMULAR_ALT, DS_FORMULAR_NEU)

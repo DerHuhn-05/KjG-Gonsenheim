@@ -535,3 +535,6 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .sub .prose th, .sub .prose td { padding: 10px 14px; text-align: left; vertical-align: top; border: 1px solid rgba(0,0,0,.18); }
 .sub .prose th { background: var(--teal); color: var(--white); font-weight: 700; }
 @media (max-width: 700px) { .sub .prose table { font-size: 15px; } .sub .prose th, .sub .prose td { padding: 8px 10px; } }
+
+/* Kopfbild „Datenschutzerklärung / Zela 2027“: auf Englisch beginnt die erste Zeile groß („Privacy policy“) */
+html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transform: uppercase; }

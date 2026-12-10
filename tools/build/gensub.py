@@ -495,7 +495,7 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
             assert alt in body, alt
             body = body.replace(alt, neu)
     page(f, t, "", body, extra_js=("telefon",) if f == "impressum.html" else (),
-         body_cls=" nur-startseite" if f.startswith("datenschutz") else "")   # Datenschutzseiten: interne Links führen auf index.html (kopfzeile.js)
+         body_cls=(" nur-startseite" if f.startswith("datenschutz") else "") + (" ds-zela" if f == "datenschutz-zela-2027.html" else ""))   # Datenschutzseiten: interne Links führen auf index.html (kopfzeile.js)
 
 
 import inhalt as _inhalt

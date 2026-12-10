@@ -538,3 +538,9 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 
 /* Kopfbild „Datenschutzerklärung / Zela 2027“: auf Englisch beginnt die erste Zeile groß („Privacy policy“) */
 html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transform: uppercase; }
+
+/* Datenschutzerklärung Zela 2027: Titel tiefer, damit er auf dem grünen Wiesenstreifen des Kopfbilds sitzt */
+.ds-zela .hero-simple h1 { top: 600px; }
+@media (max-width: 900px) {
+  .ds-zela .hero-simple h1 { top: auto; padding-top: 335px; }
+}

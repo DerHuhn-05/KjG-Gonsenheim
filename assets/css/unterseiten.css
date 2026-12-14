@@ -539,8 +539,7 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 /* Kopfbild „Datenschutzerklärung / Zela 2027“: auf Englisch beginnt die erste Zeile groß („Privacy policy“) */
 html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transform: uppercase; }
 
-/* Datenschutzerklärung Zela 2027: Titel tiefer, damit er auf dem grünen Wiesenstreifen des Kopfbilds sitzt */
-.ds-zela .hero-simple h1 { top: 600px; }
-@media (max-width: 900px) {
-  .ds-zela .hero-simple h1 { top: auto; padding-top: 335px; }
-}
+/* Datenschutzerklärung Zela 2027: Titel mittig auf dem dunkelgrünen Baumstreifen zwischen Himmel und Zeltspitzen.
+   Das Bild (4:3) wird per object-fit:cover skaliert, deshalb wandert der Streifen mit der Fensterbreite mit. */
+.ds-zela .hero-simple h1 { top: max(339px, calc(303px + 3.4vw)); }
+@media (max-width: 900px) { .ds-zela .hero-simple h1 { top: auto; padding-top: 232px; } }   /* mobil: Standard-Lage (liegt dort schon auf dem Baumstreifen) */

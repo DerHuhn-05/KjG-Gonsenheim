@@ -543,8 +543,8 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
 
 /* Datenschutzerklärung Zela 2027: Titel mittig auf dem dunkelgrünen Baumstreifen zwischen Himmel und Zeltspitzen.
    Das Bild (4:3) wird per object-fit:cover skaliert, deshalb wandert der Streifen mit der Fensterbreite mit. */
-.ds-zela .hero-simple h1 { top: max(339px, calc(303px + 3.4vw)); }
-@media (max-width: 900px) { .ds-zela .hero-simple h1 { top: auto; padding-top: 232px; } }   /* mobil: Standard-Lage (liegt dort schon auf dem Baumstreifen) */
+.ds-zela .hero-simple h1 { top: max(307px, calc(271px + 3.4vw)); }
+@media (max-width: 900px) { .ds-zela .hero-simple h1 { top: auto; padding-top: 215px; } }   /* mobil: Standard-Lage (liegt dort schon auf dem Baumstreifen) */
 
 /* Auswahlliste (Dropdown) im Stil der Seite: Petrol-Rahmen, eigener Pfeil, Korallen-Hervorhebung.
    Ältere Browser: eigener Pfeil + gestylte Einträge. Neue Browser (appearance: base-select): auch die aufgeklappte Liste im Seitenstil. */

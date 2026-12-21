@@ -1,0 +1,60 @@
+"""Bilder für das Web aufbereiten (läuft beim Bauen aus genbilder.py):
+1. Ortsdaten entfernen: Kamera-Fotos (JPG) enthalten oft GPS-Koordinaten. Der EXIF-Block wird verlustfrei aus der
+   Originaldatei in bilder/ gelöscht (Bildpunkte bleiben unverändert), sofern das Foto nicht über EXIF gedreht wird.
+2. WebP-Fassungen in mehreren Breiten nach assets/bilder/ (NAME-BREITE-PRÜFSUMME.webp, ohne Metadaten).
+   Der Browser lädt davon nur die Breite, die er braucht (srcset) – statt bis zu 8 MB nur noch ca. 100–300 KB.
+   Neue oder geänderte Fotos bekommen eine neue Prüfsumme; veraltete Fassungen werden gelöscht."""
+import hashlib, os, struct
+from PIL import Image, ImageOps
+
+BREITEN = (640, 1280, 2048)
+QUALITAET = 72
+
+def _exif_segmente(b):
+    """(start, ende) aller APP1-Exif-Segmente einer JPEG-Datei."""
+    if b[:2] != b"\xff\xd8": return []
+    i, seg = 2, []
+    while i + 4 <= len(b) and b[i] == 0xFF:
+        typ = b[i + 1]
+        if typ in (0xD9, 0xDA): break                       # Bildende / Bilddaten beginnen
+        laenge = struct.unpack(">H", b[i + 2:i + 4])[0]
+        if typ == 0xE1 and b[i + 4:i + 10] == b"Exif\0\0": seg.append((i, i + 2 + laenge))
+        i += 2 + laenge
+    return seg
+
+def ortsdaten_entfernen(pfad):
+    """Löscht EXIF (mit GPS) verlustfrei. Gibt True zurück, wenn die Datei geändert wurde."""
+    if not pfad.lower().endswith((".jpg", ".jpeg")): return False
+    with Image.open(pfad) as im:
+        ex = im.getexif()
+        if not ex.get_ifd(0x8825): return False              # keine GPS-Daten
+        if ex.get(274) not in (None, 1):                     # Drehung steckt im EXIF: nicht anfassen, nur warnen
+            print("  Achtung: GPS-Daten in", os.path.basename(pfad), "(gedrehtes Foto, bitte ohne Standort neu hochladen)")
+            return False
+    b = open(pfad, "rb").read()
+    for a, e in reversed(_exif_segmente(b)): b = b[:a] + b[e:]
+    open(pfad, "wb").write(b)
+    print("  GPS/EXIF entfernt:", os.path.basename(pfad))
+    return True
+
+def aufbereiten(root, dateien):
+    """dateien: {stamm: dateiname in bilder/}. Liefert {stamm: [endung, prüfsumme, [breiten]]}."""
+    ziel = os.path.join(root, "assets", "bilder"); os.makedirs(ziel, exist_ok=True)
+    ergebnis, behalten = {}, set()
+    for stamm, datei in sorted(dateien.items()):
+        pfad = os.path.join(root, "bilder", datei)
+        ortsdaten_entfernen(pfad)
+        h = hashlib.sha1(open(pfad, "rb").read()).hexdigest()[:8]
+        with Image.open(pfad) as im:
+            im = ImageOps.exif_transpose(im)
+            breiten = sorted({min(w, im.width) for w in BREITEN})
+            for w in breiten:
+                name = f"{stamm}-{w}-{h}.webp"; behalten.add(name)
+                aus = os.path.join(ziel, name)
+                if os.path.exists(aus): continue
+                kl = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                kl.convert("RGBA" if kl.mode in ("RGBA", "LA", "P") else "RGB").save(aus, "WEBP", quality=QUALITAET, method=6)
+        ergebnis[stamm] = [datei.rpartition(".")[2], h, breiten]
+    for f in os.listdir(ziel):
+        if f not in behalten: os.remove(os.path.join(ziel, f))
+    return ergebnis

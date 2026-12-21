@@ -5,6 +5,7 @@
 Ausgabe: karte_body.svgpart (Inhalt für das inline-<svg>), assets/img/karte-mainz.svg (eigenständige Datei)
 Kartendaten: © OpenStreetMap-Mitwirkende, ODbL"""
 import re, sys, os, math
+from kompakt import svg_kompakt   # Pfade relativ und ohne überflüssige Zeichen schreiben
 HIER = os.path.dirname(os.path.abspath(__file__))
 SRC = open(os.path.join(HIER, "quelle.html")).read().split("\n")
 OUT_ROOT = sys.argv[1]
@@ -110,6 +111,7 @@ KOERPER = (
     '</g>'
     + PIN
 )
+KOERPER = svg_kompakt(KOERPER)
 open(os.path.join(HIER, "karte_body.svgpart"), "w").write(KOERPER)
 
 # eigenständige SVG-Datei (Farben fest eingebaut)

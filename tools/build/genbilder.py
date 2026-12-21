@@ -105,10 +105,14 @@ if unbekannt:
 open(os.path.join(root, "bilder", "README.md"), "w", encoding="utf-8").write("\n".join(L).rstrip("\n") + "\n")
 # Liste der vorhandenen Bilder in bilder.js eintragen: so fragt der Browser nur Dateien an, die es wirklich gibt (statt acht Endungen zu raten)
 import json
-liste = {}
+dateien = {}
 for f in sorted(vorhanden):
     stamm, _, endung = f.rpartition(".")
-    if endung.lower() in ("jpg", "jpeg", "png", "webp") and stamm: liste[stamm] = endung
+    if endung.lower() in ("jpg", "jpeg", "png", "webp") and stamm: dateien[stamm] = f
+# GPS-Daten entfernen und WebP-Fassungen in mehreren Breiten erzeugen (assets/bilder/): je Bild [Endung, Prüfsumme, Breiten]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bildopt import aufbereiten
+liste = aufbereiten(root, dateien)
 bj = os.path.join(root, "assets/js/bilder.js")
 t = open(bj, encoding="utf-8").read()
 zeile = "window.KJG_BILDER = " + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";   // AUTOMATISCH von tools/build/genbilder.py – nicht von Hand ändern\n"

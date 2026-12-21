@@ -157,8 +157,12 @@
     const lazy = el.hasAttribute("eager") ? "" : ' loading="lazy"';
     const klasse = esc(attr(el, "klasse", "media"));
     // bilder.js kennt die vorhandenen Dateien: fehlt das Bild, bleibt nur der Platzhalter (keine unnötige Anfrage)
-    const liste = window.KJG_BILDER, endung = liste ? liste[name] : "jpg";
-    const img = endung ? `<img src="${BASIS}bilder/${esc(name)}.${endung}" data-base="${BASIS}bilder/${esc(name)}" alt="${esc(attr(el, "alt", ""))}"${lazy} decoding="async" onload="this.parentNode.classList.add('geladen')" onerror="kjgBild(this)">` : "";
+    // Eintrag: [Endung, Prüfsumme, Breiten] → WebP-Fassungen aus assets/bilder/ (srcset, Browser wählt die passende Breite)
+    const liste = window.KJG_BILDER, e = liste ? liste[name] : "jpg", endung = Array.isArray(e) ? e[0] : e;
+    const web = Array.isArray(e) && e[1] ? e[2].map((w) => `${BASIS}assets/bilder/${esc(name)}-${w}-${e[1]}.webp ${w}w`) : null;
+    const quelle = web ? ` src="${web[Math.min(1, web.length - 1)].split(" ")[0]}" srcset="${web.join(",")}" sizes="${lazy ? "auto, " : ""}100vw" data-e="${esc(endung)}"`
+                       : ` src="${BASIS}bilder/${esc(name)}.${endung}"`;
+    const img = endung ? `<img${quelle} data-base="${BASIS}bilder/${esc(name)}" alt="${esc(attr(el, "alt", ""))}"${lazy} decoding="async" onload="this.parentNode.classList.add('geladen')" onerror="kjgBild(this)">` : "";
     return vorlage(`<div class="${klasse}${endung ? "" : " fehlt"}" data-bild><span class="ph-label">bilder/${esc(name)}.jpg</span>${img}</div>`);
   }
   const bildTag = (el, eager) => `<kjg-bild name="${esc(attr(el, "bild", ""))}" alt="${esc(attr(el, "bild-alt", ""))}"${eager ? " eager" : ""}></kjg-bild>`;

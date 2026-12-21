@@ -422,22 +422,22 @@ def zahlen_tag(seite):
 reg("Überspringen", "Skip")
 
 # ============================ Ratespiele (Schätzfrage / Mini-Quiz) auf den Angebots- und Aktionsseiten ============================
-# Die richtigen Antworten stammen aus den Zahlenbändern (ZAHLEN) bzw. den Texten der jeweiligen Seite.
+# Die richtigen Antworten stammen aus den Texten der jeweiligen Seite (bewusst NICHT aus dem Zahlenband, damit die Frage dort nicht beantwortet wird).
 RATESPIEL = {
-    "gruppenstunde": dict(art="schaetzen", min=30, max=180, schritt=5, loesung=90, start=60, einheit=("Minuten", "minutes"),
-                          frage=("Wie lange dauert ein Treffen unserer Gruppenstunde?", "How long does one of our group meetings last?")),
-    "mowo": dict(art="quiz", richtig=2, frage=("Wie viele Tage fahren wir zum Monsterwochenende ins Jugendhaus?", "How many days do we spend at the youth hostel for the Monster Weekend?"),
-                 antworten=[("1 Tag", "1 day"), ("2 Tage", "2 days"), ("5 Tage", "5 days")]),
-    "trainee-wochenende": dict(art="schaetzen", min=0, max=24, schritt=1, loesung=8, start=12, einheit=("Stunden", "hours"),
-                               frage=("Wie viele Stunden Training bekommen die Trainees am Wochenende?", "How many hours of training do the trainees get over the weekend?")),
-    "72h-aktion": dict(art="schaetzen", min=0, max=100, schritt=5, loesung=25, start=50, einheit=("Helferinnen und Helfer", "volunteers"),
-                       frage=("Wie viele Helferinnen und Helfer packen bei der 72-Stunden-Aktion mit an?", "How many volunteers take part in the 72-Hour Project?")),
-    "aktion": dict(art="quiz", richtig=2, frage=("Wie viele Einsätze im Stadtteil haben wir pro Jahr?", "How many neighbourhood activities do we do each year?"),
-                   antworten=[("3 Einsätze", "3 activities"), ("6 Einsätze", "6 activities"), ("12 Einsätze", "12 activities")]),
-    "klamottenspende": dict(art="schaetzen", min=0, max=1500, schritt=50, loesung=500, start=750, einheit=("Kleidungsstücke", "items of clothing"),
-                            frage=("Wie viele Kleidungsstücke haben wir schon gesammelt?", "How many items of clothing have we collected so far?")),
-    "tansania": dict(art="schaetzen", min=0, max=10000, schritt=100, loesung=3000, start=5000, einheit=("Euro", "euros"),
-                     frage=("Wie viel Geld haben wir mit unserem Getränkestand für das Krankenhaus gespendet?", "How much money did our drinks stand raise for the hospital?")),
+    "gruppenstunde": dict(art="quiz", richtig=2, frage=("Ab welchem Alter kann ein Kind bei der Gruppenstunde mitmachen?", "From what age can a child join the group meetings?"),
+                          antworten=[("Ab 5 Jahren", "From 5 years"), ("Ab 7 Jahren", "From 7 years"), ("Ab 10 Jahren", "From 10 years")]),
+    "mowo": dict(art="quiz", richtig=2, frage=("Wann im Jahr fahren wir zum Monsterwochenende?", "When in the year do we go on the Monster Weekend?"),
+                 antworten=[("Im Frühling", "In spring"), ("Im Herbst", "In autumn"), ("Im Winter", "In winter")]),
+    "trainee-wochenende": dict(art="schaetzen", min=8, max=20, schritt=1, loesung=15, start=12, einheit=("Jahre", "years"),
+                               frage=("Ab welchem Alter kann man am Trainee-Wochenende teilnehmen?", "From what age can you take part in the Trainee Weekend?")),
+    "72h-aktion": dict(art="quiz", richtig=1, frage=("Wer veranstaltet die 72-Stunden-Aktion bundesweit?", "Who organises the 72-Hour Project nationwide?"),
+                       antworten=[("Katholische Jugendverbände", "Catholic youth associations"), ("Sportvereine", "Sports clubs"), ("Feuerwehren", "Fire brigades")]),
+    "aktion": dict(art="quiz", richtig=1, frage=("Wer entscheidet mit, welche Aufgabe wir im Stadtteil anpacken?", "Who helps decide which task we take on in the neighbourhood?"),
+                   antworten=[("Die Kinder", "The children"), ("Nur die Gruppenleiter", "Only the group leaders"), ("Das Los", "The luck of the draw")]),
+    "klamottenspende": dict(art="quiz", richtig=3, frage=("Wonach sortieren wir die gespendete Kleidung?", "What do we sort the donated clothes by?"),
+                            antworten=[("Nach Farben und Marken", "By colour and brand"), ("Nach Preis", "By price"), ("Nach Größen und Jahreszeiten", "By size and season")]),
+    "tansania": dict(art="schaetzen", min=0, max=5000, schritt=50, loesung=2168.27, start=2500, einheit=("Euro", "euros"),
+                     frage=("Wie viel Geld kam bis Ende Juli 2025 allein online für das Krankenhaus zusammen?", "How much money had been raised online alone for the hospital by the end of July 2025?")),
 }
 reg("Schätz mal!", "Have a guess!")
 
@@ -447,7 +447,7 @@ def ratespiel_tag(seite):
     if r["art"] == "quiz":
         inner = "".join(f"<span>{t(d, e)}</span>" for d, e in r["antworten"])
         return f'<kjg-ratespiel art="quiz" richtig="{r["richtig"]}"><p>{f}</p>{inner}</kjg-ratespiel>'
-    return (f'<kjg-ratespiel art="schaetzen" min="{r["min"]}" max="{r["max"]}" schritt="{r["schritt"]}" loesung="{r["loesung"]}" '
+    return (f'<kjg-ratespiel art="schaetzen" start="{r["start"]}" min="{r["min"]}" max="{r["max"]}" schritt="{r["schritt"]}" loesung="{r["loesung"]}" '
             f'><p>{f}</p><span>{t(*r["einheit"])}</span></kjg-ratespiel>')   # Einheit als Textknoten (wird so auch ins Englische übersetzt)
 
 # ============================ Team: Lagerfeuer-Scrollytelling ============================

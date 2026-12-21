@@ -16,7 +16,7 @@ KJG.beiBereit(() => {
     }
     const regler = box.querySelector(".rs-range"), wert = box.querySelector(".rs-wert"), los = box.querySelector(".rs-los");
     const mitte = Math.round((Number(regler.min) + Number(regler.max)) / 2 / Number(regler.step)) * Number(regler.step);
-    regler.value = mitte;
+    regler.value = box.dataset.start || mitte;
     const zeigen = () => { wert.textContent = zahl.format(Number(regler.value)); regler.style.setProperty("--p", ((regler.value - regler.min) / (regler.max - regler.min) * 100) + "%"); };
     regler.addEventListener("input", zeigen); zeigen();
     los.addEventListener("click", () => {

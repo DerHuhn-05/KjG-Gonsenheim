@@ -282,7 +282,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
       : `<div class="rs-regler"><output class="rs-wert" for="${id}-r">${esc(attr(el, "start", ""))}</output><span class="rs-einheit">${esc(einheit)}</span></div>
       <input type="range" id="${id}-r" class="rs-range" min="${esc(attr(el, "min", "0"))}" max="${esc(attr(el, "max", "100"))}" step="${esc(attr(el, "schritt", "1"))}" aria-labelledby="${id}-f">
       <button type="button" class="btn rs-los">${T("Auflösen", "Reveal")}</button>`;
-    return vorlage(`<section class="ratespiel" data-art="${esc(art)}" data-loesung="${esc(attr(el, art === "quiz" ? "richtig" : "loesung", ""))}" data-einheit="${esc(einheit)}" aria-labelledby="${id}-t">
+    return vorlage(`<section class="ratespiel" data-art="${esc(art)}" data-start="${esc(attr(el, "start", ""))}" data-loesung="${esc(attr(el, art === "quiz" ? "richtig" : "loesung", ""))}" data-einheit="${esc(einheit)}" aria-labelledby="${id}-t">
   <div class="rs-box">
     <h2 id="${id}-t">${art === "quiz" ? T("Mini-Quiz", "Mini quiz") : T("Schätz mal!", "Have a guess!")}</h2>
     <p class="rs-frage" id="${id}-f">${frage}</p>

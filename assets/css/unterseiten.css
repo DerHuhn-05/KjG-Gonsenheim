@@ -423,7 +423,9 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .sub .formular input[type="date"], .sub .formular select, .sub .formular textarea {
   width: 100%; box-sizing: border-box; padding: 13px 14px; border: 2px solid var(--teal); border-radius: 0; background: var(--white); color: #000; font: 400 18px/1.4 var(--i); }
 .sub .formular textarea { resize: vertical; min-height: 160px; }
-.sub .formular input:focus-visible, .sub .formular select:focus-visible, .sub .formular textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Fokus: nur der vorhandene Rahmen färbt sich Koralle (kein zweiter Rahmen außen herum) */
+.sub .formular input:not([type="checkbox"]):not([type="radio"]):focus, .sub .formular select:focus, .sub .formular textarea:focus { outline: none; border-color: var(--accent); }
+.sub .formular input[type="checkbox"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sub .formular input:user-invalid, .sub .formular select:user-invalid, .sub .formular textarea:user-invalid { border-color: var(--accent); }
 .sub .f-gruppe { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0; padding: 22px 22px 24px; border: 2px solid var(--teal); }
 .sub .f-gruppe[hidden] { display: none; }
@@ -480,7 +482,7 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 .sub .f-schalter input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .sub .f-schalter span { display: block; padding: 12px 10px; border-radius: 999px; text-align: center; font: 600 18px/1.2 var(--i); color: var(--teal); transition: background .2s, color .2s; }
 .sub .f-schalter input:checked + span { background: var(--teal); color: #fff; }
-.sub .f-schalter input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sub .f-schalter:has(input:focus-visible) { border-color: var(--accent); }   /* Tastatur: Rahmen des Schalters färbt sich, kein Zusatzrahmen */
 .sub .f-getrennt { grid-column: 1 / -1; margin-top: -8px; }
 @media (max-width: 960px) { .sub .f-schalter span { padding: 11px 6px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .sub .f-schalter span { transition: none; } }

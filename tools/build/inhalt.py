@@ -745,7 +745,7 @@ KF_TEXTE = {
     "soziales": t("Soziale Aktionen", "Social projects"), "soz_thema": t("Um welche Aktion geht es?", "Which project is it about?"),
 }
 KF_AUSWAHL = {
-    "leih_zelt": [_opt("schlafzelte", "Schlafzelte", "Sleeping tents"), _opt("hauszelte", "Hauszelte", "House tents")],
+    "leih_zelt": [_opt("hauszelte", "Hauszelte", "House tents"), _opt("schlafzelte", "Schlafzelte", "Sleeping tents")],
     "soz_thema": [_opt("72h", "72-Stunden-Aktion", "72-hour project"), _opt("tansania", "Hilfe für Tansania / Spenden", "Help for Tanzania / donations"),
                   _opt("stadtteil", "Hilfe im Stadtteil", "Help in the neighbourhood"), _opt("klamotten", "Klamottenspende", "Clothing donation"), _opt("sonstiges", "Sonstiges", "Other")],
 }

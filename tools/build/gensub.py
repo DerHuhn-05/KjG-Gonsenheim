@@ -184,9 +184,9 @@ def _gruppe(thema, titel, *felder, offen=False):
     return f'<fieldset class="f-gruppe" data-thema="{thema}"{"" if offen else " hidden"}><legend>{titel}</legend>\n{chr(10).join(felder)}\n</fieldset>'
 
 def _leihfelder():
-    """Zelte und Bubble Balls: Hinweis „getrennte Anfragen“, bei Zelten die Zeltart (Schlaf-/Hauszelte), Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe"""
+    """Zelte und Bubble Balls: Hinweis „getrennte Anfragen“, bei Zelten die Zeltart (Haus-/Schlafzelte, Hauszelte vorausgewählt), Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe"""
     return [f'<p class="f-hinweis f-getrennt">{KF_TEXTE["leih_getrennt"]}</p>',
-            _schalter("leih_zelt", was="zelte"),
+            _schalter("leih_zelt", vorauswahl="hauszelte", was="zelte"),
             _feld("leih_anzahl", "number", True, min=1, max=99, inputmode="numeric"),
             '<div class="f-zeile">' + _feld("leih_von", "date", True) + _feld("leih_bis", "date", True) + '</div>',
             f'<p class="f-hinweis">{KF_TEXTE["datum_hinweis"]}</p>',

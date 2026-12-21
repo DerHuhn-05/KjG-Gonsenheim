@@ -3,12 +3,33 @@
    Originaldatei in bilder/ gelöscht (Bildpunkte bleiben unverändert), sofern das Foto nicht über EXIF gedreht wird.
 2. WebP-Fassungen in mehreren Breiten nach assets/bilder/ (NAME-BREITE-PRÜFSUMME.webp, ohne Metadaten).
    Der Browser lädt davon nur die Breite, die er braucht (srcset) – statt bis zu 8 MB nur noch ca. 100–300 KB.
-   Neue oder geänderte Fotos bekommen eine neue Prüfsumme; veraltete Fassungen werden gelöscht."""
+   Neue oder geänderte Fotos bekommen eine neue Prüfsumme; veraltete Fassungen werden gelöscht.
+3. Zu große Originale (über 2400 px oder über 600 KB) in bilder/ selbst verkleinern: längste Seite höchstens 2400 px, JPEG-Qualität 82.
+   Dateiname und Endung bleiben gleich, die Seite merkt davon nichts."""
 import hashlib, os, struct
 from PIL import Image, ImageOps
 
 BREITEN = (640, 1280, 2048)
 QUALITAET = 72
+ORIGINAL_MAX, ORIGINAL_KB = 2400, 600
+
+def original_verkleinern(pfad):
+    """Verkleinert ein zu großes Original in bilder/ (Bild bleibt, nur weniger Pixel/Bytes). True, wenn geändert."""
+    if not pfad.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): return False
+    with Image.open(pfad) as im:
+        if im.info.get("comment") == b"kjg-web": return False   # schon einmal verkleinert: nie erneut komprimieren
+        if max(im.size) <= ORIGINAL_MAX and os.path.getsize(pfad) <= ORIGINAL_KB * 1024: return False
+        im = ImageOps.exif_transpose(im)
+        f = min(1, ORIGINAL_MAX / max(im.size))
+        if f < 1: im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
+        art = {"jpg": "JPEG", "jpeg": "JPEG", "png": "PNG", "webp": "WEBP"}[pfad.rpartition(".")[2].lower()]
+        if art == "JPEG": im = im.convert("RGB")
+        vorher = os.path.getsize(pfad)
+        im.save(pfad + ".tmp", art, **({"quality": 82, "optimize": True, "progressive": True, "comment": b"kjg-web"} if art == "JPEG" else {"optimize": True} if art == "PNG" else {"quality": 82}))
+    if os.path.getsize(pfad + ".tmp") >= vorher: os.remove(pfad + ".tmp"); return False
+    os.replace(pfad + ".tmp", pfad)
+    print(f"  verkleinert: {os.path.basename(pfad)} {vorher // 1024} KB -> {os.path.getsize(pfad) // 1024} KB")
+    return True
 
 def _exif_segmente(b):
     """(start, ende) aller APP1-Exif-Segmente einer JPEG-Datei."""
@@ -44,6 +65,7 @@ def aufbereiten(root, dateien):
     for stamm, datei in sorted(dateien.items()):
         pfad = os.path.join(root, "bilder", datei)
         ortsdaten_entfernen(pfad)
+        original_verkleinern(pfad)
         h = hashlib.sha1(open(pfad, "rb").read()).hexdigest()[:8]
         with Image.open(pfad) as im:
             im = ImageOps.exif_transpose(im)

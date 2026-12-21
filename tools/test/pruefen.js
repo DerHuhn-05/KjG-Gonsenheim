@@ -73,7 +73,11 @@ const verleihseite = (material) => async (seite, ort) => {
   await seite.click(".f-senden");   // leer abschicken → Hinweis, es wird nichts verschickt
   await warten(seite, 200);
   const fehlende = await seite.$$eval("#kontaktformular input:invalid, #kontaktformular select:invalid, #kontaktformular textarea:invalid", (f) => [...new Set(f.map((x) => x.name))].sort().join());
-  const soll = ["einwilligung", "email", "leih_anzahl", "leih_bis", "leih_von", "name"].concat(material === "zelte" ? ["leih_zelt"] : []).sort().join();
+  const soll = ["einwilligung", "email", "leih_anzahl", "leih_bis", "leih_von", "name"].join();   // Zeltart ist Pflicht, aber mit „Hauszelte“ vorausgewählt
+  if (material === "zelte") {
+    const zelt = await seite.$eval('input[name="leih_zelt"]:checked', (x) => x.value + (x.required ? "" : " (nicht Pflicht)")).catch(() => "nichts");
+    if (zelt !== "hauszelte") melden(ort, `Verleih-Formular: Zeltart sollte „hauszelte“ (Pflicht) vorausgewählt sein, ist ${zelt}`);
+  }
   if (fehlende !== soll) melden(ort, `Verleih-Formular: Pflichtfelder stimmen nicht (gefunden: ${fehlende}; erwartet: ${soll})`);
   if (await seite.$eval("#f-nachricht", (n) => n.required)) melden(ort, "Verleih-Formular: Nachricht muss freiwillig sein");
 };

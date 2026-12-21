@@ -421,6 +421,35 @@ def zahlen_tag(seite):
 
 reg("Überspringen", "Skip")
 
+# ============================ Ratespiele (Schätzfrage / Mini-Quiz) auf den Angebots- und Aktionsseiten ============================
+# Die richtigen Antworten stammen aus den Zahlenbändern (ZAHLEN) bzw. den Texten der jeweiligen Seite.
+RATESPIEL = {
+    "gruppenstunde": dict(art="schaetzen", min=30, max=180, schritt=5, loesung=90, start=60, einheit=("Minuten", "minutes"),
+                          frage=("Wie lange dauert ein Treffen unserer Gruppenstunde?", "How long does one of our group meetings last?")),
+    "mowo": dict(art="quiz", richtig=2, frage=("Wie viele Tage fahren wir zum Monsterwochenende ins Jugendhaus?", "How many days do we spend at the youth hostel for the Monster Weekend?"),
+                 antworten=[("1 Tag", "1 day"), ("2 Tage", "2 days"), ("5 Tage", "5 days")]),
+    "trainee-wochenende": dict(art="schaetzen", min=0, max=24, schritt=1, loesung=8, start=12, einheit=("Stunden", "hours"),
+                               frage=("Wie viele Stunden Training bekommen die Trainees am Wochenende?", "How many hours of training do the trainees get over the weekend?")),
+    "72h-aktion": dict(art="schaetzen", min=0, max=100, schritt=5, loesung=25, start=50, einheit=("Helferinnen und Helfer", "volunteers"),
+                       frage=("Wie viele Helferinnen und Helfer packen bei der 72-Stunden-Aktion mit an?", "How many volunteers take part in the 72-Hour Project?")),
+    "aktion": dict(art="quiz", richtig=2, frage=("Wie viele Einsätze im Stadtteil haben wir pro Jahr?", "How many neighbourhood activities do we do each year?"),
+                   antworten=[("3 Einsätze", "3 activities"), ("6 Einsätze", "6 activities"), ("12 Einsätze", "12 activities")]),
+    "klamottenspende": dict(art="schaetzen", min=0, max=1500, schritt=50, loesung=500, start=750, einheit=("Kleidungsstücke", "items of clothing"),
+                            frage=("Wie viele Kleidungsstücke haben wir schon gesammelt?", "How many items of clothing have we collected so far?")),
+    "tansania": dict(art="schaetzen", min=0, max=10000, schritt=100, loesung=3000, start=5000, einheit=("Euro", "euros"),
+                     frage=("Wie viel Geld haben wir mit unserem Getränkestand für das Krankenhaus gespendet?", "How much money did our drinks stand raise for the hospital?")),
+}
+reg("Schätz mal!", "Have a guess!")
+
+def ratespiel_tag(seite):
+    r = RATESPIEL[seite]
+    f = t(*r["frage"])
+    if r["art"] == "quiz":
+        inner = "".join(f"<span>{t(d, e)}</span>" for d, e in r["antworten"])
+        return f'<kjg-ratespiel art="quiz" richtig="{r["richtig"]}"><p>{f}</p>{inner}</kjg-ratespiel>'
+    return (f'<kjg-ratespiel art="schaetzen" min="{r["min"]}" max="{r["max"]}" schritt="{r["schritt"]}" loesung="{r["loesung"]}" '
+            f'><p>{f}</p><span>{t(*r["einheit"])}</span></kjg-ratespiel>')   # Einheit als Textknoten (wird so auch ins Englische übersetzt)
+
 # ============================ Team: Lagerfeuer-Scrollytelling ============================
 # je Person in TEAM-Reihenfolge: (Stichworte DE, Stichworte EN, Lieblingslied)
 FEUER_PERSON = [

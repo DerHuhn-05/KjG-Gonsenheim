@@ -259,12 +259,12 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 
 {jump([("teaser", ta), ("vorbereitungen", tb)] + ([("anfrage", KF_TEXTE["anfrage_sprung"])] if anfrage else []), "jump-detail")}
 
-{zahlen_tag(pg)}
+{ratespiel_tag(pg) + chr(10) * 2 if pg in RATESPIEL else ""}{zahlen_tag(pg)}
 
 {teil_a}
 
 {zitat}{teil_b}{chr(10) * 2 + angebot_faq(pg) if pg in ANGEBOT_FAQ else ""}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else "")) + mehr   # Kontaktformular vor „Mehr dazu“
-    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
+    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf", "ratespiel") if pg in RATESPIEL else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", ZW("72h Aktion"), "72h-Aktion", kontakt=True, links=LINKS_72H)

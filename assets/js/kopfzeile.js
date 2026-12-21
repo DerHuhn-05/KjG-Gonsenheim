@@ -26,6 +26,19 @@ KJG.beiBereit(() => {
   const pruefen = () => header.classList.toggle("scrolled", window.scrollY > SCHWELLE || header.classList.contains("open") || document.body.classList.contains("fehlerseite"));   // 404-Seite: Leiste immer petrolfarben (kein Bild darunter)
   KJG.beimScrollen(pruefen);
 
+  // Lesefortschritt: dünner Korallen-Balken direkt unter der Kopfzeile, wächst mit dem Scrollweg von 0 bis 100 %
+  const fortschritt = document.createElement("div");
+  fortschritt.className = "scroll-fortschritt";
+  fortschritt.setAttribute("aria-hidden", "true");
+  header.appendChild(fortschritt);
+  const fortschrittSetzen = () => {
+    const weg = document.documentElement.scrollHeight - window.innerHeight;
+    fortschritt.style.transform = `scaleX(${weg > 0 ? Math.min(1, Math.max(0, window.scrollY / weg)) : 0})`;
+  };
+  KJG.beimScrollen(fortschrittSetzen);
+  window.addEventListener("resize", fortschrittSetzen, { passive: true });
+  window.addEventListener("load", fortschrittSetzen);
+
   const knopf = document.querySelector(".menu-toggle");
   if (!knopf) return;
   const abdunkeln = document.createElement("div");   // Klick daneben schließt das Menü

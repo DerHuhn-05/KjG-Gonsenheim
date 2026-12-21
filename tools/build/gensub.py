@@ -214,7 +214,7 @@ def kontaktformular(vorauswahl=None):
   {_feld("telefon", "tel", maxlength=40, autocomplete="tel")}'''
     nachricht = f'''<div class="f-feld"><label for="f-nachricht"><span class="f-l-std"{" hidden" if leihen else ""}>{KF_TEXTE["nachricht"]}{_pflicht(True)}</span><span class="f-l-leihen"{"" if leihen else " hidden"}>{KF_TEXTE["nachricht_leihen"]}</span></label>
     <textarea id="f-nachricht" name="nachricht" rows="{5 if leihen else 7}"{"" if leihen else " required"} minlength="5" maxlength="2000"></textarea>
-    <p class="f-hinweis">{KF_TEXTE["hinweis"]}</p></div>'''
+    <p class="f-hinweis">{KF_TEXTE["hinweis"]}</p>{"".join(f'<span class="f-tipp" data-tipp="{k}" hidden>{x}</span>' for k, v in KF_TIPPS.items() for x in v)}</div>'''
     ein = f'''<div class="f-ein"><input id="f-einwilligung" name="einwilligung" type="checkbox" required>
     <label for="f-einwilligung">{KF_TEXTE["ein1"]} <a href="datenschutz.html">{KF_TEXTE["ein2"]}</a> {KF_TEXTE["ein3"]}{_pflicht(True)}</label></div>'''
     mail = f'''<p class="f-hinweis f-mail">{KF_TEXTE["mail1"]} <a href="mailto:kjg.mainzgonsenheim@gmail.com">kjg.mainzgonsenheim@gmail.com</a>.</p>''' if leihen else ""

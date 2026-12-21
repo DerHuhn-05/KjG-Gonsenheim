@@ -20,6 +20,16 @@ KJG.beiBereit(() => {
   const von = form.elements.leih_von, bis = form.elements.leih_bis;
 
   // Zeltart (Schlaf-/Hauszelte) nur bei „Zelte“ – dann Pflicht
+  // Wechselnde Beispiele als Platzhalter im Nachrichtenfeld beim Ausleihen (Texte stehen versteckt im Formular, je Thema)
+  let tippTakt = 0;
+  const tippsZeigen = (art) => {
+    clearInterval(tippTakt);
+    const tipps = [...form.querySelectorAll(`.f-tipp[data-tipp="${art}"]`)].map((s) => s.textContent);
+    nachricht.placeholder = tipps[0] || "";
+    if (tipps.length < 2) return;
+    let i = 0;
+    tippTakt = setInterval(() => { if (!nachricht.value) nachricht.placeholder = tipps[i = (i + 1) % tipps.length]; }, 3500);
+  };
   const zeigeMaterial = () => form.querySelectorAll("[data-was]").forEach((feld) => {
     const an = feld.dataset.was === thema.value;
     feld.hidden = !an;
@@ -31,6 +41,7 @@ KJG.beiBereit(() => {
     nachricht.required = !leihen;
     if (labelStd) labelStd.hidden = leihen;
     if (labelLeihen) labelLeihen.hidden = !leihen;
+    tippsZeigen(leihen ? thema.value : "");
   };
   const zeigeGruppe = () => {
     gruppen.forEach((g) => {

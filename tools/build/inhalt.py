@@ -705,6 +705,21 @@ KF_EINLEITUNG = t("Schreibt uns: Wählt zuerst, worum es geht. Dann fragen wir n
                   "Write to us: first choose what it is about. Then we only ask for what we really need to give you a quick answer.")
 KF_THEMEN = [_opt("allgemein", "Allgemeines", "General"), _opt("zelte", "Zelte", "Tents"),
              _opt("bubbleball", "Bubble Balls", "Bubble balls"), _opt("soziales", "Soziale Aktionen", "Social projects")]
+# Wechselnde Platzhalter im Feld „Weitere Wünsche oder Fragen“ (Ausleihen), je Thema – kontaktformular.js blendet sie nacheinander ein
+KF_TIPPS = {
+    "zelte": [t("z. B. Wir benötigen Hilfe beim Aufbau.", "e.g. We need help setting up."),
+              t("z. B. Könnt ihr die Zelte auch bringen und wieder abholen?", "e.g. Could you deliver the tents and pick them up again?"),
+              t("z. B. Wir möchten die Zelte schon am Vortag abholen.", "e.g. We would like to pick up the tents the day before."),
+              t("z. B. Wie viele Personen passen in ein Zelt?", "e.g. How many people fit in one tent?"),
+              t("z. B. Wir zelten auf einer Wiese mit hartem Boden.", "e.g. We are camping on a meadow with hard ground."),
+              t("z. B. Wir brauchen eine kurze Einweisung beim Abholen.", "e.g. We need a short introduction when picking up.")],
+    "bubbleball": [t("z. B. Wir benötigen Hilfe beim Aufbau und Aufpumpen.", "e.g. We need help setting up and inflating."),
+                   t("z. B. Ist eine Pumpe dabei?", "e.g. Is a pump included?"),
+                   t("z. B. Könnt ihr jemanden zur Betreuung mitschicken?", "e.g. Could you send someone to supervise?"),
+                   t("z. B. Habt ihr Spielideen für Kinder von 8 bis 12 Jahren?", "e.g. Do you have game ideas for children aged 8 to 12?"),
+                   t("z. B. Wir spielen in einer Halle, nicht draußen.", "e.g. We are playing in a hall, not outdoors."),
+                   t("z. B. Wir brauchen die Bälle für ein Sommerfest mit ca. 30 Leuten.", "e.g. We need the balls for a summer party with about 30 people.")],
+}
 KF_TEXTE = {
     "thema": t("Worum geht es?", "What is it about?"), "bitte": t("Bitte wählen", "Please choose"),
     "name": t("Name", "Name"), "email": t("E-Mail-Adresse", "Email address"), "telefon": t("Telefon (für Rückfragen, freiwillig)", "Phone (for questions, optional)"),

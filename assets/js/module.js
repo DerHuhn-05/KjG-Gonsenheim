@@ -21,7 +21,6 @@
      kjg-zitat (klasse, bild, bild-alt)                         Zitat; Kinder: p, strong, span
      kjg-frage                          FAQ-Eintrag; Kinder: span (Frage), p (Antwort)
      kjg-hero (klasse, bild, bild-alt)  Seitenkopf mit Bild; Kind: h1
-     kjg-ratespiel                      Schätzfrage mit Regler, siehe ratespiel.js
      kjg-zahlen                         Zahlenband mit drei Kennzahlen; Kinder: <span icon="uhr" zahl="72">Beschriftung</span>
      kjg-kontakt                        Kontaktband am Seitenende (Formular, Mail, Instagram); optional Attribut formular="kontakt.html?thema=…" und nur-formular (dann ohne Mail und Instagram), Kinder h2, p für eigenen Titel/Text
      kjg-scrollhinweis                  „Überspringen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
@@ -268,25 +267,6 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
     return f;
   }
 
-  // ---- Ratespiel (Schätzfrage); Ablauf in ratespiel.js ----------------------------------------
-  //  <kjg-ratespiel min max schritt start loesung><p>Frage</p><span>Einheit</span></kjg-ratespiel>
-  let rsZaehler = 0;
-  function ratespiel(el) {
-    const id = "rs" + (++rsZaehler);
-    const frage = el.querySelector(":scope > p").innerHTML;
-    const einheit = el.querySelector(":scope > span") ? el.querySelector(":scope > span").textContent : "";
-    return vorlage(`<section class="ratespiel" data-start="${esc(attr(el, "start", ""))}" data-loesung="${esc(attr(el, "loesung", ""))}" data-einheit="${esc(einheit)}" aria-labelledby="${id}-t">
-  <div class="rs-box">
-    <h2 id="${id}-t">${T("Schätz mal!", "Have a guess!")}</h2>
-    <p class="rs-frage" id="${id}-f">${frage}</p>
-    <div class="rs-regler"><output class="rs-wert" for="${id}-r"></output><span class="rs-einheit">${esc(einheit)}</span></div>
-    <input type="range" id="${id}-r" class="rs-range" min="${esc(attr(el, "min", "0"))}" max="${esc(attr(el, "max", "100"))}" step="${esc(attr(el, "schritt", "1"))}" aria-labelledby="${id}-f">
-    <button type="button" class="btn rs-los">${T("Auflösen", "Reveal")}</button>
-    <p class="rs-ergebnis" role="status" aria-live="polite" hidden></p>
-  </div>
-</section>`);
-  }
-
   // ---- Zahlenband ----------------------------------------------------------------------------------------
   // Drei Kennzahlen wie auf der Team-Seite; die Zahl zählt beim Erscheinen hoch (main.js). icon = Datei in icons/
   const ZAHLEN_ICON = {   // Name → [Datei, Breite, Höhe]
@@ -335,7 +315,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
   const MODULE = {
     "kjg-header": header, "kjg-footer": footer, "kjg-bild": bild, "kjg-sprung": sprung, "kjg-kachel": kachel,
     "kjg-eventkachel": eventkachel, "kjg-karte": karte, "kjg-abschnitt": abschnitt,
-    "kjg-zitat": zitat, "kjg-zahlen": zahlen, "kjg-ratespiel": ratespiel, "kjg-kontakt": kontakt, "kjg-scrollhinweis": scrollhinweis, "kjg-frage": frage, "kjg-hero": hero, "kjg-hero-split": heroSplit,
+    "kjg-zitat": zitat, "kjg-zahlen": zahlen, "kjg-kontakt": kontakt, "kjg-scrollhinweis": scrollhinweis, "kjg-frage": frage, "kjg-hero": hero, "kjg-hero-split": heroSplit,
   };
   const SELEKTOR = Object.keys(MODULE).join(",");
 

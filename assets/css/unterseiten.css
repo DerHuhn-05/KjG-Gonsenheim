@@ -566,31 +566,3 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
   .sub .formular select option:checked { background: var(--teal); color: #fff; }
   .sub .formular select option:checked:hover { background: var(--teal); color: #fff; }
 }
-
-/* ---------- Ratespiel (Schätzfrage) zwischen Sprungmarken und Zahlenband ---------- */
-.sub .jump-section:has(+ .ratespiel) { padding-bottom: 56px; }
-.sub .ratespiel { padding: 0 0 64px; }
-.sub .ratespiel + .stats { margin-bottom: 100px; }
-.sub .rs-box { width: 720px; max-width: calc(100% - 32px); margin-inline: auto; box-sizing: border-box; padding: 32px 36px 36px; border: 2px solid var(--teal); display: flex; flex-direction: column; gap: 18px; }
-.sub .rs-box h2 { color: var(--teal); font: 800 20px/1.2 var(--i); letter-spacing: .4px; text-transform: uppercase; }
-.sub .rs-frage { font: 700 26px/34px var(--i); }
-.sub .rs-regler { display: flex; align-items: baseline; gap: 10px; color: var(--teal); }
-.sub .rs-wert { font: 800 52px/1 var(--i); font-variant-numeric: tabular-nums; }
-.sub .rs-einheit { font: 500 22px/1.2 var(--i); }
-.sub .rs-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; margin: 10px 0; border-radius: 999px; cursor: pointer; --p: 50%;
-  background: linear-gradient(to right, var(--accent) var(--p), #d9e6e6 var(--p)); }
-.sub .rs-range::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--teal); }
-.sub .rs-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--teal); }
-.sub .rs-range:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-.sub .rs-range:disabled { cursor: default; }
-.sub .rs-box .rs-los { width: auto; height: 56px; margin-top: 4px; padding: 0 36px; align-self: flex-start; background: var(--teal); color: #fff; font: 600 22px/1 var(--i); letter-spacing: 0; cursor: pointer; border: 0; }
-.sub .rs-box .rs-los:hover { background: #005f60; text-decoration: none; }
-.sub .rs-ergebnis { font: 400 20px/1.5 var(--i); }
-.sub .rs-ergebnis[hidden] { display: none; }
-@media (max-width: 960px) {
-  .sub .ratespiel { padding-bottom: 48px; }
-  .sub .ratespiel + .stats { margin-bottom: 56px; }
-  .sub .rs-box { padding: 24px 20px 28px; }
-  .sub .rs-frage { font-size: 22px; line-height: 30px; }
-  .sub .rs-wert { font-size: 44px; }
-}

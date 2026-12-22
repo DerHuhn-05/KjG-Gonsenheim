@@ -421,22 +421,6 @@ def zahlen_tag(seite):
 
 reg("Überspringen", "Skip")
 
-# ============================ Ratespiele (Schätzfrage / Mini-Quiz) auf den Angebots- und Aktionsseiten ============================
-# Die richtigen Antworten stammen aus den Texten der jeweiligen Seite (bewusst NICHT aus dem Zahlenband, damit die Frage dort nicht beantwortet wird).
-RATESPIEL = {
-    "trainee-wochenende": dict(art="schaetzen", min=8, max=20, schritt=1, loesung=15, start=12, einheit=("Jahre", "years"),
-                               frage=("Ab welchem Alter kann man am Trainee-Wochenende teilnehmen?", "From what age can you take part in the Trainee Weekend?")),
-    "tansania": dict(art="schaetzen", min=0, max=5000, schritt=50, loesung=2168.27, start=2500, einheit=("Euro", "euros"),
-                     frage=("Wie viel Geld kam bis Ende Juli 2025 allein online für das Krankenhaus zusammen?", "How much money had been raised online alone for the hospital by the end of July 2025?")),
-}
-reg("Schätz mal!", "Have a guess!")
-
-def ratespiel_tag(seite):
-    r = RATESPIEL[seite]
-    f = t(*r["frage"])
-    return (f'<kjg-ratespiel art="schaetzen" start="{r["start"]}" min="{r["min"]}" max="{r["max"]}" schritt="{r["schritt"]}" loesung="{r["loesung"]}" '
-            f'><p>{f}</p><span>{t(*r["einheit"])}</span></kjg-ratespiel>')   # Einheit als Textknoten (wird so auch ins Englische übersetzt)
-
 # ============================ Team: Lagerfeuer-Scrollytelling ============================
 # je Person in TEAM-Reihenfolge: (Stichworte DE, Stichworte EN, Lieblingslied)
 FEUER_PERSON = [

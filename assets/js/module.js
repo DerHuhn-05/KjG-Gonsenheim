@@ -21,7 +21,7 @@
      kjg-zitat (klasse, bild, bild-alt)                         Zitat; Kinder: p, strong, span
      kjg-frage                          FAQ-Eintrag; Kinder: span (Frage), p (Antwort)
      kjg-hero (klasse, bild, bild-alt)  Seitenkopf mit Bild; Kind: h1
-     kjg-ratespiel                      Schätzfrage (art="schaetzen") oder Mini-Quiz (art="quiz"), siehe ratespiel.js
+     kjg-ratespiel                      Schätzfrage mit Regler, siehe ratespiel.js
      kjg-zahlen                         Zahlenband mit drei Kennzahlen; Kinder: <span icon="uhr" zahl="72">Beschriftung</span>
      kjg-kontakt                        Kontaktband am Seitenende (Formular, Mail, Instagram); optional Attribut formular="kontakt.html?thema=…" und nur-formular (dann ohne Mail und Instagram), Kinder h2, p für eigenen Titel/Text
      kjg-scrollhinweis                  „Überspringen“ mit Pfeil (in Scrollytellings; Sichtbarkeit steuert main.js)
@@ -268,25 +268,20 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
     return f;
   }
 
-  // ---- Ratespiel (Schätzfrage oder Mini-Quiz); Ablauf in ratespiel.js ----------------------------------------
-  //  <kjg-ratespiel art="schaetzen" min max schritt loesung einheit><p>Frage</p></kjg-ratespiel>
-  //  <kjg-ratespiel art="quiz" richtig="2"><p>Frage</p><span>Antwort 1</span><span>Antwort 2</span>…</kjg-ratespiel>
+  // ---- Ratespiel (Schätzfrage); Ablauf in ratespiel.js ----------------------------------------
+  //  <kjg-ratespiel min max schritt start loesung><p>Frage</p><span>Einheit</span></kjg-ratespiel>
   let rsZaehler = 0;
   function ratespiel(el) {
-    const art = attr(el, "art", "schaetzen"), id = "rs" + (++rsZaehler);
+    const id = "rs" + (++rsZaehler);
     const frage = el.querySelector(":scope > p").innerHTML;
-    const antworten = [...el.querySelectorAll(":scope > span")];
-    const einheit = art === "quiz" ? "" : (antworten[0] ? antworten[0].textContent : "");
-    const bedienung = art === "quiz"
-      ? `<div class="rs-antworten" role="group" aria-labelledby="${id}-f">${antworten.map((sp, i) => `<button type="button" class="rs-antwort" data-i="${i + 1}">${sp.innerHTML}</button>`).join("")}</div>`
-      : `<div class="rs-regler"><output class="rs-wert" for="${id}-r">${esc(attr(el, "start", ""))}</output><span class="rs-einheit">${esc(einheit)}</span></div>
-      <input type="range" id="${id}-r" class="rs-range" min="${esc(attr(el, "min", "0"))}" max="${esc(attr(el, "max", "100"))}" step="${esc(attr(el, "schritt", "1"))}" aria-labelledby="${id}-f">
-      <button type="button" class="btn rs-los">${T("Auflösen", "Reveal")}</button>`;
-    return vorlage(`<section class="ratespiel" data-art="${esc(art)}" data-start="${esc(attr(el, "start", ""))}" data-loesung="${esc(attr(el, art === "quiz" ? "richtig" : "loesung", ""))}" data-einheit="${esc(einheit)}" aria-labelledby="${id}-t">
+    const einheit = el.querySelector(":scope > span") ? el.querySelector(":scope > span").textContent : "";
+    return vorlage(`<section class="ratespiel" data-start="${esc(attr(el, "start", ""))}" data-loesung="${esc(attr(el, "loesung", ""))}" data-einheit="${esc(einheit)}" aria-labelledby="${id}-t">
   <div class="rs-box">
-    <h2 id="${id}-t">${art === "quiz" ? T("Mini-Quiz", "Mini quiz") : T("Schätz mal!", "Have a guess!")}</h2>
+    <h2 id="${id}-t">${T("Schätz mal!", "Have a guess!")}</h2>
     <p class="rs-frage" id="${id}-f">${frage}</p>
-    ${bedienung}
+    <div class="rs-regler"><output class="rs-wert" for="${id}-r"></output><span class="rs-einheit">${esc(einheit)}</span></div>
+    <input type="range" id="${id}-r" class="rs-range" min="${esc(attr(el, "min", "0"))}" max="${esc(attr(el, "max", "100"))}" step="${esc(attr(el, "schritt", "1"))}" aria-labelledby="${id}-f">
+    <button type="button" class="btn rs-los">${T("Auflösen", "Reveal")}</button>
     <p class="rs-ergebnis" role="status" aria-live="polite" hidden></p>
   </div>
 </section>`);

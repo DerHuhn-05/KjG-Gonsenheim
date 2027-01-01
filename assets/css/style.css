@@ -848,3 +848,5 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 /* Startseite: weißer Streifen zwischen „Unser Team“ und „Über uns“ – beide Flächen sind petrolfarben und liefen sonst ineinander */
 .tile + .about { margin-top: 60px; }
 @media (max-width: 860px) { .tile + .about { margin-top: 40px; } }
+/* direkt eingesetzte Grafik (module.js: grafikEinsetzen), liegt genau auf dem unsichtbar geschalteten <img> */
+.grafik-live { position: absolute; inset: 0; overflow: hidden; }

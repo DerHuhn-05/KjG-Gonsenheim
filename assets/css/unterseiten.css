@@ -630,9 +630,11 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
 
 /* Kopfbild als Zeichnung (MoWo): beginnt unterhalb der Kopfzeile, damit Logo und Zeichnung sich nicht überdecken */
 .sub .hero-split .media.grafik img { top: 70px; height: calc(100% - 70px); }
+.sub .hero-split .media.grafik .grafik-live { top: 70px; }
 @media (max-width: 960px) {
   .sub .hero-split .media.grafik { height: 340px; }
   .sub .hero-split .media.grafik img { top: 56px; height: calc(100% - 56px); }
+  .sub .hero-split .media.grafik .grafik-live { top: 56px; }
 }
 
 /* Zeichnung in einem Geschichten-Abschnitt (MoWo „Worum geht’s?“): freigestellt auf Weiß */
@@ -665,3 +667,8 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
    sitzen 60 px tiefer (data-reveal="up" in style.css) – ohne den Ausgleich würden sie nach dem Sprung unter die Kopfzeile rutschen */
 .sub .prose h2[id] { scroll-margin-top: 20px; }
 .reveal-ready .sub .prose h2[data-reveal="up"]:not(.is-visible) { scroll-margin-top: 80px; }
+/* Kennzahl nur auf dem Computer (inhalt.py: NUR_COMPUTER) – die übrigen zwei teilen sich auf dem Handy die Breite */
+@media (max-width: 960px) {
+  .sub .stats li.nur-computer { display: none; }
+  .sub .stats.stats-3 ul:has(.nur-computer) { grid-template-columns: repeat(2, 1fr); }
+}

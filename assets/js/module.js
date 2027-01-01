@@ -168,6 +168,40 @@
   }
   const bildTag = (el, eager) => `<kjg-bild name="${esc(attr(el, "bild", ""))}" alt="${esc(attr(el, "bild-alt", ""))}"${eager ? " eager" : ""}></kjg-bild>`;
 
+  // ---- Animierte Grafiken (SVG) ---------------------------------------------------------------------------
+  // Safari auf dem iPhone zeichnet ein animiertes SVG in <img> stückweise, jedes Stück zu einem anderen Zeitpunkt – Figuren wirken zerschnitten.
+  // Deshalb wird die Grafik direkt in die Seite gesetzt (Shadow-DOM: Stile und IDs der Grafiken stören sich nicht). Klappt das nicht, bleibt das <img>.
+  // Außerhalb des Bildschirms pausiert die Animation.
+  function grafikEinsetzen(feld) {
+    const img = feld.querySelector("img");
+    if (!img || !window.fetch || !feld.attachShadow || !("IntersectionObserver" in window)) return;
+    let wurzel = null, laedt = false;
+    new IntersectionObserver(async (eintraege) => {
+      const e = eintraege[eintraege.length - 1];
+      if (wurzel) { wurzel.classList.toggle("pause", !e.isIntersecting); return; }
+      if (!e.isIntersecting || laedt) return;
+      laedt = true;
+      try {
+        const antwort = await fetch(img.src);
+        if (!antwort.ok) return;
+        const svg = document.importNode(new DOMParser().parseFromString(await antwort.text(), "image/svg+xml").documentElement, true);
+        if (svg.nodeName !== "svg") return;
+        svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%");
+        if (svg.hasAttribute("viewBox")) svg.setAttribute("preserveAspectRatio", getComputedStyle(img).objectFit === "contain" ? "xMidYMax meet" : "xMidYMid slice");
+        const stil = document.createElement("style");
+        stil.textContent = "svg{display:block}.pause *{animation-play-state:paused!important}";
+        const platz = document.createElement("span");
+        platz.className = "grafik-live";
+        platz.setAttribute("role", "img");
+        platz.setAttribute("aria-label", img.alt);
+        platz.attachShadow({ mode: "open" }).append(stil, svg);
+        feld.append(platz);
+        img.style.visibility = "hidden";
+        wurzel = svg;
+      } catch { /* z. B. Seite direkt von der Festplatte geöffnet: <img> bleibt */ }
+    }, { rootMargin: "200px" }).observe(feld);
+  }
+
   // ---- Sprungmarken --------------------------------------------------------------------------------------
   function sprung(el) {
     const v = attr(el, "variante", "unter");
@@ -280,7 +314,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
     const spalte = 1240 / punkte.length;                     // Raster: 1240 px breit, Spalten gleich breit, Inhalt je 300 px breit mittig
     const li = punkte.map((sp, i) => {
       const [datei, w, h] = ZAHLEN_ICON[sp.getAttribute("icon")] || ZAHLEN_ICON.stern;
-      return `<li style="left:${(spalte * (i + 0.5) - 150).toFixed(1)}px"><img class="icon" src="${BASIS}icons/${datei}.svg" width="${w}" height="${h}" alt="" style="left:${((300 - w) / 2).toFixed(1)}px;top:${(32 + (44 - h) / 2).toFixed(1)}px"><span class="num">${esc(sp.getAttribute("zahl"))}</span><span class="label">${sp.innerHTML}</span></li>`;
+      return `<li${sp.hasAttribute("nur-computer") ? ' class="nur-computer"' : ""} style="left:${(spalte * (i + 0.5) - 150).toFixed(1)}px"><img class="icon" src="${BASIS}icons/${datei}.svg" width="${w}" height="${h}" alt="" style="left:${((300 - w) / 2).toFixed(1)}px;top:${(32 + (44 - h) / 2).toFixed(1)}px"><span class="num">${esc(sp.getAttribute("zahl"))}</span><span class="label">${sp.innerHTML}</span></li>`;
     });
     return vorlage(`<section class="stats stats-${punkte.length}" aria-label="${T("Zahlen", "Figures")}">
   <ul>
@@ -328,7 +362,7 @@ ${punkte.map((a) => `      <li>${eintrag(a)}</li>`).join("\n")}
       tags.forEach((el) => { if (el.isConnected) el.replaceWith(MODULE[el.localName](el)); });
     }
   }
-  function bereit() { ausfuehren(); document.documentElement.classList.add("bereit"); }   // „bereit“ blendet den Ladebildschirm aus
+  function bereit() { ausfuehren(); document.querySelectorAll("[data-bild].grafik").forEach(grafikEinsetzen); document.documentElement.classList.add("bereit"); }   // „bereit“ blendet den Ladebildschirm aus
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bereit);
   else bereit();
 })();

@@ -85,6 +85,11 @@ const verleihseite = (material) => async (seite, ort) => {
 
 const FUNKTIONEN = {
   "bubble-ball.html": verleihseite("bubbleball"), "zeltverleih.html": verleihseite("zelte"),
+  "ueber-uns.html": async (seite, ort) => {   // animierte Grafiken stehen direkt in der Seite (Safari zerschneidet sie als <img>)
+    for (const nr of [0, 1]) await seite.evaluate((n) => document.querySelectorAll(".grafik")[n]?.scrollIntoView({ behavior: "instant" }), nr).then(() => warten(seite, 400));
+    const zahl = await seite.$$eval(".grafik .grafik-live", (g) => g.filter((x) => x.shadowRoot?.querySelector("svg")).length);
+    if (zahl !== 2) melden(ort, `Grafiken: ${zahl} statt 2 direkt eingesetzt`);
+  },
   "kontakt.html": kontaktseite,
   "datenschutz.html": async (seite, ort) => {   // Inhaltsverzeichnis: jeder Punkt springt auf derselben Seite zu seiner Überschrift, unter die Kopfzeile
     const ziele = await seite.$$eval("main li > a[href^='#']", (l) => l.map((a) => a.getAttribute("href")));

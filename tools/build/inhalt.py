@@ -418,8 +418,10 @@ for _seite in ZAHLEN.values():
         reg(_de, _en)
 reg("Zahlen", "Figures")
 
+NUR_COMPUTER = {("bubble-ball", "uhr")}   # (Seite, Icon): diese Kennzahl fehlt auf dem Handy
+
 def zahlen_tag(seite):
-    inner = "\n".join(f'  <span icon="{i}" zahl="{z}">{d}</span>' for i, z, d, e in ZAHLEN[seite])
+    inner = "\n".join(f'  <span icon="{i}" zahl="{z}"{" nur-computer" if (seite, i) in NUR_COMPUTER else ""}>{d}</span>' for i, z, d, e in ZAHLEN[seite])
     return f"<kjg-zahlen>\n{inner}\n</kjg-zahlen>"
 
 reg("Überspringen", "Skip")

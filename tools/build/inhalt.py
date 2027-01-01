@@ -400,7 +400,7 @@ reg(KARTE_ADRESSE[0], KARTE_ADRESSE[0]); reg(KARTE_ADRESSE[1], KARTE_ADRESSE[1])
 # ============================ Kennzahlen je Unterseite (ausgedachte Entwurfswerte – bitte prüfen!) ============================
 # Zahlen, die auf mehreren Seiten stehen (auch im Zahlenband der Team-Seite): nur hier ändern, dann sind sie überall gleich
 ANZAHL_ZELTE, ANZAHL_BUBBLE_BALLS, ANZAHL_GRUPPENLEITER, KJG_SEIT = 21, 10, 35, 1977
-ANZAHL_HAUSZELTE = 5
+ANZAHL_HAUSZELTE = 5   # kommen zu den ANZAHL_ZELTE Schlafzelten dazu
 TAGE_ZELTLAGER = 12   # 24.07. bis 04.08.2027, beide Tage mitgezählt
 # (Icon, Zahl, deutsche Beschriftung, englische Beschriftung); je Seite drei Stück. Icons: siehe ZAHLEN_ICON in assets/js/module.js
 ZAHLEN = {
@@ -413,7 +413,7 @@ ZAHLEN = {
     "klamottenspende": [("shirt", 500, "Kleidungsstücke", "Items of clothing"), ("kalender", 4, "Sammelaktionen", "Collections"), ("herz", 3, "Einrichtungen", "Organisations")],
     "events": [("kalender", 4, "Angebote", "Activities"), ("zelt", TAGE_ZELTLAGER, "Tage Zeltlager", "Days of summer camp"), ("uhr", 40, "Wochen Gruppenstunde", "Weeks of group meetings")],
     "soziale-aktionen": [("herz", 4, "Aktionen", "Projects"), ("uhr", 72, "Stunden am Stück", "Hours non-stop"), ("shirt", 500, "gespendete Kleidungsstücke", "Donated clothes")],
-    "ueber-uns": [("gruppenleiter", ANZAHL_GRUPPENLEITER, "Gruppenleiter", "Group leaders"), ("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("kjg", KJG_SEIT, "KjG seit", "KjG since")],
+    "ueber-uns": [("gruppenleiter", ANZAHL_GRUPPENLEITER, "Gruppenleiter", "Group leaders"), ("zelt", ANZAHL_ZELTE, "Schlafzelte", "Sleeping tents"), ("kjg", KJG_SEIT, "KjG seit", "KjG since")],
 }
 for _seite in ZAHLEN.values():
     for _icon, _zahl, _de, _en in _seite:
@@ -650,9 +650,9 @@ for _k in ("bubble-ball", "zeltverleih"):
     for _de, _en in CHIPS_ANGEBOTE[_k]:
         reg(_de, _en)
 
-ZAHLEN["ausleihen"] = [("herz", 2, "Dinge zum Ausleihen", "Things to borrow"), ("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("stern", ANZAHL_BUBBLE_BALLS, "Bubble Balls", "Bubble balls")]
+ZAHLEN["ausleihen"] = [("herz", 2, "Dinge zum Ausleihen", "Things to borrow"), ("zelt", ANZAHL_ZELTE, "Schlafzelte", "Sleeping tents"), ("stern", ANZAHL_BUBBLE_BALLS, "Bubble Balls", "Bubble balls")]
 ZAHLEN["bubble-ball"] = [("stern", ANZAHL_BUBBLE_BALLS, "Bubble Balls", "Bubble balls"), ("gruppe", 12, "Spielerinnen und Spieler", "Players"), ("uhr", 2, "Stunden Spielspaß", "Hours of fun")]
-ZAHLEN["zeltverleih"] = [("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("gruppe", 8, "Personen pro Zelt", "People per tent"), ("haus", ANZAHL_HAUSZELTE, "Hauszelte", "House tents")]
+ZAHLEN["zeltverleih"] = [("zelt", ANZAHL_ZELTE, "Schlafzelte", "Sleeping tents"), ("gruppe", 8, "Personen pro Zelt", "People per tent"), ("haus", ANZAHL_HAUSZELTE, "Hauszelte", "House tents")]
 for _k in ("ausleihen", "bubble-ball", "zeltverleih"):
     for _icon, _zahl, _de, _en in ZAHLEN[_k]:
         reg(_de, _en)

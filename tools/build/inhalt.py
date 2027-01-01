@@ -699,6 +699,8 @@ reg("Quicklinks", "Quick links")
 # Adresse des Workers, z. B. "https://kjg-kontakt.DEIN-NAME.workers.dev". Leer = das Formular öffnet beim Absenden das E-Mail-Programm
 # (gleicher Text, geht auch ohne Cloudflare).
 FORMULAR_URL = ""
+# So viel kann man höchstens auf einmal anfragen (dieselben Zahlen stehen im Worker, tools/cloudflare/kontakt-worker.js: HOECHSTMENGE – der Test vergleicht beide)
+HOECHSTMENGE = {"bubbleball": 10, "schlafzelte": 20, "hauszelte": 5}
 TURNSTILE_SITEKEY = ""   # optional: Website-Schlüssel von Cloudflare Turnstile (Spam-Schutz); leer = kein Turnstile
 
 def _opt(wert, de, en):

@@ -35,6 +35,20 @@ KJG.beiBereit(() => {
     feld.hidden = !an;
     feld.querySelectorAll("input").forEach((x) => { x.disabled = !an; x.required = an; });
   });
+  // Höchstmenge je Material (data-max-… am Feld „Anzahl“, Zahlen: inhalt.py → HOECHSTMENGE); steht auch hinter der Beschriftung
+  const anzahl = form.elements.leih_anzahl;
+  const hoechstText = document.createElement("span");
+  hoechstText.className = "f-max";
+  if (anzahl) form.querySelector('label[for="f-leih_anzahl"]').append(" ", hoechstText);
+  const zeigeHoechstmenge = () => {
+    if (!anzahl) return;
+    const art = thema.value === "zelte" ? form.elements.leih_zelt.value : thema.value;
+    const max = anzahl.getAttribute(`data-max-${art}`);
+    if (!max) return;
+    anzahl.max = max;
+    hoechstText.textContent = KJG.T(`(höchstens ${max})`, `(${max} at most)`);
+  };
+  form.querySelectorAll('[name="leih_zelt"]').forEach((x) => x.addEventListener("change", zeigeHoechstmenge));
   // Nachricht ist beim Ausleihen freiwillig (die Angaben oben reichen), sonst Pflicht
   const zeigeNachricht = () => {
     const leihen = thema.value === "zelte" || thema.value === "bubbleball";
@@ -49,7 +63,7 @@ KJG.beiBereit(() => {
       g.hidden = !an;
       g.querySelectorAll("input, select, textarea").forEach((f) => { f.disabled = !an; });   // ausgeblendete Felder werden nicht mitgeschickt
     });
-    zeigeMaterial(); zeigeNachricht();
+    zeigeMaterial(); zeigeHoechstmenge(); zeigeNachricht();
   };
   thema.addEventListener("change", zeigeGruppe);
 
@@ -103,7 +117,9 @@ KJG.beiBereit(() => {
     meldung("");
     if (!form.checkValidity()) {
       form.reportValidity();
-      meldung(KJG.T("Bitte füllt die markierten Felder aus.", "Please fill in the marked fields."), true);
+      const zuViele = anzahl && !anzahl.disabled && anzahl.validity.rangeOverflow;
+      meldung(zuViele ? KJG.T(`Ihr könnt höchstens ${anzahl.max} auf einmal anfragen. Bitte ändert die Anzahl.`, `You can request ${anzahl.max} at most. Please change the number.`)
+                      : KJG.T("Bitte füllt die markierten Felder aus.", "Please fill in the marked fields."), true);
       return;
     }
     const d = sammeln();

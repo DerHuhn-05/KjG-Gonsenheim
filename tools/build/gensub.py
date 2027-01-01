@@ -212,7 +212,7 @@ def _leihfelder():
     """Zelte und Bubble Balls: Hinweis „getrennte Anfragen“, bei Zelten die Zeltart (Haus-/Schlafzelte, Hauszelte vorausgewählt), Anzahl, Zeitraum – alles Pflicht außer Verein/Gruppe"""
     return [f'<p class="f-hinweis f-getrennt">{KF_TEXTE["leih_getrennt"]}</p>',
             _schalter("leih_zelt", vorauswahl="hauszelte", was="zelte"),
-            _feld("leih_anzahl", "number", True, min=1, max=99, inputmode="numeric"),
+            _feld("leih_anzahl", "number", True, min=1, max=max(HOECHSTMENGE.values()), inputmode="numeric", **{f"data_max_{k}": v for k, v in HOECHSTMENGE.items()}),
             '<div class="f-zeile">' + _feld("leih_von", "date", True) + _feld("leih_bis", "date", True) + '</div>',
             f'<p class="f-hinweis">{KF_TEXTE["datum_hinweis"]}</p>',
             _feld("leih_gruppe", maxlength=120)]

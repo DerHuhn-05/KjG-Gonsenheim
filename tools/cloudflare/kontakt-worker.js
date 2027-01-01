@@ -36,7 +36,8 @@ const AUSWAHL = {
   soz_thema: { "72h": "72-Stunden-Aktion", tansania: "Hilfe für Tansania / Spenden", stadtteil: "Hilfe im Stadtteil", klamotten: "Klamottenspende", sonstiges: "Sonstiges" },
 };
 const DATUM = ["leih_von", "leih_bis"];
-const ZAHL = { leih_anzahl: [1, 99] };
+const ZAHL = { leih_anzahl: [1, 99] };   // die Obergrenze je Material steht in HOECHSTMENGE
+const HOECHSTMENGE = { bubbleball: 10, schlafzelte: 20, hauszelte: 5 };   // wie in tools/build/inhalt.py
 const MAX_LAENGE = { name: 100, email: 200, telefon: 40, nachricht: 2000, leih_gruppe: 120 };
 
 const antwort = (daten, status, ursprung) => new Response(JSON.stringify(daten), {
@@ -74,6 +75,7 @@ function pruefen(roh) {
   }
   if (leihen) {   // Pflichtangaben beim Ausleihen: Anzahl, Zeitraum und bei Zelten die Zeltart
     for (const f of ["leih_anzahl", "leih_von", "leih_bis"].concat(thema === "zelte" ? ["leih_zelt"] : [])) if (!zusatz[f]) return { fehler: f };
+    if (Number(zusatz.leih_anzahl) > HOECHSTMENGE[thema === "zelte" ? sauber(roh.leih_zelt, 200) : thema]) return { fehler: "leih_anzahl" };
     const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });   // JJJJ-MM-TT
     const von = String(roh.leih_von).trim(), bis = String(roh.leih_bis).trim();
     if (von < heute) return { fehler: "leih_von" };

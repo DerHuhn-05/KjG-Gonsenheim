@@ -52,6 +52,15 @@ pruefe(/Zeltart:\s+Hauszelte/.test(JSON.parse(gesendet[0]?.optionen.body || "{}"
 r = await worker.fetch(anfrage({ thema: "allgemein", name: "Max Muster", email: "max@example.org", nachricht: "", einwilligung: true }), env);
 pruefe(r.status === 422, "Allgemeine Frage ohne Nachricht muss abgewiesen werden");
 
+// 2c. Höchstmengen: genau die Grenze geht, eins mehr nicht; Formular und Worker haben dieselben Zahlen
+const verleih = fs.readFileSync(path.join(hier, "../../kontakt.html"), "utf8");
+for (const [art, max] of [["bubbleball", 10], ["schlafzelte", 20], ["hauszelte", 5]]) {
+  const daten = art === "bubbleball" ? gut : { ...gut, thema: "zelte", leih_zelt: art };
+  r = await worker.fetch(anfrage({ ...daten, leih_anzahl: String(max) }), env); pruefe(r.status === 200, `${max} ${art} müssen möglich sein`);
+  r = await worker.fetch(anfrage({ ...daten, leih_anzahl: String(max + 1) }), env); pruefe(r.status === 422, `${max + 1} ${art} müssen abgewiesen werden`);
+  pruefe(verleih.includes(`data-max-${art}="${max}"`), `Höchstmenge ${art} im Formular ist nicht ${max}`);
+}
+
 // 3. Spam-Schutz und Herkunft
 gesendet = []; r = await worker.fetch(anfrage({ ...gut, website: "http://spam" }), env);
 pruefe(r.status === 200 && gesendet.length === 0, "Honeypot: es darf keine Mail entstehen");

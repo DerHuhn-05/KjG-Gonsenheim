@@ -79,6 +79,13 @@ const verleihseite = (material) => async (seite, ort) => {
     const zelt = await seite.$eval('input[name="leih_zelt"]:checked', (x) => x.value + (x.required ? "" : " (nicht Pflicht)")).catch(() => "nichts");
     if (zelt !== "hauszelte") melden(ort, `Verleih-Formular: Zeltart sollte „hauszelte“ (Pflicht) vorausgewählt sein, ist ${zelt}`);
   }
+  for (const [art, max] of material === "zelte" ? [["schlafzelte", 20], ["hauszelte", 5]] : [["bubbleball", 10]]) {   // Höchstmenge je Material
+    if (material === "zelte") await seite.$eval(`input[name="leih_zelt"][value="${art}"]`, (x) => x.click());
+    const zuViel = (n) => seite.$eval("#f-leih_anzahl", (x, w) => { x.value = w; const f = x.validity.rangeOverflow; x.value = ""; return f; }, String(n));
+    if (await zuViel(max) || !(await zuViel(max + 1))) melden(ort, `Verleih-Formular: Höchstmenge ${art} ist nicht ${max}`);
+  }
+  const groessen = await seite.$$eval("#kontaktformular .f-gruppe:not([hidden]) .f-feld:not([hidden]) > input", (f) => [...new Set(f.map((x) => Math.round(x.offsetHeight)))].join());
+  if (groessen.includes(",")) melden(ort, `Verleih-Formular: Eingabefelder verschieden hoch (${groessen})`);
   if (fehlende !== soll) melden(ort, `Verleih-Formular: Pflichtfelder stimmen nicht (gefunden: ${fehlende}; erwartet: ${soll})`);
   if (await seite.$eval("#f-nachricht", (n) => n.required)) melden(ort, "Verleih-Formular: Nachricht muss freiwillig sein");
 };

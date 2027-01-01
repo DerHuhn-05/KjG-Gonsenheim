@@ -836,3 +836,7 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 /* Zeichnungen (.svg, z. B. das MoWo-Monster): ganz zeigen statt zuschneiden, sie stehen unten auf und gehen in die Petrol-Fläche über */
 .media.grafik, .sub .hero-split .media.grafik, .sub .event-tile .media.grafik { background: var(--teal); }
 .media.grafik img { object-fit: contain; object-position: 50% 100%; }
+/* Zela „Programm“: Ausschnitt am Computer etwas nach links, damit links noch der Rand des Kopfes zu sehen ist (Handy zeigt ihn ohnehin) */
+@media (min-width: 961px) { #programm .media img { object-position: 38% 50%; } }
+/* Trainee-Wochenende (Kopfbild, Karte, Kachel): Hochformat – Ausschnitt tiefer, damit die Gruppe auf den Stühlen nicht abgeschnitten wird */
+.media img[data-base$="trainee-wochenende-1"] { object-position: 50% 68%; }

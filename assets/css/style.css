@@ -845,3 +845,6 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
   .hero-split .media img[data-base$="bubble-ball-1"] { object-position: 82% 50%; }
   .event-tile .media img[data-base$="bubble-ball-1"] { object-position: 88% 50%; }
 }
+/* Startseite: weißer Streifen zwischen „Unser Team“ und „Über uns“ – beide Flächen sind petrolfarben und liefen sonst ineinander */
+.tile + .about { margin-top: 60px; }
+@media (max-width: 860px) { .tile + .about { margin-top: 40px; } }

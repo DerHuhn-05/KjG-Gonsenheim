@@ -30,7 +30,7 @@ def cards(start, titles, links):
     return "\n".join(out)
 
 JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile) – Texte = tatsächliche Kapitelüberschriften
-    ("Zela 2027", "#zela", 310, 1), ("Unser Angebot für euch", "#events", 503, 1), ("Über uns", "#ueber-uns", 846, 1), ("Unser Team", "#team", 1030, 1),
+    ("Zela 2027", "#zela", 310, 1), ("Unser Angebot für euch", "#events", 503, 1), ("Unser Team", "#team", 846, 1), ("Über uns", "#ueber-uns", 1061, 1),
     ("Soziale Aktionen", "#soziale-aktionen", 419, 2), ("Material ausleihen", "#ausleihen", 696, 2), ("Häufig gestellte Fragen", "#faq", 948, 2),
 ]
 if not SOZIALES:   # Bereich ausgeblendet (schalter.py): die zwei übrigen Links der zweiten Zeile rücken in die Mitte
@@ -99,6 +99,8 @@ html = f'''<!DOCTYPE html>
   </div>
 </section>
 
+{tag_kachel(KACHEL_TEXT.format(h='Unser Team', t='Wer genau wir sind und welche Aufgaben jeder hat kannst du hier erfahren'), "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team", id="team")}
+
 <section class="about" id="ueber-uns">
   <div class="wrap">
     <h2>Über uns</h2>
@@ -106,8 +108,6 @@ html = f'''<!DOCTYPE html>
     <a class="more-link" href="ueber-uns.html">{RIGHT_W.replace("pfeil-rechts-weiss.svg", "pfeil-rechts.svg")}<span>{LINK_MEHR}</span></a>
   </div>
 </section>
-
-{tag_kachel(KACHEL_TEXT.format(h='Unser Team', t='Wer genau wir sind und welche Aufgaben jeder hat kannst du hier erfahren'), "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team", id="team")}
 
 {soziales}<section class="cards-section social ausleihen" id="ausleihen">
   <div class="wrap">

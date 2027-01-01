@@ -832,3 +832,7 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
   .logo img { height: 30px; }
   .z-feature.kosten .preise-hinweis a { overflow-wrap: anywhere; }
 }
+
+/* Zeichnungen (.svg, z. B. das MoWo-Monster): ganz zeigen statt zuschneiden, sie stehen unten auf und gehen in die Petrol-Fläche über */
+.media.grafik, .sub .hero-split .media.grafik, .sub .event-tile .media.grafik { background: var(--teal); }
+.media.grafik img { object-fit: contain; object-position: 50% 100%; }

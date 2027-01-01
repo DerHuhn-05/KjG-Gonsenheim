@@ -627,3 +627,10 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
   .sub .stats.stats-3 .label { font-size: 13px; }
   .sub .stats.stats-3 .num { font-size: 30px; }
 }
+
+/* Kopfbild als Zeichnung (MoWo): beginnt unterhalb der Kopfzeile, damit Logo und Zeichnung sich nicht überdecken */
+.sub .hero-split .media.grafik img { top: 70px; height: calc(100% - 70px); }
+@media (max-width: 960px) {
+  .sub .hero-split .media.grafik { height: 340px; }
+  .sub .hero-split .media.grafik img { top: 56px; height: calc(100% - 56px); }
+}

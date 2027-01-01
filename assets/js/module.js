@@ -163,7 +163,7 @@
     const quelle = web ? ` src="${web[Math.min(1, web.length - 1)].split(" ")[0]}" srcset="${web.join(",")}" sizes="${lazy ? "auto, " : ""}100vw" data-e="${esc(endung)}"`
                        : ` src="${BASIS}bilder/${esc(name)}.${endung}"`;
     const img = endung ? `<img${quelle} data-base="${BASIS}bilder/${esc(name)}" alt="${esc(attr(el, "alt", ""))}"${lazy} decoding="async" onload="this.parentNode.classList.add('geladen')" onerror="kjgBild(this)">` : "";
-    return vorlage(`<div class="${klasse}${endung ? "" : " fehlt"}" data-bild><span class="ph-label">bilder/${esc(name)}.jpg</span>${img}</div>`);
+    return vorlage(`<div class="${klasse}${endung ? "" : " fehlt"}${endung === "svg" ? " grafik" : ""}" data-bild><span class="ph-label">bilder/${esc(name)}.jpg</span>${img}</div>`);
   }
   const bildTag = (el, eager) => `<kjg-bild name="${esc(attr(el, "bild", ""))}" alt="${esc(attr(el, "bild-alt", ""))}"${eager ? " eager" : ""}></kjg-bild>`;
 

@@ -5,11 +5,11 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 ## So geht's
 
 1. Bild genau so benennen wie in der Spalte „Datei“, z. B. `bubble-ball-2.jpg`.
-2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`.
+2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`. Zeichnungen gehen auch als `.svg`: Sie werden nicht zugeschnitten, sondern ganz gezeigt und stehen unten auf (Hintergrund Petrol).
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 13 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 14 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -77,7 +77,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `mowo-1.jpg` | ⬜ | Quadrat | Kopfbild „MoWo – Monsterwochenende“ | Startseite, Unsere Angebote |
+| `mowo-1.svg` | ✅ | Quadrat | Kopfbild „MoWo – Monsterwochenende“ | Startseite, Unsere Angebote |
 | `mowo-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
 | `mowo-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 

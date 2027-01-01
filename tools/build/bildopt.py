@@ -64,6 +64,7 @@ def aufbereiten(root, dateien):
     ergebnis, behalten = {}, set()
     for stamm, datei in sorted(dateien.items()):
         pfad = os.path.join(root, "bilder", datei)
+        if datei.endswith(".svg"): ergebnis[stamm] = ["svg", "", []]; continue   # Vektorgrafik: bleibt, wie sie ist
         ortsdaten_entfernen(pfad)
         original_verkleinern(pfad)
         h = hashlib.sha1(open(pfad, "rb").read()).hexdigest()[:8]

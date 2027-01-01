@@ -54,7 +54,7 @@ for seite in ORDER:   # Kacheln und Karten: kein eigener Platz, nur „auch zu s
 
 vorhanden = set(os.listdir(os.path.join(root, "bilder"))) if os.path.isdir(os.path.join(root, "bilder")) else set()
 def da(n):
-    return any(f"{n}.{e}" in vorhanden for e in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"))
+    return any(f"{n}.{e}" in vorhanden for e in ("svg", "jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"))
 
 kurz = lambda s: re.sub(r"^(Header-Bild|Kachel-Bild|Bild|Foto) ", "", s)
 def motiv(n, typ, alt):
@@ -70,14 +70,14 @@ def tabelle(seite):
     out = ["| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |", "|---|---|---|---|---|"]
     for n, s in zeilen:
         auch = ", ".join(sorted(titel[x] for x in s["auch"])) or "–"
-        out.append(f"| `{n}.jpg` | {'✅' if da(n) else '⬜'} | {s['typ']} | {motiv(n, s['typ'], s['alt'])} | {auch} |")
+        out.append(f"| `{n}.{'svg' if f'{n}.svg' in vorhanden else 'jpg'}` | {'✅' if da(n) else '⬜'} | {s['typ']} | {motiv(n, s['typ'], s['alt'])} | {auch} |")
     return out
 
 L = ["# Bilder-Ordner", "",
      "Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/bauen.sh`) und ist deshalb immer aktuell. **Nicht von Hand ändern.**", "",
      "## So geht's", "",
      "1. Bild genau so benennen wie in der Spalte „Datei“, z. B. `bubble-ball-2.jpg`.",
-     "2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`.",
+     "2. Erlaubte Endungen: `.jpg`, `.jpeg`, `.png`, `.webp` (auch groß geschrieben, z. B. `.JPG`). Am besten immer klein und als `.jpg`. Zeichnungen gehen auch als `.svg`: Sie werden nicht zugeschnitten, sondern ganz gezeigt und stehen unten auf (Hintergrund Petrol).",
      "3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.",
      "4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.", ""]
 gesamt = len(slots); fertig = sum(da(n) for n in slots)
@@ -98,7 +98,7 @@ for seite in ORDER[1:]:
     own = [n for n, s in slots.items() if s["seite"] == seite]
     if not own: continue
     L += [f"## {titel[seite]} ({seite}.html)", ""] + tabelle(seite) + [""]
-bekannt = set(f"{n}.{e}" for n in slots for e in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP")) | {"startseite-video.mp4", "startseite-hero.mp4", "README.md"}
+bekannt = set(f"{n}.{e}" for n in slots for e in ("svg", "jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP")) | {"startseite-video.mp4", "startseite-hero.mp4", "README.md"}
 unbekannt = sorted(f for f in vorhanden if f not in bekannt)
 if unbekannt:
     L += ["## Dateien im Ordner, die keine Seite verwendet", "", "Falsch geschrieben (Endung klein?) oder nicht mehr gebraucht:", ""] + [f"- `{f}`" for f in unbekannt] + [""]
@@ -108,7 +108,7 @@ import json
 dateien = {}
 for f in sorted(vorhanden):
     stamm, _, endung = f.rpartition(".")
-    if endung.lower() in ("jpg", "jpeg", "png", "webp") and stamm: dateien[stamm] = f
+    if (endung == "svg" or endung.lower() in ("jpg", "jpeg", "png", "webp")) and stamm: dateien[stamm] = f
 # GPS-Daten entfernen und WebP-Fassungen in mehreren Breiten erzeugen (assets/bilder/): je Bild [Endung, Prüfsumme, Breiten]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bildopt import aufbereiten

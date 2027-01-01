@@ -426,7 +426,6 @@ EN_INHALT = {
 "Stunden am Stück": "Hours non-stop",
 "Tage Zeltlager": "Days of summer camp",
 "Tage im Jugendhaus": "Days at the youth hostel",
-"Tage maximale Leihdauer": "Days maximum loan",
 "Tansania": "Tanzania",
 "Technik": "Technology",
 "Teilen lernen": "Learning to share",

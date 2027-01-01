@@ -400,6 +400,7 @@ reg(KARTE_ADRESSE[0], KARTE_ADRESSE[0]); reg(KARTE_ADRESSE[1], KARTE_ADRESSE[1])
 # ============================ Kennzahlen je Unterseite (ausgedachte Entwurfswerte – bitte prüfen!) ============================
 # Zahlen, die auf mehreren Seiten stehen (auch im Zahlenband der Team-Seite): nur hier ändern, dann sind sie überall gleich
 ANZAHL_ZELTE, ANZAHL_BUBBLE_BALLS, ANZAHL_GRUPPENLEITER, KJG_SEIT = 21, 10, 35, 1977
+ANZAHL_HAUSZELTE = 5
 TAGE_ZELTLAGER = 12   # 24.07. bis 04.08.2027, beide Tage mitgezählt
 # (Icon, Zahl, deutsche Beschriftung, englische Beschriftung); je Seite drei Stück. Icons: siehe ZAHLEN_ICON in assets/js/module.js
 ZAHLEN = {
@@ -651,7 +652,7 @@ for _k in ("bubble-ball", "zeltverleih"):
 
 ZAHLEN["ausleihen"] = [("herz", 2, "Dinge zum Ausleihen", "Things to borrow"), ("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("stern", ANZAHL_BUBBLE_BALLS, "Bubble Balls", "Bubble balls")]
 ZAHLEN["bubble-ball"] = [("stern", ANZAHL_BUBBLE_BALLS, "Bubble Balls", "Bubble balls"), ("gruppe", 12, "Spielerinnen und Spieler", "Players"), ("uhr", 2, "Stunden Spielspaß", "Hours of fun")]
-ZAHLEN["zeltverleih"] = [("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("gruppe", 8, "Personen pro Zelt", "People per tent"), ("kalender", 7, "Tage maximale Leihdauer", "Days maximum loan")]
+ZAHLEN["zeltverleih"] = [("zelt", ANZAHL_ZELTE, "Zelte", "Tents"), ("gruppe", 8, "Personen pro Zelt", "People per tent"), ("haus", ANZAHL_HAUSZELTE, "Hauszelte", "House tents")]
 for _k in ("ausleihen", "bubble-ball", "zeltverleih"):
     for _icon, _zahl, _de, _en in ZAHLEN[_k]:
         reg(_de, _en)

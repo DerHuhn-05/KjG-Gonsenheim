@@ -759,3 +759,6 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 .scroll-fortschritt { position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: var(--accent);
   transform: scaleX(0); transform-origin: left center; pointer-events: none; }
 .site-header.open .scroll-fortschritt { display: none; }   /* bei offenem Handy-Menü ausblenden */
+
+/* „Zusammen lohnt’s sich!“: Bildausschnitt nach links verschoben, damit die beiden Personen mittig im Bild stehen (Bild selbst bleibt unverändert) */
+#zusammen .media img { object-position: 38% 50%; }

@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 22 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 23 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -169,11 +169,10 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `datenschutz-zela-2027-1.jpg` | ⬜ | Breitbild | Kopfbild „Datenschutzerklärung Zela 2027“ | – |
+| `datenschutz-zela-2027-1.jpg` | ✅ | Breitbild | Kopfbild „Datenschutzerklärung Zela 2027“ | – |
 
 ## Dateien im Ordner, die keine Seite verwendet
 
 Falsch geschrieben (Endung klein?) oder nicht mehr gebraucht:
 
-- `IMG_2958.JPG`
 - `mowo-ersatz.jpg`

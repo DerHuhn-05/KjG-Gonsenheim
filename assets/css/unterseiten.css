@@ -541,10 +541,11 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
 /* Kopfbild „Datenschutzerklärung / Zela 2027“: auf Englisch beginnt die erste Zeile groß („Privacy policy“) */
 html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transform: uppercase; }
 
-/* Datenschutzerklärung Zela 2027: Titel mittig auf dem dunkelgrünen Baumstreifen zwischen Himmel und Zeltspitzen.
-   Das Bild (4:3) wird per object-fit:cover skaliert, deshalb wandert der Streifen mit der Fensterbreite mit. */
-.ds-zela .hero-simple h1 { top: max(307px, calc(271px + 3.4vw)); }
-@media (max-width: 900px) { .ds-zela .hero-simple h1 { top: auto; padding-top: 215px; } }   /* mobil: Standard-Lage (liegt dort schon auf dem Baumstreifen) */
+/* Datenschutzerklärung Zela 2027: Titel unten auf einem Petrol-Verlauf, damit er lesbar ist und keine Gesichter verdeckt */
+.ds-zela .hero-simple .hero-bg img { object-position: 50% 35%; }
+.ds-zela .hero-simple .hero-bg::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, rgba(0,72,73,0), rgba(0,72,73,.82) 62%, rgba(0,72,73,.94)); }
+.sub.ds-zela .hero-simple:not(.short) h1 { position: absolute; left: 0; right: 0; top: auto; bottom: 44px; margin: 0; padding: 0 16px; }
+@media (max-width: 960px) { .sub.ds-zela .hero-simple:not(.short) h1 { bottom: 26px; } }
 
 /* Auswahlliste (Dropdown) im Stil der Seite: Petrol-Rahmen, eigener Pfeil, Korallen-Hervorhebung.
    Ältere Browser: eigener Pfeil + gestylte Einträge. Neue Browser (appearance: base-select): auch die aufgeklappte Liste im Seitenstil. */
@@ -589,7 +590,6 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
   .sub .hero-simple { height: 380px; }
   .sub .hero-simple:not(.short) h1 { padding-top: 170px; font-size: 36px; }
   .ds-zela .hero-simple { height: 480px; }
-  .ds-zela .hero-simple:not(.short) h1 { padding-top: 215px; }
   .sub .hero-simple.short h1 { font-size: 36px; }
   .sub .hero-split .media { height: 260px; }
   .sub .hero-split .content, .sub .hero-split.small .content { padding: 36px 16px 44px; }

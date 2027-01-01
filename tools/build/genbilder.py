@@ -6,6 +6,10 @@ root = sys.argv[1]
 ORDER = ["startseite", "zela-2027", "events", "gruppenstunde", "mowo", "trainee-wochenende", "soziale-aktionen", "72h-aktion", "aktion",
          "klamottenspende", "tansania", "ausleihen", "bubble-ball", "zeltverleih", "ueber-uns", "team", "faq", "kontakt", "impressum", "datenschutz", "datenschutz-zela-2027"]
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schalter import SOZIALES, AUSGEBLENDET
+ORDER = [s for s in ORDER if s + ".html" not in AUSGEBLENDET]   # abgeschaltete Seiten gibt es gerade nicht
+
 # Bildtypen: Name → (Seitenverhältnis, empfohlene Größe, Hinweis)
 TYPEN = {
     "Breitbild":   ("Desktop 16:9 (1440 × 785), Handy hochkant 4:5 (390 × 480)", "2400 × 1350 px", "Kopfbild über die ganze Breite. Auf dem Handy wird der **mittlere Streifen** gezeigt: Motiv in die Mitte."),
@@ -115,7 +119,7 @@ from bildopt import aufbereiten
 liste = aufbereiten(root, dateien)
 bj = os.path.join(root, "assets/js/bilder.js")
 t = open(bj, encoding="utf-8").read()
-zeile = "window.KJG_BILDER = " + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";   // AUTOMATISCH von tools/build/genbilder.py – nicht von Hand ändern\n"
+zeile = "window.KJG_BILDER = " + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + f"; window.KJG_SOZIALES = {'true' if SOZIALES else 'false'};   // AUTOMATISCH von tools/build/genbilder.py – nicht von Hand ändern\n"
 t = zeile + t.split("\n", 1)[1] if t.startswith("window.KJG_BILDER") else zeile + t
 open(bj, "w", encoding="utf-8").write(t)
 print("ok Bilderliste:", gesamt, "Bilder,", fertig, "vorhanden")

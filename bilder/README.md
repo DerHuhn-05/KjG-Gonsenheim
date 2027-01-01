@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 16 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 16 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -88,57 +88,6 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | `trainee-wochenende-1.jpg` | ⬜ | Quadrat | Kopfbild „Trainee-Wochenende“ | Startseite, Unsere Angebote |
 | `trainee-wochenende-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Das Wochenende“ | – |
 | `trainee-wochenende-3.jpg` | ✅ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
-
-## Soziale Aktionen (soziale-aktionen.html)
-
-| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
-|---|---|---|---|---|
-| `soziale-aktionen-1.jpg` | ⬜ | Breitbild | Kopfbild „Soziale Aktionen“ | – |
-
-## 72h-Aktion (72h-aktion.html)
-
-| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
-|---|---|---|---|---|
-| `72h-aktion-1.jpg` | ⬜ | Quadrat | Kopfbild „72h-Aktion“ | Soziale Aktionen, Startseite |
-| `72h-aktion-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Eine Aktion für ganz Deutschland“ | – |
-| `72h-aktion-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Drei Tage, ein Projekt“ | – |
-| `72h-aktion-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Mit anpacken“ | – |
-| `72h-aktion-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „In vertrauten Gruppen“ | – |
-| `72h-aktion-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anmeldung und Ablauf“ | – |
-| `72h-aktion-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Fragen?“ | – |
-
-## Hilfe im Stadtteil (aktion.html)
-
-| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
-|---|---|---|---|---|
-| `aktion-1.jpg` | ⬜ | Quadrat | Kopfbild „Hilfe im Stadtteil“ | Soziale Aktionen, Startseite |
-| `aktion-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Helfen, wo es gebraucht wird“ | – |
-| `aktion-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gemeinsam ausgesucht“ | – |
-| `aktion-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Etwas bewirken“ | – |
-| `aktion-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sicher begleitet“ | – |
-| `aktion-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Termine“ | – |
-
-## Klamottenspende (klamottenspende.html)
-
-| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
-|---|---|---|---|---|
-| `klamottenspende-1.jpg` | ⬜ | Quadrat | Kopfbild „Klamottenspende“ | Soziale Aktionen, Startseite |
-| `klamottenspende-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sammeln und weitergeben“ | – |
-| `klamottenspende-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Sortieren und packen“ | – |
-| `klamottenspende-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Teilen lernen“ | – |
-| `klamottenspende-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Was wir sammeln“ | – |
-| `klamottenspende-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Mithelfen“ | – |
-
-## Hilfe für Tansania (tansania.html)
-
-| Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
-|---|---|---|---|---|
-| `tansania-1.jpg` | ⬜ | Quadrat | Kopfbild „Hilfe für Tansania“ | Soziale Aktionen |
-| `tansania-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Unser Stand“ | – |
-| `tansania-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Die Spenden“ | – |
-| `tansania-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Danke!“ | – |
-| `tansania-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Für die Heilig-Geist-Schwestern“ | – |
-| `tansania-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Nachzulesen“ | – |
 
 ## Material ausleihen (ausleihen.html)
 

@@ -2,6 +2,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inhalt import *
 from bausteine import *
+from schalter import SOZIALES
 root = sys.argv[1]
 REG = []
 
@@ -32,10 +33,23 @@ JUMP = [  # (Text, Ziel, Position des Pfeils links in px im 1440er-Raster, Zeile
     ("Zela 2027", "#zela", 310, 1), ("Unser Angebot für euch", "#events", 503, 1), ("Über uns", "#ueber-uns", 846, 1), ("Unser Team", "#team", 1030, 1),
     ("Soziale Aktionen", "#soziale-aktionen", 419, 2), ("Material ausleihen", "#ausleihen", 696, 2), ("Häufig gestellte Fragen", "#faq", 948, 2),
 ]
+if not SOZIALES:   # Bereich ausgeblendet (schalter.py): die zwei übrigen Links der zweiten Zeile rücken in die Mitte
+    JUMP = [(t, h, x - 211 if z == 2 else x, z) for t, h, x, z in JUMP if h != "#soziale-aktionen"]
 jump = tag_sprung([(h, t, x - 100, r) for t, h, x, r in JUMP], "start")
 
 REG.insert(0, ("startseite-hero.mp4", "Video im Header, Desktop (MP4, ohne Ton) – Dateiname genau so, inkl. .mp4"))
 REG.insert(1, ("startseite-video.mp4", "Video im Header, Handy (kleinere MP4, ohne Ton, möglichst < 3 MB) – Dateiname genau so, inkl. .mp4"))
+
+soziales = f'''<section class="cards-section social" id="soziale-aktionen">
+  <div class="wrap">
+    <h2>Soziale Aktionen</h2>
+    <div class="cards">
+{cards(6, ["72 Stunden Aktion", "Hilfe im Stadtteil", "Klamottenspende"], ["72h-aktion.html", "aktion.html", "klamottenspende.html"])}
+    </div>
+  </div>
+</section>
+
+''' if SOZIALES else ""
 
 faq = faq_html(3)
 
@@ -46,7 +60,7 @@ html = f'''<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KjG Mainz-Gonsenheim – Katholische junge Gemeinde</title>
-  <meta name="description" content="KjG Mainz-Gonsenheim – Zeltlager, Gruppenstunden, Monsterwochenende und soziale Aktionen für Kinder und Jugendliche in Mainz-Gonsenheim.">
+  <meta name="description" content="KjG Mainz-Gonsenheim – Zeltlager, Gruppenstunden{", Monsterwochenende und soziale Aktionen" if SOZIALES else " und Monsterwochenende"} für Kinder und Jugendliche in Mainz-Gonsenheim.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -95,16 +109,7 @@ html = f'''<!DOCTYPE html>
 
 {tag_kachel(KACHEL_TEXT.format(h='Unser Team', t='Wer genau wir sind und welche Aufgaben jeder hat kannst du hier erfahren'), "tile reverse", "team.html", HERO_BILD["team.html"], "Bild Unser Team", id="team")}
 
-<section class="cards-section social" id="soziale-aktionen">
-  <div class="wrap">
-    <h2>Soziale Aktionen</h2>
-    <div class="cards">
-{cards(6, ["72 Stunden Aktion", "Hilfe im Stadtteil", "Klamottenspende"], ["72h-aktion.html", "aktion.html", "klamottenspende.html"])}
-    </div>
-  </div>
-</section>
-
-<section class="cards-section social ausleihen" id="ausleihen">
+{soziales}<section class="cards-section social ausleihen" id="ausleihen">
   <div class="wrap">
     <h2>{T_AUSLEIHEN}</h2>
     <div class="cards">

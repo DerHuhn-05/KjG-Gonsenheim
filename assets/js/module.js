@@ -57,13 +57,14 @@
   };
 
   // ---- Header --------------------------------------------------------------------------------------------
+  const SOZIALES = window.KJG_SOZIALES !== false;   // Bereich „Soziales“ zeigen? Schalter: tools/build/schalter.py
   const MENUE = [   // [Datei, deutsch, englisch]
     ["zela-2027.html", "Zela 2027", "Zela 2027"],
     ["events.html", "Angebote", "Activities"],
     ["soziale-aktionen.html", "Soziales", "Social"],
     ["team.html", "Team", "Team"],
     ["faq.html", "FAQ", "FAQ"],
-  ];
+  ].filter((m) => SOZIALES || m[0] !== "soziale-aktionen.html");
   const GRUPPEN = [  // aufklappbare Gruppen im mobilen Menü
     { titel: ["Angebote", "Activities"], alle: ["events.html", "Alle Angebote", "All activities"], punkte: [
       ["zela-2027.html", "Zela 2027", "Zela 2027"], ["mowo.html", "MoWo", "MoWo"],
@@ -101,7 +102,7 @@
   </div>
   <nav class="mobile-nav" aria-label="${T("Mobile Navigation", "Mobile navigation")}">
     <a href="zela-2027.html">Zela 2027</a>${gruppe(GRUPPEN[0])}
-    ${gruppe(GRUPPEN[1])}
+    ${SOZIALES ? gruppe(GRUPPEN[1]) : ""}
     ${gruppe(GRUPPEN[2])}
     <a href="faq.html">FAQ</a>
     <a href="team.html">Team</a>

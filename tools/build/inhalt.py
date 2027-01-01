@@ -751,7 +751,9 @@ KF_AUSWAHL = {
 }
 reg("Kontakt – KjG Mainz-Gonsenheim", "Contact – KjG Mainz-Gonsenheim"); reg("Header-Bild Kontakt", "Header image: Contact")
 reg("Kontaktformular", "Contact form"); reg("Zum Kontaktformular", "To the contact form")
-BESCHREIBUNG["kontakt"] = t("Kontakt zur KjG Mainz-Gonsenheim: Fragen zu Zela, den Angeboten, dem Ausleihen von Material oder zu den sozialen Aktionen.",
+from schalter import SOZIALES
+BESCHREIBUNG["kontakt"] = t("Kontakt zur KjG Mainz-Gonsenheim: Fragen zu Zela, den Angeboten oder dem Ausleihen von Material.",
+                            "Contact the KjG Mainz-Gonsenheim: questions about Zela, our activities or borrowing equipment.") if not SOZIALES else t("Kontakt zur KjG Mainz-Gonsenheim: Fragen zu Zela, den Angeboten, dem Ausleihen von Material oder zu den sozialen Aktionen.",
                             "Contact the KjG Mainz-Gonsenheim: questions about Zela, our activities, borrowing equipment or our social projects.")
 
 # Datenschutz: Absatz zum Kontaktformular (nur, wenn FORMULAR_URL gesetzt ist)

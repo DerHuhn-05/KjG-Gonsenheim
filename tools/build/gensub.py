@@ -2,6 +2,7 @@ import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inhalt import *
 from bausteine import *
+from schalter import SOZIALES, AUSGEBLENDET
 root = sys.argv[1]
 REG = {}   # seite -> [(datei, wo)]
 
@@ -57,6 +58,10 @@ def page(fname, title, active, main, desc="KjG Mainz-Gonsenheim – Katholische 
 </body>
 </html>
 '''
+    if fname in AUSGEBLENDET:   # Bereich abgeschaltet (schalter.py): Seite nicht erzeugen, vorhandene Fassungen entfernen
+        for p in (os.path.join(root, fname), os.path.join(root, "en", fname)):
+            if os.path.exists(p): os.remove(p)
+        return
     open(os.path.join(root, fname), "w").write(html)
 
 def simple_hero(pg, title, inter=False, tight=False, short=False):
@@ -196,7 +201,7 @@ def kontaktformular(vorauswahl=None):
     """vorauswahl="zelte"/"bubbleball": Formular für die Verleih-Seiten (nur diese zwei Themen, eines vorausgewählt, änderbar, ohne Einleitung);
     ohne Vorauswahl: allgemeines Kontaktformular mit allen Themen"""
     leihen = bool(vorauswahl)
-    themen = [(v, l) for v, l in KF_THEMEN if not leihen or v in ("zelte", "bubbleball")]
+    themen = [(v, l) for v, l in KF_THEMEN if (not leihen or v in ("zelte", "bubbleball")) and (SOZIALES or v != "soziales")]
     opts = "".join(f'<option value="{v}"{" selected" if v == vorauswahl else ""}>{l}</option>' for v, l in themen)
     leer = "" if leihen else f'<option value="">{KF_TEXTE["bitte"]}</option>'
     wahl = (f'<div class="f-feld"><label for="f-thema">{KF_TEXTE["thema_leihen" if leihen else "thema"]}{_pflicht(True)}</label>\n'
@@ -204,8 +209,7 @@ def kontaktformular(vorauswahl=None):
     kopf = wahl if leihen else f'<p class="f-einleitung">{KF_EINLEITUNG}</p>\n  {wahl}'
     gruppen = "\n".join([
         _gruppe("zelte bubbleball", KF_TEXTE["ausleihen_titel"], *_leihfelder(), offen=leihen),
-        _gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema")),
-    ])
+    ] + ([_gruppe("soziales", KF_TEXTE["soziales"], _auswahl("soz_thema"))] if SOZIALES else []))
     turnstile = (f'\n  <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}"></div>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITEKEY else "")
     kontakt = f'''<div class="f-zeile">
     {_feld("name", pflicht=True, maxlength=100, autocomplete="name")}
@@ -487,6 +491,7 @@ for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"
     body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))
     if f == "datenschutz-zela-2027.html":   # Titel im Kopfbild zweizeilig: „Datenschutzerklärung“ / „Zela 2027“
         body = body.replace(f">{t}</h1>", '><span class="z">Datenschutzerklärung</span><span class="z">Zela 2027</span></h1>', 1)
+    if not SOZIALES: body = body.replace("MoWo, 72h-Aktion, Trainee", "MoWo, Trainee")
     if f == "datenschutz.html" and FORMULAR_URL:
         assert DS_FORMULAR_ALT in body
         body = body.replace(DS_FORMULAR_ALT, DS_FORMULAR_NEU)

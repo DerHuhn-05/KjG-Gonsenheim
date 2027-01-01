@@ -50,8 +50,9 @@ const kontaktseite = async (seite, ort) => {
   if (!(await seite.$eval('[data-was="zelte"]', (f) => !f.hidden))) melden(ort, "Formular: bei Zelten fehlt die Auswahl Schlaf-/Hauszelte");
   await seite.selectOption("#f-thema", "bubbleball");
   if (await seite.$eval('[data-was="zelte"]', (f) => !f.hidden)) melden(ort, "Formular: bei Bubble Balls darf die Zeltart nicht erscheinen");
-  await seite.selectOption("#f-thema", "soziales");
-  if ((await sichtbar()).join() !== "soziales") melden(ort, "Formular: Thema „Soziale Aktionen“ zeigt nicht genau seine Zusatzfelder");
+  const soziales = await seite.$('#f-thema option[value="soziales"]');   // fehlt, wenn der Bereich abgeschaltet ist (tools/build/schalter.py)
+  if (soziales) await seite.selectOption("#f-thema", "soziales");
+  if (soziales && (await sichtbar()).join() !== "soziales") melden(ort, "Formular: Thema „Soziale Aktionen“ zeigt nicht genau seine Zusatzfelder");
   const offeneFelder = await seite.$$eval("[data-thema][hidden] input, [data-thema][hidden] select", (f) => f.filter((x) => !x.disabled).length);
   if (offeneFelder) melden(ort, "Formular: ausgeblendete Felder dürfen nicht mitgeschickt werden");
   await seite.click(".f-senden");   // leer abschicken → Hinweis, es passiert nichts

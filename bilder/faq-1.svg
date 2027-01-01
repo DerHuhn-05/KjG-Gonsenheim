@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- FAQ: Frage (große Sprechblase) und Antwort (weiße Sprechblase). Farben wie bei den Monstern (mowo-1.svg).
+       Animation: Blasen schweben, Fragezeichen wippt, Haken zeichnet sich. Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    #frage { animation: schweben 5s ease-in-out infinite; }
+    #antwort { animation: schweben 5s ease-in-out -2.2s infinite; }
+    #zeichen { animation: wippen 5s ease-in-out infinite; transform-origin: 480px 660px; }
+    #haken { stroke-dasharray: 260; animation: haken 6s ease-in-out infinite; }
+    #klein-links { animation: wackeln 3.4s ease-in-out infinite alternate; transform-origin: 370px 910px; }
+    #klein-rechts { animation: wackeln 2.9s ease-in-out -1s infinite alternate-reverse; transform-origin: 930px 260px; }
+    @keyframes schweben { 50% { transform: translateY(-14px); } }
+    @keyframes wippen { 0%, 40%, 100% { transform: none; } 50%, 70% { transform: rotate(-6deg); } 60%, 80% { transform: rotate(6deg); } }
+    @keyframes haken { 0%, 70%, 100% { stroke-dashoffset: 0; } 78%, 82% { stroke-dashoffset: 260; } 94% { stroke-dashoffset: 0; } }
+    @keyframes wackeln { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect id="hintergrund" width="1080" height="1080" fill="#007576"/>
+  <g id="motiv" transform="translate(38 70) scale(.93)">
+  <g id="klein-links">
+    <path fill="none" stroke="#B83A60" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M328 862C328 808 412 808 412 862C412 900 370 898 370 940"/>
+    <circle cx="370" cy="992" r="19" fill="#B83A60"/>
+  </g>
+  <g id="klein-rechts">
+    <path fill="none" stroke="#8F1D45" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M882 212C882 148 978 148 978 212C978 256 930 254 930 300"/>
+    <circle cx="930" cy="360" r="22" fill="#8F1D45"/>
+  </g>
+  <g id="frage">
+    <path fill="#8F1D45" d="M505 130C735 130 875 265 875 450S735 770 505 770C470 770 436 767 404 760C360 815 290 850 205 852C245 810 262 765 258 705C175 650 135 560 135 450C135 265 275 130 505 130Z"/>
+    <path fill="#F05B83" d="M480 105C710 105 850 240 850 425S710 745 480 745C445 745 411 742 379 735C335 790 265 825 180 827C220 785 237 740 233 680C150 625 110 535 110 425C110 240 250 105 480 105Z"/>
+    <path fill="none" stroke="#B83A60" stroke-width="26" stroke-linecap="round" d="M196 352C222 262 290 204 384 186"/>
+    <g id="zeichen">
+      <path fill="none" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round" stroke-linejoin="round" d="M368 335C368 190 592 190 592 335C592 432 480 425 480 520"/>
+      <circle cx="480" cy="634" r="48" fill="#FFFFFF"/>
+    </g>
+    <g fill="#B83A60">
+      <circle cx="745" cy="330" r="24"/><circle cx="782" cy="392" r="14"/>
+      <circle cx="238" cy="560" r="28"/><circle cx="294" cy="612" r="15"/>
+    </g>
+  </g>
+  <g id="antwort">
+    <path fill="#7A1538" d="M790 622C912 622 992 694 992 792C992 850 966 898 922 928C920 962 932 988 956 1012C906 1010 866 990 840 958C824 961 808 962 790 962C668 962 588 890 588 792S668 622 790 622Z"/>
+    <path fill="#FFFFFF" d="M772 602C894 602 974 674 974 772C974 830 948 878 904 908C902 942 914 968 938 992C888 990 848 970 822 938C806 941 790 942 772 942C650 942 570 870 570 772S650 602 772 602Z"/>
+    <path id="haken" fill="none" stroke="#448B93" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" d="M690 778L748 834L858 712"/>
+  </g>
+  </g>
+</svg>

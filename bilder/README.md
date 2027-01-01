@@ -78,7 +78,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `mowo-1.svg` | ✅ | Quadrat | Kopfbild „MoWo – Monsterwochenende“ | Startseite, Unsere Angebote |
-| `mowo-2.jpg` | ✅ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
+| `mowo-2.svg` | ✅ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
 | `mowo-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
 ## Trainee-Wochenende (trainee-wochenende.html)
@@ -221,3 +221,9 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `datenschutz-zela-2027-1.jpg` | ✅ | Breitbild | Kopfbild „Datenschutzerklärung Zela 2027“ | – |
+
+## Dateien im Ordner, die keine Seite verwendet
+
+Falsch geschrieben (Endung klein?) oder nicht mehr gebraucht:
+
+- `mowo-ersatz.jpg`

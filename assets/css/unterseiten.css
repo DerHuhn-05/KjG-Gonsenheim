@@ -634,3 +634,6 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
   .sub .hero-split .media.grafik { height: 340px; }
   .sub .hero-split .media.grafik img { top: 56px; height: calc(100% - 56px); }
 }
+
+/* Zeichnung in einem Geschichten-Abschnitt (MoWo „Worum geht’s?“): freigestellt auf Weiß */
+.sub .story-rahmen:has(.media.grafik), .sub .story-rahmen .media.grafik { background: var(--white); }

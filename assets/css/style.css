@@ -840,3 +840,8 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 @media (min-width: 961px) { #programm .media img { object-position: 38% 50%; } }
 /* Trainee-Wochenende (Kopfbild, Karte, Kachel): Hochformat – Ausschnitt tiefer, damit die Gruppe auf den Stühlen nicht abgeschnitten wird */
 .media img[data-base$="trainee-wochenende-1"] { object-position: 50% 68%; }
+/* Bubble Ball (Kopfbild, Kachel) am Computer: Ausschnitt nach rechts, damit die große Kugel ganz zu sehen ist (Karte und Handy zeigen beide Kugeln) */
+@media (min-width: 961px) {
+  .hero-split .media img[data-base$="bubble-ball-1"] { object-position: 82% 50%; }
+  .event-tile .media img[data-base$="bubble-ball-1"] { object-position: 88% 50%; }
+}

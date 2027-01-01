@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 20 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 21 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -99,7 +99,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `bubble-ball-1.jpg` | ⬜ | Quadrat | Kopfbild „Bubble Ball“ | Material ausleihen, Startseite |
+| `bubble-ball-1.jpg` | ✅ | Quadrat | Kopfbild „Bubble Ball“ | Material ausleihen, Startseite |
 | `bubble-ball-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Spielspaß in der Kugel“ | – |
 | `bubble-ball-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Für jede Gelegenheit“ | – |
 | `bubble-ball-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Von der KjG für euch“ | – |
@@ -111,7 +111,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `zeltverleih-1.jpg` | ⬜ | Quadrat | Kopfbild „Zelte ausleihen“ | Material ausleihen, Startseite |
+| `zeltverleih-1.jpg` | ✅ | Quadrat | Kopfbild „Zelte ausleihen“ | Material ausleihen, Startseite |
 | `zeltverleih-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zelte für jede Gruppe“ | – |
 | `zeltverleih-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zeltlager, Freizeit, Fest“ | – |
 | `zeltverleih-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Erst bei uns, dann bei euch“ | – |
@@ -169,7 +169,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `datenschutz-zela-2027-1.jpg` | ✅ | Breitbild | Kopfbild „Datenschutzerklärung Zela 2027“ | – |
+| `datenschutz-zela-2027-1.jpg` | ⬜ | Breitbild | Kopfbild „Datenschutzerklärung Zela 2027“ | – |
 
 ## Dateien im Ordner, die keine Seite verwendet
 

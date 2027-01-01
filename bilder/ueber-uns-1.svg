@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- Kopfbild „Über uns“: schwebende KjG-Logos (Seelenbohrer), die sich wie Münzen drehen und dabei die Farbe wechseln.
+       Nach dem Styleguide des KjG-Bundesverbands: Logo in Türkis nur auf Weiß, auf allen anderen Farben weiß; Flächen = Elemente aus dem Logo.
+       Das Bild passt sich der Fläche an: „breit“ für Computer, „schmal“ fürs Handy. Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    .schmal { display: none; }
+    @media (max-width: 700px) { .breit { display: none; } .schmal { display: inline; } }
+    .fl.a { fill: #F05B83; stroke: #F05B83; } .fl.b { fill: #FFFFFF; stroke: #FFFFFF; } .fl.c { fill: #00B6BE; stroke: #00B6BE; } .fl.d { fill: #8F1D45; stroke: #8F1D45; }
+    .fl { stroke-width: 0; animation: flaeche 12s linear infinite; }
+    .lo { fill: #FFFFFF; animation: logo 12s linear infinite; } .lo.b { fill: #00B6BE; }
+    .schweb { animation: schweben 7s ease-in-out infinite; }
+    .dreh { animation: drehen 12s ease-in-out infinite; }
+    .grund { animation: treiben 18s ease-in-out infinite alternate; }
+    @keyframes schweben { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 30% { transform: translate(10px, -22px) rotate(2deg); } 65% { transform: translate(-8px, 12px) rotate(4deg); } }
+    @keyframes drehen { 0%, 50%, 100% { transform: scaleX(0); } 25%, 75% { transform: scaleX(0); } 4%, 21%, 29%, 46%, 54%, 71%, 79%, 96% { transform: scaleX(1); } }
+    @keyframes flaeche { 0%, 24.99% { fill: #F05B83; stroke: #F05B83; } 25%, 49.99% { fill: #FFFFFF; stroke: #FFFFFF; } 50%, 74.99% { fill: #00B6BE; stroke: #00B6BE; } 75%, 100% { fill: #8F1D45; stroke: #8F1D45; } }
+    @keyframes logo { 0%, 24.99% { fill: #FFFFFF; } 25%, 49.99% { fill: #00B6BE; } 50%, 100% { fill: #FFFFFF; } }
+    @keyframes treiben { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <path id="logo" transform="scale(2.1) translate(-24.5 -24.5)" d="M 21.22 19.46 C 23.8 19.46 25.92 21.59 25.92 24.2 C 25.92 26.82 23.8 28.95 21.22 28.95 C 18.63 28.95 16.52 26.82 16.52 24.2 C 16.52 21.59 18.63 19.46 21.22 19.46 Z M 27.63 22.73 C 27.55 26.56 26.28 33.7 23.41 32.87 C 20.18 31.95 15.14 29.34 13.39 24.09 C 13.39 24.09 13.29 23.78 13.43 23.48 C 16.32 17.76 22.53 16.02 25.22 16.33 C 26.88 16.52 27.71 19.2 27.64 22.73 M 48.71 20.64 L 31.95 13.7 C 31.95 13.7 31.65 13.57 31.67 13.25 L 32 6.67 C 32 6.67 32.02 6.35 32.34 6.35 L 42.81 6.35 C 42.81 6.35 43.14 6.35 42.84 6.21 L 29.47 0.05 C 29.47 0.05 29.18 -0.09 28.91 0.1 L 20.44 6.15 C 20.44 6.15 20.17 6.34 20.49 6.34 L 26.36 6.34 C 26.36 6.34 26.68 6.34 26.71 6.66 L 27.17 11.41 C 27.17 11.41 27.2 11.73 26.9 11.61 L 18.65 8.13 C 18.65 8.13 18.35 8 18.21 8.29 L 8.31 28.14 C 8.31 28.14 8.16 28.43 8.45 28.59 L 29.88 40.55 C 29.88 40.55 30.17 40.71 30.18 40.38 C 30.18 40.38 30.17 40.71 31.36 18.81 C 31.36 18.81 31.38 18.48 31.68 18.62 C 35.96 20.64 37.01 25.09 37.17 27.81 C 37.43 32.04 34.9 41.55 29.03 43.68 C 29.03 43.68 28.73 43.79 28.41 43.75 C 15.73 42.04 4.12 34.53 5.61 26.09 C 7.38 16.03 12.74 2.1 12.74 2.1 C 12.74 2.1 12.86 1.8 12.53 1.8 L 0.32 1.8 C 0.32 1.8 0 1.8 0 2.12 L 0 34.85 C 0 34.85 0 35.18 0.27 35.36 C 6.75 39.85 15.98 45.52 22.14 48.84 C 22.14 48.84 22.43 48.99 22.75 48.95 C 40.29 46.62 47.79 24.76 48.91 21.09 C 48.91 21.09 49 20.77 48.71 20.64 Z"/>
+    <circle id="kreis" r="92"/>
+    <path id="auge" transform="scale(14) translate(-20.6 -24.4)" d="M27.63 22.73C27.55 26.56 26.28 33.7 23.41 32.87C20.18 31.95 15.14 29.34 13.39 24.09C13.39 24.09 13.29 23.78 13.43 23.48C16.32 17.76 22.53 16.02 25.22 16.33C26.88 16.52 27.71 19.2 27.63 22.73Z"/>
+    <path id="eck" transform="scale(7.4) translate(-20.3 -24.6)" stroke-width="1.6" stroke-linejoin="round" d="M18.4 8.6L8.9 28L29.6 39.8L30.9 13.6Z"/>
+  </defs>
+  <rect width="100%" height="100%" fill="#007576"/>
+  <svg class="breit" width="100%" height="100%" viewBox="0 0 1600 870" preserveAspectRatio="xMidYMid slice">
+    <g fill="#006A6B"><g transform="translate(1180 520) scale(4.6)"><g class="grund"><use href="#auge"/></g></g><g transform="translate(150 620) scale(3.4)"><g class="grund"><use href="#eck"/></g></g></g>
+    <g transform="translate(1275 520) scale(1.75)"><g class="schweb" style="animation-delay:-0.0s"><g class="dreh" style="animation-delay:-0.00s"><g class="fl a" style="animation-delay:-0.00s"><use href="#auge" transform="rotate(0)"/></g><g class="lo a" style="animation-delay:-0.00s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(285 540) scale(1.45)"><g class="schweb" style="animation-delay:-1.7s"><g class="dreh" style="animation-delay:-6.45s"><g class="fl c" style="animation-delay:-6.45s"><use href="#eck" transform="rotate(0)"/></g><g class="lo c" style="animation-delay:-6.45s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(600 690) scale(0.72)"><g class="schweb" style="animation-delay:-3.4s"><g class="dreh" style="animation-delay:-3.90s"><g class="fl b" style="animation-delay:-3.90s"><use href="#kreis" transform="rotate(0)"/></g><g class="lo b" style="animation-delay:-3.90s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(965 735) scale(0.62)"><g class="schweb" style="animation-delay:-5.1s"><g class="dreh" style="animation-delay:-10.35s"><g class="fl d" style="animation-delay:-10.35s"><use href="#eck" transform="rotate(20)"/></g><g class="lo d" style="animation-delay:-10.35s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(1010 225) scale(0.6)"><g class="schweb" style="animation-delay:-6.8s"><g class="dreh" style="animation-delay:-7.80s"><g class="fl c" style="animation-delay:-7.80s"><use href="#kreis" transform="rotate(0)"/></g><g class="lo c" style="animation-delay:-7.80s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(470 235) scale(0.66)"><g class="schweb" style="animation-delay:-8.5s"><g class="dreh" style="animation-delay:-2.25s"><g class="fl a" style="animation-delay:-2.25s"><use href="#auge" transform="rotate(200)"/></g><g class="lo a" style="animation-delay:-2.25s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(1500 235) scale(0.66)"><g class="schweb" style="animation-delay:-10.2s"><g class="dreh" style="animation-delay:-5.70s"><g class="fl b" style="animation-delay:-5.70s"><use href="#eck" transform="rotate(-15)"/></g><g class="lo b" style="animation-delay:-5.70s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(110 235) scale(0.5)"><g class="schweb" style="animation-delay:-11.9s"><g class="dreh" style="animation-delay:-3.15s"><g class="fl a" style="animation-delay:-3.15s"><use href="#kreis" transform="rotate(0)"/></g><g class="lo a" style="animation-delay:-3.15s"><use href="#logo"/></g></g></g></g>
+  </svg>
+  <svg class="schmal" width="100%" height="100%" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+    <g fill="#006A6B" transform="translate(470 470) scale(3.3)"><g class="grund"><use href="#auge"/></g></g>
+    <g transform="translate(620 605) scale(1.0)"><g class="schweb" style="animation-delay:-0.0s"><g class="dreh" style="animation-delay:-0.00s"><g class="fl a" style="animation-delay:-0.00s"><use href="#auge" transform="rotate(0)"/></g><g class="lo a" style="animation-delay:-0.00s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(185 600) scale(0.92)"><g class="schweb" style="animation-delay:-1.7s"><g class="dreh" style="animation-delay:-6.45s"><g class="fl c" style="animation-delay:-6.45s"><use href="#eck" transform="rotate(0)"/></g><g class="lo c" style="animation-delay:-6.45s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(140 255) scale(0.55)"><g class="schweb" style="animation-delay:-3.4s"><g class="dreh" style="animation-delay:-0.90s"><g class="fl a" style="animation-delay:-0.90s"><use href="#kreis" transform="rotate(0)"/></g><g class="lo a" style="animation-delay:-0.90s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(650 245) scale(0.62)"><g class="schweb" style="animation-delay:-5.1s"><g class="dreh" style="animation-delay:-4.35s"><g class="fl b" style="animation-delay:-4.35s"><use href="#eck" transform="rotate(-12)"/></g><g class="lo b" style="animation-delay:-4.35s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(405 665) scale(0.5)"><g class="schweb" style="animation-delay:-6.8s"><g class="dreh" style="animation-delay:-4.80s"><g class="fl b" style="animation-delay:-4.80s"><use href="#kreis" transform="rotate(0)"/></g><g class="lo b" style="animation-delay:-4.80s"><use href="#logo"/></g></g></g></g>
+    <g transform="translate(395 215) scale(0.44)"><g class="schweb" style="animation-delay:-8.5s"><g class="dreh" style="animation-delay:-8.25s"><g class="fl c" style="animation-delay:-8.25s"><use href="#auge" transform="rotate(180)"/></g><g class="lo c" style="animation-delay:-8.25s"><use href="#logo"/></g></g></g></g>
+  </svg>
+</svg>

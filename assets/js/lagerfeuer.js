@@ -12,7 +12,7 @@ KJG.beiBereit(() => {
   const HINTEN_GROESSE = 0.5, HINTEN_DAZU = 0.32;     // Größe hinten im Kreis bzw. Zuwachs nach vorn
   const HINTEN_DECKKRAFT = 0.35, VORNE_DECKKRAFT_DAZU = 0.3;
   const FEUER_SKALA_DESKTOP = 0.9, FLAMMEN_HOEHE = 242;   // SVG-Einheiten von der Flammenspitze bis zum Boden
-  const NAME_ABSTAND = 44;                     // px vom Namen der aktiven Person bis zur Kachel (Handy)
+  const FOTO_ABSTAND = 20;                     // px vom Foto der aktiven Person bis zur Kachel (Handy; der Name steht dort nur in der Kachel)
   const KOMPAKT_UNTER = 0.4;                   // Handy: bleibt weniger als 40 % der Höhe für die Szene, entfällt das Zitat
   const FEUER_ANTEIL = 0.55;                   // Handy: das Feuer ist etwa 55 % so hoch wie der Platz über der Kachel
   const HINWEIS_BIS = 0.97;                    // „Überspringen“ blendet am Ende aus
@@ -67,26 +67,25 @@ KJG.beiBereit(() => {
     if (ziel in GRUPPE_START) a.addEventListener("click", (e) => { e.preventDefault(); zuPerson(GRUPPE_START[ziel]); });
   });
 
-  // Handy: die Szene füllt den Platz über der Kachel; der Name der aktiven Person endet NAME_ABSTAND über der Kachel
+  // Handy: die Szene füllt den Platz über der Kachel; das Foto der aktiven Person endet FOTO_ABSTAND über der Kachel
   const handyLayout = () => {
     const unten = parseFloat(getComputedStyle(info).bottom) || 0;
     feuer.classList.remove("kompakt");
     let kachelOben = hoehe - unten - info.offsetHeight;
     if (kachelOben < hoehe * KOMPAKT_UNTER) { feuer.classList.add("kompakt"); kachelOben = hoehe - unten - info.offsetHeight; }
-    const platz = kachelOben - NAME_ABSTAND;                  // so viel Höhe hat die Szene (der Name endet hier)
-    const RAND = 10, NAME = 26, FLAMME_SICHTBAR = 0.35;           // Abstand oben; Höhe der Namenszeile; so viel des Feuers ragt mindestens über das Foto
+    const platz = kachelOben - FOTO_ABSTAND;                  // so viel Höhe hat die Szene (das Foto endet hier)
+    const RAND = 10, FLAMME_SICHTBAR = 0.2;                      // Abstand oben; so viel des Feuers ragt mindestens über das Foto
     ry = KJG.klemmen(platz * 0.09, 24, 50);
-    const unterRing = ry + NAME;
     // Foto vorn so groß wie möglich – es muss samt sichtbarer Flammenspitze in den Platz passen
     const fotoFaktor = 1.25 * AKTIV_GROESSE.handy;              // Höhe des vorderen Fotos je px Fotobreite
-    const fotoBreite = KJG.klemmen(Math.min(platz * 0.3, (platz - NAME - RAND) / (fotoFaktor * (1 + FLAMME_SICHTBAR))), 40, 130);
+    const fotoBreite = KJG.klemmen(Math.min(window.innerWidth * 0.35, (platz - RAND) / (fotoFaktor * (1 + FLAMME_SICHTBAR))), 40, 165);
     personen.forEach((p) => { p.style.width = fotoBreite + "px"; });
     const fotoHoeheVorn = fotoBreite * fotoFaktor;
     feuerVersatz = -(fotoHoeheVorn * 0.55 - ry);                // das Feuer steht hinter der oberen Hälfte des Fotos
-    let ringOben = platz - unterRing;                           // zunächst unten bündig …
+    let ringOben = platz - ry;                           // zunächst unten bündig …
     const feuerBoden = ringOben + feuerVersatz;
     feuerSkala = KJG.klemmen(Math.min(platz * FEUER_ANTEIL, feuerBoden - RAND) / FLAMMEN_HOEHE, 0.3, 1.3);
-    // … dann die ganze Gruppe (Flammenspitze bis Name) senkrecht mittig in den Platz rücken
+    // … dann die ganze Gruppe (Flammenspitze bis Foto) senkrecht mittig in den Platz rücken
     const gruppeOben = Math.min(feuerBoden - FLAMMEN_HOEHE * feuerSkala, ringOben + ry - fotoHoeheVorn);
     if (gruppeOben > RAND) ringOben -= (gruppeOben - RAND) / 2;
     ring.style.top = ringOben + "px";

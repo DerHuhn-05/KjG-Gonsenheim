@@ -30,18 +30,18 @@
 .sub .feuer-name { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; font: 700 15px/1.2 var(--i); opacity: 0; }
 
 /* Infos in einer weißen Kachel */
-.sub .feuer-info { position: absolute; left: max(24px, 5vw); top: 50%; transform: translateY(-50%); width: min(460px, 40vw); z-index: 80; display: grid; }
+.sub .feuer-info { position: absolute; left: max(24px, 5vw); top: 50%; transform: translateY(-50%); width: min(460px, 40vw); z-index: 80; display: grid; --luft: clamp(12px, calc(5.4vh - 18px), 30px); }   /* --luft: Abstand zwischen den Abschnitten der Kachel, auf niedrigen Bildschirmen kleiner */
 .sub .feuer-it { grid-area: 1 / 1; padding: 32px 36px; background: var(--white); color: #000; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1), visibility 0s .4s; display: flex; flex-direction: column; justify-content: center; }
 .sub .feuer-it.an { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; }
 .sub .feuer-lab { font: 600 13px/1 var(--i); letter-spacing: .12em; text-transform: uppercase; color: #000; opacity: .6; }
-.sub .feuer-it h3 { color: var(--teal); font: 800 40px/40px var(--i); letter-spacing: -.3px; margin: 10px 0 4px; }
-.sub .feuer-rolle { font: 700 18px/24px var(--i); margin: 0 0 14px; color: #000; }
+.sub .feuer-it h3 { color: var(--teal); font: 800 40px/40px var(--i); letter-spacing: -.3px; margin: calc(var(--luft) * .5) 0 calc(var(--luft) * .3); }
+.sub .feuer-rolle { font: 700 18px/24px var(--i); margin: 0 0 var(--luft); color: #000; }
 .sub .feuer-text { font: 400 17px/26px var(--i); color: #000; }
-.sub .feuer-it blockquote { margin: 16px 0 14px; padding-left: 14px; border-left: 3px solid var(--accent); font: 400 16px/24px var(--i); color: #000; }
-.sub .feuer-vor { display: block; margin-bottom: 4px; font: 600 12px/1 var(--i); letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.sub .feuer-it blockquote { margin: var(--luft) 0; padding-left: 14px; border-left: 3px solid var(--accent); font: 400 16px/24px var(--i); color: #000; }
+.sub .feuer-vor { display: block; margin-bottom: calc(var(--luft) * .35); font: 600 12px/1 var(--i); letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
 .sub .feuer-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .sub .feuer-chips li { padding: 5px 12px; border: 1px solid var(--teal); color: var(--teal); font: 600 13px/1.2 var(--i); }
-.sub .feuer-lied { margin-top: 14px; font: 400 14px/20px var(--i); color: #000; }
+.sub .feuer-lied { margin-top: var(--luft); font: 400 14px/20px var(--i); color: #000; }
 .sub .feuer-lied span { font-weight: 700; margin-right: 4px; }
 .sub .feuer-lied span::after { content: ":"; }
 
@@ -66,16 +66,16 @@
 @media (max-width: 860px) {
   .sub .feuer-ring { left: 50%; top: 40%; }
   .sub .feuer-p { width: 96px; }
-  .sub .feuer-info { left: 16px; right: 16px; width: auto; top: auto; bottom: 176px; transform: none; }
+  .sub .feuer-info { left: 16px; right: 16px; width: auto; top: auto; bottom: 128px; transform: none; --luft: 14px; }
   .sub .feuer-it { padding: 18px 18px; justify-content: flex-start; }
-  .sub .feuer-it h3 { font-size: 28px; line-height: 30px; margin: 6px 0 2px; }
-  .sub .feuer-rolle { font-size: 15px; line-height: 20px; margin-bottom: 8px; }
+  .sub .feuer-it h3 { font-size: 28px; line-height: 30px; margin: 8px 0 3px; }
+  .sub .feuer-rolle { font-size: 15px; line-height: 20px; margin-bottom: 12px; }
   .sub .feuer-text, .sub .feuer-it blockquote { font-size: 14px; line-height: 20px; }
-  .sub .feuer-it blockquote { margin: 10px 0 0; }
+  .sub .feuer-it blockquote { margin: 14px 0 0; }
   .sub .feuer-vor, .sub .feuer-chips, .sub .feuer-lied { display: none; }
-  .sub .feuer-name { font-size: 12px; }
-  .sub .feuer-dots { gap: 4px; bottom: 104px; }
-  .sub .feuer .scroll-hinweis { top: auto; right: auto; left: 50%; bottom: 40px; transform: translateX(-50%); }   /* Handy: „Überspringen“ mittig unter den Nummern */
+  .sub .feuer-name { display: none; }   /* steht in der Kachel; der Platz gehört dem Foto */
+  .sub .feuer-dots { gap: 4px; bottom: 74px; }
+  .sub .feuer .scroll-hinweis { top: auto; right: auto; left: 50%; bottom: 8px; transform: translateX(-50%); }   /* Handy: „Überspringen“ mittig unter den Nummern */
   .sub .feuer-dots button { width: 30px; height: 30px; font-size: 13px; }
   .sub .feuer-dots .feuer-seg, .sub .feuer-dots .feuer-seg.an { width: 28px; height: 28px; }
   .sub .feuer-dots .feuer-pfeil { width: 38px; height: 38px; }
@@ -92,3 +92,23 @@
 @media (min-width: 861px) { .sub .feuer-dots .feuer-pfeil { display: none; } }
 /* waagerechtes Wischen läuft über lagerfeuer.js, senkrechtes Scrollen bleibt dem Browser */
 .sub .feuer { touch-action: pan-y; }
+/* mittelhohe und niedrige Laptop-Bildschirme: Kachel etwas breiter und höher gesetzt, damit sie über dem Fortschrittsbalken endet */
+@media (min-width: 861px) and (max-height: 900px) { .sub .feuer-info { top: calc(50% - 22px); width: min(488px, 37vw); } .sub .feuer-it { padding-left: 30px; padding-right: 30px; } }
+/* niedrige Laptop-Bildschirme: Kachel etwas kompakter, damit sie ganz über den Fortschrittsbalken passt */
+@media (min-width: 861px) and (max-height: 760px) {
+  .sub .feuer-info { --luft: clamp(10px, calc(5vh - 18px), 18px); }
+  .sub .feuer-it { padding: 20px 28px; }
+  .sub .feuer-it h3 { font-size: 32px; line-height: 32px; }
+  .sub .feuer-rolle { font-size: 16px; line-height: 20px; }
+  .sub .feuer-text { font-size: 15px; line-height: 21px; }
+  .sub .feuer-it blockquote { font-size: 14px; line-height: 20px; }
+}
+/* sehr kleine Handys: knappere Kachel, damit das Foto darüber ganz zu sehen ist */
+@media (max-width: 860px) and (max-height: 600px) {
+  .sub .feuer-info { bottom: 118px; }
+  .sub .feuer-it { padding: 12px 16px; }
+  .sub .feuer-lab { display: none; }
+  .sub .feuer-it h3 { font-size: 24px; line-height: 26px; margin-top: 0; }
+  .sub .feuer-rolle { margin-bottom: 6px; }
+  .sub .feuer-text { font-size: 13px; line-height: 18px; }
+}

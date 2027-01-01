@@ -94,7 +94,7 @@ html = f'''<!DOCTYPE html>
   <div class="wrap">
     <h2>Unser Angebot für euch!</h2>
     <div class="cards">
-{cards(2, ["Monster Wochenende", "Trainee Wochenende", "Gruppenstunde"], ["mowo.html", "trainee-wochenende.html", "gruppenstunde.html"])}
+{cards(2, ["Trainee Wochenende", "Monster Wochenende", "Gruppenstunde"], ["trainee-wochenende.html", "mowo.html", "gruppenstunde.html"])}
     </div>
   </div>
 </section>

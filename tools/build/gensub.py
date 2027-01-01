@@ -180,7 +180,7 @@ def punkte(anker, titel, schritte, nummern=False):
 </section>'''
 
 def grafik_hero(pg, titel, text):
-    """Geteiltes Kopfbild mit animierter Grafik (bilder/<seite>-1.svg): Kontakt, Impressum, Datenschutz"""
+    """Geteiltes Kopfbild mit animierter Grafik (bilder/<seite>-1.svg): Material ausleihen, Kontakt, Impressum, Datenschutz"""
     alt = f"Header-Bild {titel}"
     return tag_hero_split(f"<h1>{titel}</h1>\n<p>{text}</p>", "hero-split small", bildname(pg, 1, alt), alt)
 
@@ -339,10 +339,16 @@ page("soziale-aktionen.html", "Soziale Aktionen", "soziale-aktionen.html", desc=
 {tiles("soziale-aktionen", SA, ["aktion-72h", "aktion-2", "aktion-3", "aktion-4"])}
 </div>''')
 
+KOPF_TEXT = {   # Satz unter dem Titel im Kopfbild
+    "ausleihen": w("Zelte und Bubble Balls für eure Gruppe, euren Verein oder euer Fest.", "Tents and bubble balls for your group, your club or your party.", 34),
+    "kontakt": w("Ihr habt eine Frage oder möchtet etwas ausleihen? Schreibt uns!", "Do you have a question or would you like to borrow something? Write to us!", 34),
+    "impressum": w("Wer hinter dieser Website steht und wie man uns erreicht.", "Who is behind this website and how to reach us.", 34),
+    "datenschutz": w("Welche Daten wir verarbeiten, wofür wir sie brauchen und welche Rechte du hast.", "Which data we process, what we need it for and which rights you have.", 34)}
+
 # ===================== Material ausleihen (Übersicht) =====================
 VERLEIH = [("bubble-ball.html", "Bubble Ball", "Bubble Ball", "t2", ev("bubble"), ""),
            ("zeltverleih.html", "Zelte ausleihen", "Zelte ausleihen", "t3", ev("zelte"), "")]
-page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"], main=f'''{simple_hero("ausleihen", "Material ausleihen", tight=True)}
+page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"], main=f'''{grafik_hero("ausleihen", "Material ausleihen", KOPF_TEXT["ausleihen"])}
 
 {jump(JUMP_AUSLEIHEN, "jump-events")}
 
@@ -357,11 +363,6 @@ page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"],
 </div>
 
 {KONTAKT_VERLEIH_TAG}''')
-
-KOPF_TEXT = {   # Satz unter dem Titel im Kopfbild
-    "kontakt": w("Ihr habt eine Frage oder möchtet etwas ausleihen? Schreibt uns!", "Do you have a question or would you like to borrow something? Write to us!", 34),
-    "impressum": w("Wer hinter dieser Website steht und wie man uns erreicht.", "Who is behind this website and how to reach us.", 34),
-    "datenschutz": w("Welche Daten wir verarbeiten, wofür wir sie brauchen und welche Rechte du hast.", "Which data we process, what we need it for and which rights you have.", 34)}
 
 # ===================== Kontakt (Formular) =====================
 page("kontakt.html", "Kontakt", "", desc=BESCHREIBUNG["kontakt"], main=f'''{grafik_hero("kontakt", "Kontakt", KOPF_TEXT["kontakt"])}

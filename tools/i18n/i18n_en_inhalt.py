@@ -520,6 +520,7 @@ EN_INHALT = {
 "Zelte ausleihen": "Borrow tents",
 "Zelte ausleihen – KjG Mainz-Gonsenheim": "Borrow tents – KjG Mainz-Gonsenheim",
 "Zelte für jede Gruppe": "Tents for every group",
+"Zelte und Bubble Balls für eure Gruppe, euren Verein oder euer Fest.": "Tents and bubble balls for your group, your club or your party.",
 "Zeltlager, Freizeit, Fest": "Camp, trip, party",
 "Zuhören": "Listening",
 "Zum Kontaktformular": "To the contact form",

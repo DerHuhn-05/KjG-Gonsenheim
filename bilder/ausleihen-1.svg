@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Material ausleihen: Zelt und hüpfender Bubble Ball, darüber das Zeichen für „ausleihen und zurückbringen“.
+       Farben wie bei den Monstern (mowo-1.svg). Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    #ball { animation: huepfen 2.4s cubic-bezier(.3,0,.7,1) infinite; transform-origin: 838px 1050px; }
+    #tupfen { animation: rollen 9.6s ease-in-out infinite; transform-origin: 838px 854px; }
+    #schatten { animation: schatten 2.4s cubic-bezier(.3,0,.7,1) infinite; transform-origin: 838px 1052px; }
+    #tausch { animation: tauschen 6s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 850px 262px; }
+    #fahne { animation: wehen 2.2s ease-in-out infinite alternate; transform-origin: 452px 150px; }
+    #plane { animation: plane 4.5s ease-in-out infinite alternate; transform-origin: 440px 520px; }
+    @keyframes huepfen { 0%, 100% { transform: scale(1.06, .93); } 12%, 88% { transform: none; } 50% { transform: translateY(-190px) scale(.99, 1.01); } }
+    @keyframes schatten { 0%, 100% { transform: none; } 50% { transform: scale(.55); } }
+    @keyframes rollen { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(20deg); } }
+    @keyframes tauschen { 0%, 30% { transform: none; } 50%, 80% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+    @keyframes wehen { from { transform: skewY(-6deg); } to { transform: skewY(7deg) scaleX(.93); } }
+    @keyframes plane { to { transform: skewX(-3deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect id="hintergrund" width="1080" height="1080" fill="#007576"/>
+  <path fill="none" stroke="#7A1538" stroke-width="20" stroke-linecap="round" d="M440 150V330"/>
+  <path id="fahne" fill="#FFFFFF" d="M450 150C490 130 530 172 584 152V238C530 258 490 216 450 236Z"/>
+  <path fill="none" stroke="#448B93" stroke-width="12" stroke-linecap="round" d="M330 450L30 1030"/>
+  <path fill="#7A1538" d="M470 322L894 1080H100Z"/>
+  <path fill="#F05B83" d="M416 314C427 294 453 294 464 314L860 1080H56C40 1080 30 1062 40 1046Z"/>
+  <path fill="#B83A60" d="M440 299C450 299 459 304 464 314L860 1080H690Z"/>
+  <path fill="#7A1538" d="M440 520L640 1080H240Z"/>
+  <path id="plane" fill="#FFFFFF" d="M440 520L400 850C388 934 330 1010 222 1080H196Z"/>
+  <path fill="#8F1D45" d="M440 520L684 1080H640Z"/>
+  <path fill="none" stroke="#B83A60" stroke-width="22" stroke-linecap="round" d="M206 812L352 528"/>
+  <g fill="#B83A60"><circle cx="160" cy="950" r="24"/><circle cx="206" cy="1000" r="13"/></g>
+  <g id="tausch">
+    <circle cx="850" cy="262" r="112" fill="#8F1D45"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M788 234H904M872 200L906 234L872 268M912 292H796M828 258L794 292L828 326"/>
+  </g>
+  <ellipse id="schatten" cx="838" cy="1052" rx="150" ry="20" fill="#00585A"/>
+  <g id="ball">
+    <circle cx="838" cy="854" r="196" fill="#448B93"/>
+    <circle cx="838" cy="854" r="196" fill="#FFFFFF" fill-opacity=".22" stroke="#FFFFFF" stroke-width="18"/>
+    <ellipse cx="838" cy="854" rx="76" ry="150" fill="#FFFFFF" fill-opacity=".4"/>
+    <g id="tupfen">
+      <g fill="#F05B83"><circle cx="838" cy="706" r="22"/><circle cx="966" cy="780" r="24"/><circle cx="966" cy="928" r="22"/><circle cx="838" cy="1002" r="24"/><circle cx="710" cy="928" r="22"/><circle cx="710" cy="780" r="24"/></g>
+      <g fill="#8F1D45"><circle cx="838" cy="790" r="18"/><circle cx="894" cy="886" r="18"/><circle cx="782" cy="886" r="18"/></g>
+    </g>
+    <path fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" d="M690 800C706 752 738 720 778 704"/>
+  </g>
+</svg>

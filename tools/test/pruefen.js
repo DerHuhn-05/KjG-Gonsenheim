@@ -86,6 +86,20 @@ const verleihseite = (material) => async (seite, ort) => {
 const FUNKTIONEN = {
   "bubble-ball.html": verleihseite("bubbleball"), "zeltverleih.html": verleihseite("zelte"),
   "kontakt.html": kontaktseite,
+  "datenschutz.html": async (seite, ort) => {   // Inhaltsverzeichnis: jeder Punkt springt auf derselben Seite zu seiner Überschrift, unter die Kopfzeile
+    const ziele = await seite.$$eval("main li > a[href^='#']", (l) => l.map((a) => a.getAttribute("href")));
+    if (ziele.length < 11) melden(ort, `Inhaltsverzeichnis: nur ${ziele.length} Sprungmarken`);
+    await seite.addStyleTag({ content: "html { scroll-behavior: auto !important; } * { transition: none !important; }" });
+    for (const ziel of ziele) {
+      await seite.click(`main li > a[href='${ziel}']`);
+      await warten(seite, 60);
+      const lage = await seite.evaluate((z) => {
+        const h = document.querySelector(z), unten = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        return h && { oben: h.getBoundingClientRect().top, kopf: document.querySelector(".site-header").getBoundingClientRect().bottom, unten };
+      }, ziel);
+      if (!lage || lage.oben < lage.kopf - 1 || (lage.oben > lage.kopf + 80 && !lage.unten)) melden(ort, `Sprungmarke ${ziel} landet nicht an ihrer Überschrift (${JSON.stringify(lage)})`);
+    }
+  },
   "gruppenstunde.html": detailseite, "mowo.html": detailseite, "trainee-wochenende.html": detailseite,
   "72h-aktion.html": detailseite, "aktion.html": detailseite, "klamottenspende.html": detailseite,
   "startseite.html": async (seite, ort, breite) => {

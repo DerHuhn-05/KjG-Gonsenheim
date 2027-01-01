@@ -80,7 +80,7 @@ html = f'''<!DOCTYPE html>
   <div class="wrap">
     <h2>Unser Angebot für euch!</h2>
     <div class="cards">
-{cards(2, ["Gruppenstunde", "Monster Wochenende", "Trainee Wochenende"], ["gruppenstunde.html", "mowo.html", "trainee-wochenende.html"])}
+{cards(2, ["Monster Wochenende", "Trainee Wochenende", "Gruppenstunde"], ["mowo.html", "trainee-wochenende.html", "gruppenstunde.html"])}
     </div>
   </div>
 </section>

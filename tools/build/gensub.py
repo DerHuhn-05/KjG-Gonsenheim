@@ -285,9 +285,9 @@ def tiles(pg, items, ids, start=0):   # start=1, wenn davor schon eine Kachel mi
         out.append(tag_eventkachel(f"<h2{extra}>{h}</h2>\n<p>{txt}</p>", f"event-tile {cls}{rev}", href, HERO_BILD[href], alt, id=ids[k]))
     return "\n".join(out)
 
-EV = [("gruppenstunde.html", "Gruppenstunde", ZW("Gruppen&shy;stunde"), "t1", ev("gruppenstunde"), ""),
-      ("mowo.html", "MoWo", "MoWo", "t2", ev("mowo"), ""),
-      ("trainee-wochenende.html", "Trainee-Wochenende", ZW("Trainee-Wochenende"), "t3", ev("trainee"), "")]
+EV = [("mowo.html", "MoWo", "MoWo", "t2", ev("mowo"), ""),   # Reihenfolge: Gruppenstunde steht bei den Angeboten immer zuletzt
+      ("trainee-wochenende.html", "Trainee-Wochenende", ZW("Trainee-Wochenende"), "t3", ev("trainee"), ""),
+      ("gruppenstunde.html", "Gruppenstunde", ZW("Gruppen&shy;stunde"), "t1", ev("gruppenstunde"), "")]
 page("events.html", "Unsere Angebote", "events.html", desc=BESCHREIBUNG["events"], main=f'''{simple_hero("events", "Unsere Angebote")}
 
 {jump(JUMP_EVENTS, "jump-events")}

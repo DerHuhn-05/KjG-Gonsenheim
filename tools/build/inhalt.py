@@ -133,7 +133,7 @@ def ev(k):
     return w(d, e, 46)
 
 # Sprungmarken
-JUMP_EVENTS = [("teaser", t("Gruppenstunde", "Group Meetings")), ("vorbereitungen", t("MoWo", "MoWo")), ("finanzen", t("Trainee-Wochenende", "Trainee Weekend"))]
+JUMP_EVENTS = [("teaser", t("MoWo", "MoWo")), ("vorbereitungen", t("Trainee-Wochenende", "Trainee Weekend")), ("finanzen", t("Gruppenstunde", "Group Meetings"))]
 JUMP_WER = [("teaser", t("Die KjG Gonsenheim", "The KjG Gonsenheim")), ("karte", t("Wo Sie uns finden können", "Where you can find us")), ("finanzen", t("KjG-Dachverband", "KjG Federation")), ("vorbereitungen", t("Zela 2027", "Zela 2027"))]
 JUMP_SOZ = [("aktion-72h", T_72), ("aktion-2", T_ERDBEER), ("aktion-3", T_HILFE), ("aktion-4", T_KLAMOTTEN)]
 JUMP_TEAM = [("lagerleitung", t("Lagerleitung", "Camp management")), ("planungsleitung", t("Planungsleitung", "Planning team")), ("pfarrleitung", t("Pfarrleitung", "Parish liaison"))]

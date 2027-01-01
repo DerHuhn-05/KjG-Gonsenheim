@@ -66,8 +66,8 @@
   ];
   const GRUPPEN = [  // aufklappbare Gruppen im mobilen Menü
     { titel: ["Angebote", "Activities"], alle: ["events.html", "Alle Angebote", "All activities"], punkte: [
-      ["zela-2027.html", "Zela 2027", "Zela 2027"], ["gruppenstunde.html", "Gruppenstunde", "Group Meetings"],
-      ["mowo.html", "MoWo", "MoWo"], ["trainee-wochenende.html", "Trainee-Wochenende", "Trainee Weekend"]] },
+      ["zela-2027.html", "Zela 2027", "Zela 2027"], ["mowo.html", "MoWo", "MoWo"],
+      ["trainee-wochenende.html", "Trainee-Wochenende", "Trainee Weekend"], ["gruppenstunde.html", "Gruppenstunde", "Group Meetings"]] },
     { titel: ["Soziales", "Social"], alle: ["soziale-aktionen.html", "Alle sozialen Aktionen", "All social projects"], punkte: [
       ["72h-aktion.html", "72h-Aktion", "72-Hour Project"], ["tansania.html", "Hilfe für Tansania", "Help for Tanzania"],
       ["aktion.html", "Hilfe im Stadtteil", "Help in the Neighbourhood"], ["klamottenspende.html", "Klamottenspende", "Clothing Donation"]] },

@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 14 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 16 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -78,7 +78,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `mowo-1.svg` | ✅ | Quadrat | Kopfbild „MoWo – Monsterwochenende“ | Startseite, Unsere Angebote |
-| `mowo-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
+| `mowo-2.jpg` | ✅ | Hochformat | Bild zum Abschnitt „Worum geht’s?“ | – |
 | `mowo-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
 ## Trainee-Wochenende (trainee-wochenende.html)
@@ -87,7 +87,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 |---|---|---|---|---|
 | `trainee-wochenende-1.jpg` | ⬜ | Quadrat | Kopfbild „Trainee-Wochenende“ | Startseite, Unsere Angebote |
 | `trainee-wochenende-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Das Wochenende“ | – |
-| `trainee-wochenende-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
+| `trainee-wochenende-3.jpg` | ✅ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 
 ## Soziale Aktionen (soziale-aktionen.html)
 

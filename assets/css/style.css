@@ -110,6 +110,7 @@ html.menu-offen { overflow: hidden; }
 .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Lazy Loading: solange ein Bild lädt, schimmert eine Skeleton-Fläche; danach blendet das Bild weich ein (nur opacity/transform) */
 [data-bild] img { opacity: 0; transition: opacity .5s ease; }
+[data-bild] .more-link img { opacity: 1; }   /* Pfeile in den Geschichten-Absätzen (die tragen ebenfalls data-bild) bleiben sichtbar */
 [data-bild].geladen img { opacity: 1; }
 [data-bild].geladen .ph-label { display: none; }
 .media[data-bild]:not(.geladen):not(.fehlt)::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -762,3 +763,72 @@ h1, h2, h3, .tile h2, .hero h1 { text-wrap: balance; hyphens: auto; overflow-wra
 
 /* „Zusammen lohnt’s sich!“: Bildausschnitt nach links verschoben, damit die beiden Personen mittig im Bild stehen (Bild selbst bleibt unverändert) */
 #zusammen .media img { object-position: 38% 50%; }
+
+/* =====================================================================
+   Handy-Feinschliff: einheitliche Größen und ein gemeinsames Raster (16 px Seitenrand).
+   Steht bewusst am Ende, damit es die älteren Mobil-Regeln oben überschreibt.
+   ===================================================================== */
+@media (max-width: 960px) {
+  /* Slider: erste Karte beginnt an der Überschrift, die letzte endet am rechten Rand, dazwischen mittig */
+  .events .cards, .social .cards { padding-inline: 16px; scroll-padding: 0 16px; }
+  .events .card:first-child, .social .card:first-child { scroll-snap-align: start; }
+  .events .card:last-child, .social .card:last-child { scroll-snap-align: end; }
+  .cards-section { padding-top: 72px; }
+
+  /* Bilder so breit wie der Text, nicht höher als nötig */
+  .z-feature .media, .sub .feature .media { height: auto; max-width: none; aspect-ratio: 3 / 2; }
+  .z-feature, .z-feature.reverse { grid-template-columns: minmax(0, 1fr); }   /* lange Mailadressen dürfen die Spalte nicht breiter machen */
+  .faq-more span { font-size: 18px; line-height: 24px; }
+  .faq-more .right { margin-top: 6px; }
+  .zl-text .zl-ext a span:first-child { margin-left: 0; }
+  .zl-text, .zl-bild { min-width: 0; }
+
+  /* größere Tippflächen, ohne dass sich das Aussehen ändert */
+  .site-header .lang a, .menu-toggle, .slider-punkte button { position: relative; left: auto; top: auto; }
+  .site-header .lang a::after, .slider-punkte button::after { content: ""; position: absolute; inset: -12px -5px; }
+  .menu-toggle::after { content: ""; position: absolute; inset: -12px -8px; }
+}
+
+@media (max-width: 600px) {
+  .tile h2 { font-size: 36px !important; line-height: 44px; }
+  .tile, .tile.reverse { min-height: 0; }
+  .tile .text, .tile.reverse .text { padding: 40px 16px; }
+  .tile .media { height: auto; aspect-ratio: 3 / 2; }
+  .about .wrap { padding-top: 48px; }
+  .about { padding-bottom: 56px; }
+  .about h2 { font-size: 32px; line-height: 38px; }
+  .about p { font-size: 18px; line-height: 27px; }
+  .faq-item summary { font-size: 18px; line-height: 26px; }
+  .faq-item .answer { padding-right: 16px; font-size: 17px; line-height: 26px; }
+
+  .z-hero h1 { font-size: 42px; line-height: 50px; }
+  .z-hero .right p { font-size: 18px; line-height: 27px; }
+  .z-hero .btn { height: 52px; padding: 0 32px; font-size: 20px; }
+  .z-feature h2 { font-size: 30px; line-height: 36px; }
+  .z-feature .body { font-size: 17px; line-height: 26px; }
+  .z-feature .media, .sub .feature .media { aspect-ratio: 1 / 1; }
+  .z-quote .circle { width: min(56%, 220px); }
+  .z-quote blockquote p { font-size: 21px; line-height: 30px; }
+  .z-feature.kosten .preise-hinweis { padding: 16px; }
+  .z-feature.kosten .preise-hinweis a { overflow-wrap: break-word; }   /* kein Umbruch zwischen Adresse und Komma */
+  .zl-text p { font-size: 21px; line-height: 28px; }
+  .zl-eintrag { padding: 28px 0; }
+
+  /* Fußzeile: zwei Spalten, damit sie nicht länger als der Bildschirm ist */
+  .site-footer { padding-bottom: 40px; }
+  .site-footer .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+  .footer-logo { width: 84px; margin-top: 40px; }
+  .site-footer h3 { margin-top: 28px; font-size: 22px; line-height: 28px; }
+  .site-footer ul, .site-footer .col-faq ul { margin-top: 8px !important; }
+  .site-footer li { margin-bottom: 0; font-size: 14px; line-height: 19px; }
+  .site-footer li a { display: inline-block; padding: 7px 0; }
+}
+
+@media (max-width: 380px) { .site-footer li { font-size: 13px; } }
+
+@media (max-width: 340px) {
+  .site-footer .grid { grid-template-columns: 1fr; }   /* sehr schmal: die Mailadresse passt nicht in eine halbe Spalte */
+  .site-header .bar { gap: 8px; }
+  .logo img { height: 30px; }
+  .z-feature.kosten .preise-hinweis a { overflow-wrap: anywhere; }
+}

@@ -78,5 +78,12 @@ window.KJG = (function () {
     beschleunigtBis(Math.min(maxY, Math.floor(szene.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + window.innerHeight * 0.4)));
   });
 
+  // Breite Tabellen (Datenschutz) werden auf dem Handy gestapelt: jede Zelle bekommt ihre Spaltenüberschrift für das CSS mit
+  beiBereit(() => document.querySelectorAll(".prose .tabelle").forEach((kasten) => {
+    const spalten = [...kasten.querySelectorAll("thead th")].map((th) => th.textContent);
+    kasten.querySelectorAll("tbody tr").forEach((zeile) => [...zeile.cells].forEach((zelle, i) => { zelle.dataset.spalte = spalten[i] || ""; }));
+    kasten.classList.add("gestapelt");
+  }));
+
   return { ruhig, en, basis, T, klemmen, handy, kopfHoehe, beimScrollen, beiBreitenAenderung, beiBereit, beschleunigtBis };
 })();

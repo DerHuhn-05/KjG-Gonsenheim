@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Datenschutz: Ein Schild mit Schloss – das Schloss schnappt zu, ringsum kreisen Datenpunkte.
+       Farben wie bei den Monstern (mowo-1.svg). Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    #schild { animation: schweben 6s ease-in-out infinite; }
+    #buegel { animation: buegel 6s ease-in-out infinite; }
+    #schloss { animation: ruck 6s ease-in-out infinite; transform-origin: 540px 640px; }
+    #punkte { animation: kreisen 40s linear infinite; transform-origin: 540px 560px; }
+    .funke { animation: funkeln 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes schweben { 50% { transform: translateY(-14px); } }
+    @keyframes buegel { 0%, 8%, 46%, 100% { transform: none; } 14%, 36% { transform: translateY(-58px); } 42% { transform: translateY(6px); } }
+    @keyframes ruck { 0%, 40%, 54%, 100% { transform: none; } 43% { transform: scale(1.06, .95); } 48% { transform: scale(.98, 1.03); } }
+    @keyframes kreisen { to { transform: rotate(360deg); } }
+    @keyframes funkeln { 0%, 40%, 78%, 100% { transform: scale(.55); } 52%, 64% { transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect id="hintergrund" width="1080" height="1080" fill="#007576"/>
+  <g id="punkte">
+    <circle cx="540" cy="560" r="462" fill="none" stroke="#448B93" stroke-width="10" stroke-dasharray="4 40" stroke-linecap="round"/>
+    <circle cx="540" cy="98" r="30" fill="#F05B83"/><circle cx="940" cy="791" r="24" fill="#FFFFFF"/><circle cx="140" cy="791" r="34" fill="#8F1D45"/>
+    <circle cx="940" cy="329" r="38" fill="#8F1D45"/><circle cx="140" cy="329" r="22" fill="#F05B83"/><circle cx="540" cy="1022" r="26" fill="#B83A60"/>
+  </g>
+  <g id="schild">
+    <path fill="#7A1538" d="M566 196C650 258 756 290 866 292C880 292 890 302 890 316V560C890 742 776 872 582 956C572 960 560 960 550 956C356 872 242 742 242 560V316C242 302 252 292 266 292C376 290 482 258 566 196Z"/>
+    <path fill="#F05B83" d="M524 176C534 169 546 169 556 176C640 236 736 266 842 268C856 268 866 278 866 292V536C866 718 752 848 558 932C546 937 534 937 522 932C328 848 214 718 214 536V292C214 278 224 268 238 268C344 266 440 236 524 176Z"/>
+    <path fill="none" stroke="#B83A60" stroke-width="24" stroke-linecap="round" d="M278 560V332C340 328 394 316 446 296"/>
+    <g fill="#B83A60"><circle cx="780" cy="352" r="24"/><circle cx="806" cy="412" r="13"/><circle cx="318" cy="660" r="20"/><circle cx="356" cy="712" r="12"/></g>
+    <g id="schloss">
+      <g id="buegel"><path fill="none" stroke="#8F1D45" stroke-width="48" stroke-linecap="round" d="M452 560V448A88 88 0 0 1 628 448V560"/></g>
+      <rect x="390" y="528" width="330" height="262" rx="42" fill="#7A1538"/>
+      <rect x="374" y="510" width="332" height="262" rx="42" fill="#FFFFFF"/>
+      <path fill="#448B93" d="M540 578A40 40 0 0 1 562 652L572 708H508L518 652A40 40 0 0 1 540 578Z"/>
+    </g>
+  </g>
+  <g fill="#FFFFFF">
+    <path class="funke" d="M826 156C834 196 846 208 886 216C846 224 834 236 826 276C818 236 806 224 766 216C806 208 818 196 826 156Z"/>
+    <path class="funke" d="M232 800C238 830 246 838 276 844C246 850 238 858 232 888C226 858 218 850 188 844C218 838 226 830 232 800Z"/>
+  </g>
+</svg>

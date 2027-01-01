@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Kontakt: Ein Brief schiebt sich aus dem Umschlag, ein Papierflieger zieht los.
+       Farben wie bei den Monstern (mowo-1.svg). Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    #umschlag { animation: schweben 6s ease-in-out infinite; }
+    #brief { animation: brief 6s ease-in-out infinite; }
+    #herz { animation: pochen 1.5s ease-in-out infinite; transform-origin: 540px 395px; }
+    #flieger { animation: flieger 6s ease-in-out infinite; }
+    #spur { stroke-dasharray: 2 34; animation: spur 1.6s linear infinite; }
+    @keyframes schweben { 50% { transform: translateY(-12px); } }
+    @keyframes brief { 0%, 12%, 100% { transform: translateY(190px); } 40%, 78% { transform: none; } }
+    @keyframes pochen { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.12); } }
+    @keyframes flieger { 0%, 100% { transform: translate(-14px, 16px) rotate(3deg); } 50% { transform: translate(14px, -16px) rotate(-3deg); } }
+    @keyframes spur { to { stroke-dashoffset: -36; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect id="hintergrund" width="1080" height="1080" fill="#007576"/>
+  <g transform="translate(40 96) scale(.91)">
+  <path id="spur" fill="none" stroke="#F05B83" stroke-width="14" stroke-linecap="round" d="M92 420C40 250 190 120 330 190C440 246 380 330 320 280C250 220 470 60 770 150"/>
+  <g id="umschlag">
+    <path fill="#7A1538" d="M214 490L564 250L914 490V936A40 40 0 0 1 874 976H254A40 40 0 0 1 214 936Z"/>
+    <path fill="#8F1D45" d="M190 466C190 452 196 444 206 437L510 226C528 213 552 213 570 226L874 437C884 444 890 452 890 466V912A40 40 0 0 1 850 952H230A40 40 0 0 1 190 912Z"/>
+    <g id="brief">
+      <rect x="262" y="262" width="556" height="440" rx="28" fill="#FFFFFF"/>
+      <path id="herz" fill="#F05B83" d="M540 456C490 420 466 394 466 364C466 318 522 306 540 346C558 306 614 318 614 364C614 394 590 420 540 456Z"/>
+      <path fill="none" stroke="#448B93" stroke-width="22" stroke-linecap="round" d="M346 520H734M346 578H734M346 636H600"/>
+    </g>
+    <path fill="#F05B83" d="M190 478C190 462 206 454 220 464L516 672C531 682 549 682 564 672L860 464C874 454 890 462 890 478V912A40 40 0 0 1 850 952H230A40 40 0 0 1 190 912Z"/>
+    <path fill="none" stroke="#B83A60" stroke-width="22" stroke-linecap="round" d="M250 894L446 700M830 894L634 700"/>
+    <g fill="#B83A60"><circle cx="246" cy="582" r="20"/><circle cx="282" cy="632" r="12"/><circle cx="834" cy="600" r="16"/></g>
+  </g>
+  <g id="flieger"><g transform="translate(800 90)">
+    <path fill="#FFFFFF" d="M0 92L214 0L150 196L92 140Z"/>
+    <path fill="#448B93" d="M92 140L214 0L64 116L70 206Z"/>
+    <path fill="#8F1D45" d="M70 206L92 140L122 168Z"/>
+  </g></g>
+  </g>
+</svg>

@@ -164,6 +164,26 @@ def story_schritte(pg, anker, titel, schritte, bild_start, bild_links=False):
  </div>
 </section>'''
 
+def punkte(anker, titel, schritte, nummern=False):
+    """Abschnitt ohne Bilder (Material ausleihen): Überschrift und drei Spalten nebeneinander, auf dem Handy untereinander.
+    nummern=True: Ablauf mit Nummern 1–3, die eine Linie verbindet"""
+    tag = "ol" if nummern else "ul"
+    nl = "\n"
+    html = nl.join(f"    <li><h3>{tde}</h3><p>{de}</p></li>" for (tde, _ten), (de, _en) in schritte)
+    return f'''<section class="punkte{" nummern" if nummern else ""}" id="{anker}">
+ <div class="container">
+  <h2>{titel}</h2>
+  <{tag}>
+{html}
+  </{tag}>
+ </div>
+</section>'''
+
+def grafik_hero(pg, titel, text):
+    """Geteiltes Kopfbild mit animierter Grafik (bilder/<seite>-1.svg): Kontakt, Impressum, Datenschutz"""
+    alt = f"Header-Bild {titel}"
+    return tag_hero_split(f"<h1>{titel}</h1>\n<p>{text}</p>", "hero-split small", bildname(pg, 1, alt), alt)
+
 def _pflicht(p):
     return ' <span class="f-pflicht" aria-hidden="true">*</span>' if p else ""
 
@@ -251,7 +271,9 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
     S = STORY_SOZIAL.get(pg)
     if pg in CHIPS_ANGEBOTE:   # Angebote: Stichpunkte im Kopfbild (Alter, Termin, Ort)
         hero_inhalt += "\n" + chips_html(pg)
-    if S:   # soziale Aktionen: Schritte mit eigenem Bild
+    if anfrage:   # Material ausleihen: ohne Bilder
+        teil_a, teil_b = punkte("teaser", ta, S["a"]), punkte("vorbereitungen", tb, S["b"], nummern=True)
+    elif S:   # soziale Aktionen: Schritte mit eigenem Bild
         teil_a = story_schritte(pg, "teaser", ta, S["a"], 2)
         teil_b = story_schritte(pg, "vorbereitungen", tb, S["b"], 2 + len(S["a"]), bild_links=True)
     else:
@@ -268,7 +290,7 @@ def detail(fname, h1, plain, wide=False, small=False, anmeldung=False, kontakt=F
 {teil_a}
 
 {zitat}{teil_b}{chr(10) * 2 + angebot_faq(pg) if pg in ANGEBOT_FAQ else ""}''' + (f"\n\n{anfrage_abschnitt(anfrage)}" if anfrage else (f"\n\n{KONTAKT if kontakt is True else kontakt}" if kontakt else "")) + mehr   # Kontaktformular vor „Mehr dazu“
-    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("ablauf", "kontaktformular") if anfrage else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
+    page(fname, plain, "", main, desc=D["hero"][0], extra_js=("kontaktformular",) if anfrage else ("ablauf",), body_cls=" anim-unten" if pg in ANGEBOT_FAQ else "")   # nur Seiten, die selbst im Header stehen, werden fett
 
 detail("mowo.html", "MoWo", "MoWo – Monsterwochenende", wide=True, anmeldung=False)   # Anmeldung: derzeit keine – Knopf ausgeblendet
 detail("72h-aktion.html", ZW("72h Aktion"), "72h-Aktion", kontakt=True, links=LINKS_72H)
@@ -336,8 +358,13 @@ page("ausleihen.html", "Material ausleihen", "", desc=BESCHREIBUNG["ausleihen"],
 
 {KONTAKT_VERLEIH_TAG}''')
 
+KOPF_TEXT = {   # Satz unter dem Titel im Kopfbild
+    "kontakt": w("Ihr habt eine Frage oder möchtet etwas ausleihen? Schreibt uns!", "Do you have a question or would you like to borrow something? Write to us!", 34),
+    "impressum": w("Wer hinter dieser Website steht und wie man uns erreicht.", "Who is behind this website and how to reach us.", 34),
+    "datenschutz": w("Welche Daten wir verarbeiten, wofür wir sie brauchen und welche Rechte du hast.", "Which data we process, what we need it for and which rights you have.", 34)}
+
 # ===================== Kontakt (Formular) =====================
-page("kontakt.html", "Kontakt", "", desc=BESCHREIBUNG["kontakt"], main=f'''{simple_hero("kontakt", "Kontakt", short=False)}
+page("kontakt.html", "Kontakt", "", desc=BESCHREIBUNG["kontakt"], main=f'''{grafik_hero("kontakt", "Kontakt", KOPF_TEXT["kontakt"])}
 
 {kontaktformular()}''', extra_js=("kontaktformular",))
 
@@ -488,7 +515,7 @@ page("team.html", "Unser Team", "team.html", desc=BESCHREIBUNG["team"], main=f''
 for f, t in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"), ("datenschutz-zela-2027.html", "Datenschutzerklärung Zela 2027")]:
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f[:-5] + ".main")).read().strip()
     body = body.removeprefix("<main>").removesuffix("</main>").strip()
-    body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', simple_hero(f[:-5], t))
+    body = body.replace(f'<section class="hero-simple"><h1>{t}</h1></section>', grafik_hero(f[:-5], t, KOPF_TEXT[f[:-5]]) if f[:-5] in KOPF_TEXT else simple_hero(f[:-5], t))
     if f == "datenschutz-zela-2027.html":   # Titel im Kopfbild zweizeilig: „Datenschutzerklärung“ / „Zela 2027“
         body = body.replace(f">{t}</h1>", '><span class="z">Datenschutzerklärung</span><span class="z">Zela 2027</span></h1>', 1)
     if not SOZIALES: body = body.replace("MoWo, 72h-Aktion, Trainee", "MoWo, Trainee")

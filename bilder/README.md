@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 23 von 54 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 26 von 42 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -100,24 +100,12 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `bubble-ball-1.jpg` | ✅ | Quadrat | Kopfbild „Bubble Ball“ | Material ausleihen, Startseite |
-| `bubble-ball-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Spielspaß in der Kugel“ | – |
-| `bubble-ball-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Für jede Gelegenheit“ | – |
-| `bubble-ball-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Von der KjG für euch“ | – |
-| `bubble-ball-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anfragen“ | – |
-| `bubble-ball-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Absprechen“ | – |
-| `bubble-ball-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Spielen und zurückgeben“ | – |
 
 ## Zelte ausleihen (zeltverleih.html)
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `zeltverleih-1.jpg` | ✅ | Quadrat | Kopfbild „Zelte ausleihen“ | Material ausleihen, Startseite |
-| `zeltverleih-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zelte für jede Gruppe“ | – |
-| `zeltverleih-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zeltlager, Freizeit, Fest“ | – |
-| `zeltverleih-4.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Erst bei uns, dann bei euch“ | – |
-| `zeltverleih-5.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Anfragen“ | – |
-| `zeltverleih-6.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Absprechen“ | – |
-| `zeltverleih-7.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Zurückgeben“ | – |
 
 ## Über uns (ueber-uns.html)
 
@@ -151,19 +139,19 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `kontakt-1.jpg` | ⬜ | Breitbild | Kopfbild „Kontakt“ | – |
+| `kontakt-1.svg` | ✅ | Quadrat | Kopfbild „Kontakt“ | – |
 
 ## Impressum (impressum.html)
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `impressum-1.jpg` | ⬜ | Breitbild | Kopfbild „Impressum“ | – |
+| `impressum-1.svg` | ✅ | Quadrat | Kopfbild „Impressum“ | – |
 
 ## Datenschutz (datenschutz.html)
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `datenschutz-1.jpg` | ⬜ | Breitbild | Kopfbild „Datenschutz“ | – |
+| `datenschutz-1.svg` | ✅ | Quadrat | Kopfbild „Datenschutz“ | – |
 
 ## Datenschutzerklärung Zela 2027 (datenschutz-zela-2027.html)
 

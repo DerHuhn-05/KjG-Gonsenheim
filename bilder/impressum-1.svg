@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Impressum: Unser Haus mit Standort-Nadel – hier sind wir zu finden.
+       Farben wie bei den Monstern (mowo-1.svg). Bei „Bewegung reduzieren“ steht alles still. -->
+  <style>
+    #nadel { animation: huepfen 2.6s cubic-bezier(.4,0,.6,1) infinite; }
+    #ring { animation: ring 2.6s ease-out infinite; transform-origin: 760px 428px; }
+    .licht { animation: licht 7s steps(1) infinite; }
+    #fahne { animation: wehen 2.4s ease-in-out infinite alternate; transform-origin: 262px 190px; }
+    .wolke { animation: ziehen 9s ease-in-out infinite alternate; } .wolke.b { animation-duration: 12s; animation-direction: alternate-reverse; }
+    @keyframes huepfen { 0%, 100% { transform: none; } 50% { transform: translateY(-46px); } }
+    @keyframes ring { 0%, 100% { transform: scale(1); } 50% { transform: scale(.55); } }
+    @keyframes licht { 0%, 100% { fill: #FFFFFF; } 35% { fill: #448B93; } 60% { fill: #FFFFFF; } }
+    @keyframes wehen { from { transform: skewY(-5deg); } to { transform: skewY(6deg) scaleX(.94); } }
+    @keyframes ziehen { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect id="hintergrund" width="1080" height="1080" fill="#007576"/>
+  <path class="wolke" fill="#448B93" d="M60 330A44 44 0 0 1 84 250A62 62 0 0 1 200 236A50 50 0 0 1 226 330Z" transform="translate(-10 90)"/>
+  <path class="wolke b" fill="#448B93" d="M880 250A36 36 0 0 1 900 184A52 52 0 0 1 998 172A42 42 0 0 1 1018 250Z"/>
+  <path fill="#7A1538" d="M262 120V520" stroke="#7A1538" stroke-width="20" stroke-linecap="round"/>
+  <path id="fahne" fill="#F05B83" d="M272 126C330 96 380 156 448 126V250C380 280 330 220 272 250Z"/>
+  <path fill="#7A1538" d="M228 560H900V1080H228Z"/>
+  <rect x="204" y="540" width="672" height="560" fill="#F05B83"/>
+  <path fill="#8F1D45" d="M118 590C100 590 92 568 106 556L512 282C530 269 552 269 570 282L974 556C988 568 980 590 962 590Z"/>
+  <path fill="none" stroke="#B83A60" stroke-width="22" stroke-linecap="round" d="M268 510L470 374"/>
+  <ellipse id="ring" cx="760" cy="428" rx="62" ry="20" fill="#7A1538"/>
+  <circle cx="541" cy="462" r="58" fill="#FFFFFF"/><circle cx="541" cy="462" r="26" fill="#448B93"/>
+    <g><rect x="258" y="648" width="144" height="164" rx="24" fill="#B83A60"/><rect class="licht" style="animation-delay:0s" x="270" y="660" width="120" height="140" rx="14" fill="#FFFFFF"/><path stroke="#B83A60" stroke-width="12" d="M330 660V800M270 730H390"/></g>
+    <g><rect x="678" y="648" width="144" height="164" rx="24" fill="#B83A60"/><rect class="licht" style="animation-delay:-3s" x="690" y="660" width="120" height="140" rx="14" fill="#FFFFFF"/><path stroke="#B83A60" stroke-width="12" d="M750 660V800M690 730H810"/></g>
+  <path fill="#8F1D45" d="M446 1080V792A94 94 0 0 1 634 792V1080Z"/>
+  <path fill="#FFFFFF" d="M468 1080V794A72 72 0 0 1 612 794V1080Z"/>
+  <circle cx="582" cy="922" r="13" fill="#F05B83"/>
+  <g fill="#B83A60"><circle cx="250" cy="900" r="22"/><circle cx="292" cy="950" r="13"/><circle cx="818" cy="930" r="24"/><circle cx="772" cy="974" r="12"/></g>
+  <g id="nadel">
+    <path fill="#8F1D45" d="M776 428C718 340 672 290 672 222A104 104 0 0 1 880 222C880 290 834 340 776 428Z"/>
+    <path fill="#FFFFFF" d="M760 424C702 336 656 286 656 218A104 104 0 0 1 864 218C864 286 818 336 760 424Z"/>
+    <circle cx="760" cy="218" r="44" fill="#F05B83"/>
+  </g>
+</svg>

@@ -367,7 +367,8 @@ html[lang="en"] .sub .hero-split p { max-width: 560px; }
   .sub .story { padding: 32px 0 40px; }
   .sub .story-schritte { align-self: stretch; }
   .sub .story-in, .sub .story.links .story-in { flex-direction: column; gap: 0; }
-  .sub .story-bild { position: sticky; top: 80px; z-index: 2; width: 100%; flex: none; background: var(--white); padding-bottom: 12px; }
+  .sub .story-bild { position: static; width: 100%; flex: none; padding-bottom: 20px; }   /* Handy: das Bild steht fest über dem Text, nur auf dem Computer geht es beim Scrollen mit */
+  .sub .story.mit-bildern .story-bild { position: sticky; top: 80px; z-index: 2; background: var(--white); padding-bottom: 12px; }   /* Ausnahme: Bild wechselt je Schritt (soziale Aktionen) und muss sichtbar bleiben */
   .sub .story-rahmen { aspect-ratio: 16 / 10; max-height: 34vh; width: 100%; }
   .sub .story-schritt { gap: 10px; }
   .sub .story-schritt + .story-schritt { margin-top: 18px; }

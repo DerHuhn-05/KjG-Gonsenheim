@@ -37,6 +37,8 @@ const scrolleZu = async (seite, auswahl, anteil) => {
 // Funktionsprüfungen für einzelne Seiten
 const detailseite = async (seite, ort) => {
   await scrolleZu(seite, ".story", 0.5);
+  const lage = await seite.$eval(".story-bild", (b) => getComputedStyle(b).position + (b.querySelector(".story-b") ? " wechselnd" : ""));
+  if (!lage.includes("wechselnd") && lage !== (await seite.evaluate(() => innerWidth <= 960) ? "static" : "sticky")) melden(ort, `Abschnitt: Bild ist ${lage} (Handy: fest über dem Text, Computer: geht mit)`);
   const aktiveSchritte = await seite.$$eval("#teaser .story-schritt.an", (s) => s.length);
   if (aktiveSchritte !== 1) melden(ort, "Abschnitt: nicht genau ein Schritt aktiv");
   if (!(await seite.$(".ablauf-zitat .zitat-b"))) melden(ort, "Zitat: Buchstaben werden nicht einzeln gefüllt");

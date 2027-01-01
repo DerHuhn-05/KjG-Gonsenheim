@@ -18,7 +18,7 @@ Ohne Cloudflare-Einrichtung funktioniert das Formular trotzdem: Es öffnet dann 
 | Name | Art | Wert |
 |---|---|---|
 | `MAIL_TO` | Text | `kjg.mainzgonsenheim@gmail.com` |
-| `ALLOWED_ORIGIN` | Text | Adresse der Website **ohne Pfad**, z. B. `https://derhuhn-05.github.io` (bei eigener Domain diese) |
+| `ALLOWED_ORIGIN` | Text | `https://www.kjg-gonsenheim.de` (Adresse der Website **ohne Pfad** und ohne Schrägstrich am Ende) |
 
 ## 3. Versand: einen von zwei Wegen wählen
 **Weg B – ohne eigene Domain (einfacher Einstieg)**

@@ -6,7 +6,7 @@
    Einstellungen (Variablen im Cloudflare-Dashboard bzw. in wrangler.toml):
      MAIL_TO          Empfänger, z. B. kjg.mainzgonsenheim@gmail.com
      MAIL_FROM        Absenderadresse auf eurer Cloudflare-Domain (nur mit E-Mail-Weiterleitung, Weg A)
-     ALLOWED_ORIGIN   Adresse der Website, von der Anfragen kommen dürfen, z. B. https://derhuhn-05.github.io
+     ALLOWED_ORIGIN   Adresse der Website, von der Anfragen kommen dürfen, also https://www.kjg-gonsenheim.de
    Versand – eines von beidem:
      Weg A: Bindung "EMAIL" (Cloudflare E-Mail-Weiterleitung, Domain bei Cloudflare nötig)
      Weg B: Geheimnis RESEND_API_KEY (Dienst resend.com, auch ohne eigene Domain möglich)

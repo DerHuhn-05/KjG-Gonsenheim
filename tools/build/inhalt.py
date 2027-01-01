@@ -332,8 +332,8 @@ QUOTE_SEITE = {
                    "The best thing about our group meetings is that the children look forward to them every week.", "Group leader"),
  "mowo": ("Am Monsterwochenende wird gebastelt, gespielt und gelacht – und am Sonntag wollen alle noch bleiben.", "Anna,", "Gruppenleiterin",
           "At the monster weekend we craft, play and laugh – and on Sunday everyone wants to stay longer.", "Group leader"),
- "trainee-wochenende": ("Auf dem Trainee-Wochenende habe ich gelernt, Verantwortung zu übernehmen – und dabei viele Freunde gefunden.", "Felix,", "Gruppenleiter",
-                        "At the trainee weekend I learned to take responsibility – and made many friends along the way.", "Group leader"),
+ "trainee-wochenende": ("Auf dem Trainee-Wochenende habe ich gelernt, Verantwortung zu übernehmen – und dabei viele Freunde gefunden.", "Justus,", "Trainee",
+                        "At the trainee weekend I learned to take responsibility – and made many friends along the way.", "Trainee"),
  "soziale-aktionen": ("Gemeinsam können wir im Kleinen viel bewegen. Das fängt bei uns im Stadtteil an.", "Laura,", "Gruppenleiterin",
                       "Together we can achieve a lot, even on a small scale. It starts right here in our neighbourhood.", "Group leader"),
  "72h-aktion": ("In 72 Stunden haben wir gemeinsam etwas geschafft, wofür sonst Wochen nötig wären. Darauf sind wir stolz.", "Jan,", "Gruppenleiter",
@@ -345,6 +345,7 @@ QUOTE_SEITE = {
 }
 for _d, _n, _r, _e, _re in QUOTE_SEITE.values():
     reg("„" + _d + "”", "“" + _e + "”"); reg(_n, _n)
+reg("Trainee", "Trainee")
 
 def zitat_tag(seite):
     d, n, r = QUOTE_SEITE[seite][:3]

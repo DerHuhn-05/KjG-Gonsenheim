@@ -29,8 +29,8 @@ LINK_MEHR = t("Weitere Informationen", "More information")
 
 CARD = {
  "Gruppenstunde": [
-  ("Regelmäßig treffen sich die Kinder in ihrer Altersgruppe zum Spielen, Basteln, Singen und Quatschen.",
-   "Children meet regularly in their age group to play, craft, sing and chat."),
+  ("Regelmäßig treffen sich Kinder aus verschiedenen Jahrgängen zum Spielen, Basteln, Singen und Quatschen.",
+   "Children of different ages meet regularly to play, craft, sing and chat."),
   ("Betreut werden sie von geschulten Gruppenleiterinnen und Gruppenleitern – in einem geschützten Rahmen, in dem euer Kind neue Freunde findet.",
    "They are looked after by trained group leaders, in a safe setting where your child can make new friends.")],
  "Monster Wochenende": [
@@ -78,8 +78,8 @@ reg("Klamottenspende", "Clothing Donation")
 # ============================ FAQ ============================
 FAQS = [
  ("Ab welchem Alter können Kinder mitmachen?", "From what age can children take part?",
-  "Bei der Gruppenstunde und bei unseren Wochenenden sind Kinder ab dem Grundschulalter willkommen. Die Teilnahme am Zeltlager ist für Kinder ab dem 9. Lebensjahr bis einschließlich 14 Jahre möglich; anschließend besteht die Möglichkeit, als junge Gruppenleiter mitzufahren.",
-  "Children are welcome at group meetings and our weekends from primary-school age. The summer camp is open to children from age 9 up to and including age 14; after that there is the option of coming along as a young group leader."),
+  "Zur Gruppenstunde können Kinder von etwa 8 bis 12 Jahren kommen, zum Monsterwochenende Kinder ab 8 Jahren. Die Teilnahme am Zeltlager ist für Kinder ab dem 9. Lebensjahr bis einschließlich 14 Jahre möglich; anschließend besteht die Möglichkeit, als junge Gruppenleiter mitzufahren.",
+  "Children aged about 8 to 12 can come to the group meeting, and children from age 8 to the monster weekend. The summer camp is open to children from age 9 up to and including age 14; after that there is the option of coming along as a young group leader."),
  ("Muss mein Kind katholisch oder getauft sein?", "Does my child have to be Catholic or baptised?",
   "Nein. Wir sind zwar ein katholischer Verband, aber bei uns ist jedes Kind willkommen – unabhängig von Konfession, Religion oder Herkunft.",
   "No. We are indeed a Catholic association, but every child is welcome, regardless of denomination, religion or background."),
@@ -212,15 +212,15 @@ DETAIL = {
   hero=("Spielen, basteln, lachen und neue Freunde finden: In der Gruppenstunde ist für jedes Kind etwas dabei.",
         "Playing, crafting, laughing and making new friends: there is something for every child at group meetings."),
   a=(t("Was wird gemacht", "What happens"), [
-   ("In der Gruppenstunde treffen sich die Kinder regelmäßig in ihrer Altersgruppe. Wir spielen, basteln, singen, backen oder gehen raus in die Natur – je nachdem, worauf die Gruppe Lust hat.",
-    "At group meetings the children meet regularly in their age group. We play, craft, sing, bake or head out into nature, depending on what the group feels like."),
+   ("In der Gruppenstunde treffen sich Kinder aus verschiedenen Jahrgängen, von etwa 8 bis 12 Jahren. Alle machen zusammen mit, egal wie alt sie sind. Wir spielen, basteln, singen, backen oder gehen raus in die Natur – je nachdem, worauf die Gruppe Lust hat.",
+    "At the group meeting children of different ages, from about 8 to 12, come together. Everyone joins in, no matter how old they are. We play, craft, sing, bake or head out into nature, depending on what the group feels like."),
    ("Die Kinder dürfen mitbestimmen, was passiert. So lernen sie, eigene Ideen einzubringen und Rücksicht aufeinander zu nehmen.",
     "The children have a say in what happens. This way they learn to contribute their own ideas and to be considerate of one another.")]),
   b=(H_WISSEN, [
-   ("Jede Gruppe wird von mehreren geschulten Gruppenleiterinnen und Gruppenleitern begleitet. Eure Kinder sind in einem geschützten Rahmen unterwegs und haben feste Ansprechpersonen.",
-    "Each group is accompanied by several trained group leaders. Your children are in a protected setting and have fixed contact persons."),
-   ("Ihr könnt jederzeit unverbindlich vorbeischauen. Schreibt uns einfach eine E-Mail, dann sagen wir euch, wann sich welche Gruppe trifft.",
-    "You are welcome to drop by at any time without obligation. Just send us an email and we will tell you when each group meets.")])),
+   ("Die Gruppe wird von zwei geschulten Gruppenleiterinnen und Gruppenleitern begleitet. Eure Kinder sind in einem geschützten Rahmen unterwegs und haben feste Ansprechpersonen.",
+    "The group is accompanied by two trained group leaders. Your children are in a protected setting and have fixed contact persons."),
+   ("Ihr könnt jederzeit unverbindlich vorbeischauen. Schreibt uns einfach eine E-Mail, dann sagen wir euch, wann wir uns treffen.",
+    "You are welcome to drop by at any time without obligation. Just send us an email and we will tell you when we meet.")])),
  "trainee-wochenende": dict(
   hero=("Vom Gruppenkind zur Gruppenleiterin: Beim Trainee-Wochenende wachsen Jugendliche in ihre Verantwortung hinein.",
         "From group member to group leader: at the Trainee Weekend young people grow into their responsibility."),
@@ -399,11 +399,11 @@ reg(KARTE_ADRESSE[0], KARTE_ADRESSE[0]); reg(KARTE_ADRESSE[1], KARTE_ADRESSE[1])
 
 # ============================ Kennzahlen je Unterseite (ausgedachte Entwurfswerte – bitte prüfen!) ============================
 # Zahlen, die auf mehreren Seiten stehen (auch im Zahlenband der Team-Seite): nur hier ändern, dann sind sie überall gleich
-ANZAHL_ZELTE, ANZAHL_BUBBLE_BALLS, ANZAHL_GRUPPENLEITER, KJG_SEIT = 21, 6, 35, 1977
+ANZAHL_ZELTE, ANZAHL_BUBBLE_BALLS, ANZAHL_GRUPPENLEITER, KJG_SEIT = 21, 10, 35, 1977
 TAGE_ZELTLAGER = 12   # 24.07. bis 04.08.2027, beide Tage mitgezählt
 # (Icon, Zahl, deutsche Beschriftung, englische Beschriftung); je Seite drei Stück. Icons: siehe ZAHLEN_ICON in assets/js/module.js
 ZAHLEN = {
-    "gruppenstunde": [("gruppenleiter", 12, "Gruppenleiter", "Group leaders"), ("gruppe", 6, "Altersgruppen", "Age groups"), ("uhr", 90, "Minuten pro Treffen", "Minutes per meeting")],
+    "gruppenstunde": [("gruppenleiter", 2, "Gruppenleiter", "Group leaders"), ("gruppe", "8–12", "Jahre alt", "Years old"), ("uhr", 60, "Minuten pro Treffen", "Minutes per meeting")],
     "mowo": [("haus", 2, "Tage im Jugendhaus", "Days at the youth hostel"), ("gruppe", 40, "Kinder", "Children"), ("gruppenleiter", 12, "Gruppenleiter", "Group leaders")],
     "trainee-wochenende": [("uhr", 8, "Stunden Training", "Hours of training"), ("stern", 12, "Trainees", "Trainees"), ("gruppenleiter", 4, "erfahrene Begleiter", "Experienced mentors")],
     "72h-aktion": [("uhr", 72, "Stunden", "Hours"), ("gruppe", 25, "Helferinnen und Helfer", "Volunteers"), ("herz", 1, "Projekt für den Stadtteil", "Project for the neighbourhood")],
@@ -504,7 +504,7 @@ for _s in STORY_SOZIAL.values():
 
 # Stichpunkte im Kopfbild der Angebote: Alter · Termin · Ort
 CHIPS_ANGEBOTE = {
- "gruppenstunde": [("Ab 7 Jahren", "From age 7"), ("Einmal pro Woche", "Once a week"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
+ "gruppenstunde": [("Etwa 8 bis 12 Jahre", "About 8 to 12 years"), ("Einmal pro Woche", "Once a week"), ("Mainz-Gonsenheim", "Mainz-Gonsenheim")],
  "mowo": [("Ab 8 Jahren", "From age 8"), ("Im Herbst", "In autumn"), ("Jugendhaus", "Youth hostel")],
  "trainee-wochenende": [("Ab 15 Jahren", "From age 15"), ("Einmal im Jahr", "Once a year"), ("Jugendhaus", "Youth hostel")],
  "zela-2027": [("9 bis 14 Jahre", "Ages 9 to 14"), ("24.07.– 04.08.2027", "24 July – 4 August 2027"), ("Faulbach-Breitenbrunn", "Faulbach-Breitenbrunn")],
@@ -882,18 +882,18 @@ ANGEBOT_FAQ = {
   ("Was kostet die Gruppenstunde?", "How much do group meetings cost?",
    "Der Beitrag beträgt ??? €. Kein Kind soll aus finanziellen Gründen fehlen – sprecht uns einfach an.",
    "The fee is ??? €. No child should miss out for financial reasons, so please just talk to us."),
-  ("Ab welchem Alter kann mein Kind mitmachen?", "From what age can my child take part?",
-   "Ab 7 Jahren. Die Kinder sind in sechs Altersgruppen eingeteilt.",
-   "From age 7. The children are divided into six age groups."),
+  ("Wie alt muss mein Kind sein?", "How old does my child have to be?",
+   "Etwa 8 bis 12 Jahre. Es gibt eine gemeinsame Gruppenstunde für alle Jahrgänge, die Kinder werden nicht nach Alter aufgeteilt.",
+   "About 8 to 12 years. There is one group meeting for all ages; the children are not split up by age."),
   ("Wer hat die Aufsichtspflicht?", "Who is responsible for supervision?",
    "Während der Gruppenstunde liegt die Aufsichtspflicht bei den Gruppenleiterinnen und Gruppenleitern. " + _GL + " Auf dem Weg hin und zurück sind die Eltern verantwortlich.",
    "During the meeting the group leaders are responsible for supervision. " + _GL_EN + " On the way there and back the parents are responsible."),
   ("Wann und wo trifft sich die Gruppe?", "When and where does the group meet?",
-   "Einmal pro Woche für etwa 90 Minuten in Mainz-Gonsenheim. Schreibt uns, dann sagen wir euch, wann sich welche Gruppe trifft.",
-   "Once a week for about 90 minutes in Mainz-Gonsenheim. Write to us and we will tell you when each group meets."),
+   "Einmal pro Woche für etwa 60 Minuten in Mainz-Gonsenheim. Schreibt uns, dann sagen wir euch den genauen Termin.",
+   "Once a week for about 60 minutes in Mainz-Gonsenheim. Write to us and we will tell you the exact time."),
   ("Kann mein Kind erst einmal unverbindlich vorbeischauen?", "Can my child just drop by first without obligation?",
-   "Ja, jederzeit. Schreibt uns einfach eine E-Mail, dann finden wir die passende Gruppe.",
-   "Yes, at any time. Just send us an email and we will find the right group."),
+   "Ja, jederzeit. Schreibt uns einfach vorher eine E-Mail.",
+   "Yes, at any time. Just send us an email beforehand."),
  ]),
  "mowo": (("Häufige Fragen zum MoWo", "Frequently asked questions about MoWo"), [
   ("Was kostet das Monsterwochenende?", "How much does the monster weekend cost?",

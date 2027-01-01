@@ -663,7 +663,7 @@ html[lang="en"] .sub .hero-simple h1 .z:first-child::first-letter { text-transfo
   .sub .punkte.nummern li::before { width: 44px; height: 44px; font-size: 20px; }
   .sub .punkte.nummern li:not(:last-child)::after { top: 52px; bottom: -20px; left: 20px; right: auto; width: 4px; height: auto; }
 }
-.sub .story-rahmen img[src*="mowo-3"] { object-position: 50% 17%; }   /* Umarmung: Gesichter bleiben auch im flachen Handy-Ausschnitt im Bild */
+@media (max-width: 960px) { .sub .story-rahmen:has(img[src*="mowo-3"]) { aspect-ratio: 4 / 5; max-height: none; } }   /* Umarmung: auch auf dem Handy hochkant, damit man die Personen bis zur Hüfte sieht */
 /* Inhaltsverzeichnis (Datenschutz): Überschrift landet mit etwas Luft unter der Kopfzeile. Noch nicht eingeflogene Überschriften
    sitzen 60 px tiefer (data-reveal="up" in style.css) – ohne den Ausgleich würden sie nach dem Sprung unter die Kopfzeile rutschen */
 .sub .prose h2[id] { scroll-margin-top: 20px; }

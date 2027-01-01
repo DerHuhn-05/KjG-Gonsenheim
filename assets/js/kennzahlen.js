@@ -20,7 +20,7 @@ KJG.beiBereit(() => {
   const hochzaehlen = (el) => {
     const text = el.textContent.trim();
     const ziel = parseInt(text.replace(/[.,\s]/g, ""), 10);
-    if (!Number.isFinite(ziel)) return;
+    if (!Number.isFinite(ziel) || /[^\d.,\s]/.test(text)) return;   // Spannen wie „8–12“ zählen nicht hoch
     const format = new Intl.NumberFormat(sprache, { useGrouping: /[.,]/.test(text) });
     // Verlauf: schnell am Anfang, dann immer langsamer. Gerundet statt abgeschnitten: der Endwert steht schon deutlich vor dem Ende da
     // und die Zahl bleibt nie auf „Ziel − 1“ hängen (sonst liest man z. B. 20 statt 21 Zelte)

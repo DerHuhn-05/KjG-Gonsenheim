@@ -9,7 +9,7 @@ Diese Liste wird beim Bauen automatisch aus den Seiten erzeugt (`sh tools/build/
 3. Datei in diesen Ordner `bilder/` hochladen (auf GitHub: *Add file → Upload files*). Die Seite lädt sie automatisch.
 4. Solange ein Bild fehlt (⬜), zeigt die Seite eine graue Fläche mit dem Dateinamen.
 
-**Stand beim Bauen: 11 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
+**Stand beim Bauen: 13 von 80 Bildern vorhanden** (dazu die Videos der Startseite: ✅).
 
 ## Allgemeine Regeln
 
@@ -47,7 +47,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
 | `zela-1.jpg` | ✅ | Quadrat | Kopfbild „Zeltlager“ | Startseite, Unsere Angebote, Über uns |
-| `zela-2.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Programm“ | – |
+| `zela-2.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Programm“ | – |
 | `zela-3.jpg` | ✅ | Rund | Foto der Person im Zitat (Felix) | – |
 | `zela-4.jpg` | ✅ | Seitenbild | Bild zum Abschnitt „Zusammen lohnt’s sich!“ | – |
 | `zela-5.jpg` | ⬜ | Seitenbild | Bild zum Abschnitt „Vortreffen“ | – |
@@ -69,7 +69,7 @@ Weitere Bilder gibt es auf der Startseite nicht: Kacheln und Karten nutzen die K
 
 | Datei | Da? | Typ | Motiv | Zusätzlich zu sehen auf |
 |---|---|---|---|---|
-| `gruppenstunde-1.jpg` | ⬜ | Quadrat | Kopfbild „Gruppenstunde“ | Startseite, Unsere Angebote |
+| `gruppenstunde-1.jpg` | ✅ | Quadrat | Kopfbild „Gruppenstunde“ | Startseite, Unsere Angebote |
 | `gruppenstunde-2.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Was wird gemacht“ | – |
 | `gruppenstunde-3.jpg` | ⬜ | Hochformat | Bild zum Abschnitt „Gut zu wissen“ | – |
 

@@ -432,10 +432,10 @@ page("ueber-uns.html", "Über uns", "", desc=BESCHREIBUNG["ueber-uns"], main=f''
 
 # ===================== Unser Team =====================
 # Zahlenband nach Entwurf „Frame 463“: (Icon, x, y des Icons, Zahl, Beschriftung, Spaltenmitte) – x/Mitte relativ zum Rasterrand (100 px)
-STATS = [("gruppenleiter", 110, 37, "35", "Gruppenleiter", 134.5),
-         ("zelte", 437, 39, "21", "Zelte", 457.5),
+STATS = [("gruppenleiter", 110, 37, str(ANZAHL_GRUPPENLEITER), "Gruppenleiter", 134.5),
+         ("zelte", 437, 39, str(ANZAHL_ZELTE), "Zelte", 457.5),
          ("dioezesanverbaende", 760, 32, "24", "Diözesanverbänden", 781.5),
-         ("kjg-seit", 1083, 32, "1977", "KjG seit", 1105.5)]
+         ("kjg-seit", 1083, 32, str(KJG_SEIT), "KjG seit", 1105.5)]
 ICON_W = {"gruppenleiter": (48, 36), "zelte": (42, 33), "dioezesanverbaende": (44, 44), "kjg-seit": (45, 44)}
 stats = "\n".join(
     f'''    <li style="left:{c - 150:.1f}px"><img class="icon" src="icons/team-{k}.svg" width="{ICON_W[k][0]}" height="{ICON_W[k][1]}" alt="" style="left:{x - (c - 150):.2f}px;top:{y:.2f}px"><span class="num">{n}</span><span class="label">{l}</span></li>'''

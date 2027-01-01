@@ -2,9 +2,7 @@
    Team-Seite: Höhe des Bands merken, damit das Titelbild es genau an den unteren Bildschirmrand schiebt. */
 KJG.beiBereit(() => {
   "use strict";
-  const DAUER_MS = 2400;          // Gesamtdauer des Hochzählens
-  const LETZTER_SCHRITT_MS = 400; // so lange steht der vorletzte Wert, bevor die Zahl auf den Endwert umschaltet
-  const MIN_EXPONENT = 1.5;
+  const DAUER_MS = 1600;          // Gesamtdauer des Hochzählens
   const SICHTBAR_ANTEIL = 0.3;    // startet, wenn 30 % des Bands sichtbar sind
 
   const teamBand = document.querySelector(".hero-simple.short + .stats");
@@ -24,14 +22,13 @@ KJG.beiBereit(() => {
     const ziel = parseInt(text.replace(/[.,\s]/g, ""), 10);
     if (!Number.isFinite(ziel)) return;
     const format = new Intl.NumberFormat(sprache, { useGrouping: /[.,]/.test(text) });
-    // Verlauf: schnell am Anfang, dann immer langsamer. Der Exponent wird je Zahl so gewählt, dass der Wert „Ziel − 1“
-    // genau LETZTER_SCHRITT_MS sichtbar ist (bei 1977 ebenso wie bei 21).
-    const exponent = Math.max(MIN_EXPONENT, Math.log(ziel) / Math.log(DAUER_MS / LETZTER_SCHRITT_MS));
+    // Verlauf: schnell am Anfang, dann immer langsamer. Gerundet statt abgeschnitten: der Endwert steht schon deutlich vor dem Ende da
+    // und die Zahl bleibt nie auf „Ziel − 1“ hängen (sonst liest man z. B. 20 statt 21 Zelte)
     const start = performance.now();
     const schritt = (jetzt) => {
       const t = Math.min(1, (jetzt - start) / DAUER_MS);
       if (t >= 1) { el.textContent = text; return; }
-      el.textContent = format.format(Math.floor(ziel * (1 - Math.pow(1 - t, exponent))));
+      el.textContent = format.format(Math.round(ziel * (1 - Math.pow(1 - t, 3))));
       window.requestAnimationFrame(schritt);
     };
     el.textContent = format.format(0);
